@@ -12,12 +12,12 @@ class State:
     
     def __init__(self, app):
         self.app = app
+    
+    def handle(self, event: pygame.event.Event) -> None:
+        """React to one event, such as a key press. Called before update()."""
         
-        def handle(self, event: pygame.event.Event) -> None:
-            """React to one event, such as a key press. Called before update()."""
-            
-        def update(self, dt: float) -> None:
-            """Move things on. dt is the time since the last frame, in seconds."""
-            
-        def draw(self, screen: pygame.Surface) -> None:
-            """Draw the whole screen."""
+    def update(self, dt: float) -> None:
+        """Move things on. dt is the time since the last frame, in seconds."""
+        
+    def draw(self, screen: pygame.Surface) -> None:
+        """Draw the whole screen."""
