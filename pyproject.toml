@@ -1,0 +1,11 @@
+# Settings for te tolls. The packages themselves are listed in requirements.txt
+
+[tool.pytest.ini_options]
+testpaths = ['tests']
+pythonpath = ['.']
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ['E', 'F', 'W', 'B']

@@ -1,0 +1,15 @@
+# Python's compiled files
+__pycache__/
+*.pyc
+
+# The virtual environment and tool caches
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Built programs (made by PyInstaller in a later milestone)
+build/
+dist/
+
+# Implementation Folder
+Imp_Guide

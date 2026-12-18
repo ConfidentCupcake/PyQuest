@@ -1,0 +1,4 @@
+# What you need to develop and test PyQuest
+-r requirements.txt
+pytest>=9
+ruff>=0.17
