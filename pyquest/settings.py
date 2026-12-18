@@ -22,3 +22,14 @@ PROJECT_DIR = USER_DIR / 'projects'
 
 LANGUAGES = ('en', 'de')
 DEFAULT_LANGUAGE = 'en'
+
+# Window and timing (guide 01). Guide 02 puts the pixel canvas behind the window
+WINDOW_SIZE = (960, 540)
+FPS = 60
+MAX_FRAME_TIME = 0.1    # seconds; a longer frame (window dragged, computer busy) counts as this long
+
+# Colors as (red, green, blue), each from 0 to 255
+BACKGROUND = (24, 20, 37)
+TEXT = (236, 236, 244) 
+DIM = (140, 136, 160)
+ACCENT = (255, 204, 92)
