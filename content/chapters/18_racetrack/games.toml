@@ -1,0 +1,151 @@
+[[trace]]
+code = "items = [3, 7, 12, 18, 25, 31, 40]\nlow, high = 0, 6\nwhile low <= high:\n    middle = (low + high) // 2\n    if items[middle] == 31:\n        break\n    if items[middle] < 31:\n        low = middle + 1\n    else:\n        high = middle - 1\nprint(middle)"
+rules = [
+  { en = "`//` rounds down, so the middle of 4 and 5 is 4.", de = "`//` rundet ab, die Mitte von 4 und 5 ist also 4." },
+  { en = "After every look, one half is gone, including the middle itself.", de = "Nach jedem Blick fällt eine Hälfte weg, samt der Mitte selbst." },
+]
+[[lines]]
+code = "def smallest(items):\n    best = items[0]\n    for item in items:\n        if item < best:\n            best = item\n    return best\nprint(smallest([5, 2, 8]))"
+output = "2"
+rules = [
+  { en = "Compare with the best value so far.", de = "Vergleiche mit dem bisher besten Wert." },
+]
+[[trap]]
+module = "searching"
+task = { en = "`binary_search(items, wanted)` returns the index in a sorted list, or `None`. All values in the list are different.", de = "`binary_search(items, wanted)` gibt den Index in einer sortierten Liste zurück oder `None`. Alle Werte in der Liste sind verschieden." }
+starter = "from searching import binary_search\n\n\ndef test_middle():\n    assert binary_search([1, 3, 5], 3) == 1\n"
+solution = "from searching import binary_search\n\n\ndef test_all():\n    items = [1, 3, 5, 7, 9]\n    for index, item in enumerate(items):\n        assert binary_search(items, item) == index\n\n\ndef test_missing():\n    assert binary_search([1, 3, 5], 4) is None\n    assert binary_search([1, 3, 5], 99) is None\n    assert binary_search([], 1) is None\n"
+right = "def binary_search(items, wanted):\n    low, high = 0, len(items) - 1\n    while low <= high:\n        middle = (low + high) // 2\n        if items[middle] == wanted:\n            return middle\n        if items[middle] < wanted:\n            low = middle + 1\n        else:\n            high = middle - 1\n    return None"
+copies = [
+  { code = "def binary_search(items, wanted):\n    low, high = 0, len(items) - 1\n    while low < high:\n        middle = (low + high) // 2\n        if items[middle] == wanted:\n            return middle\n        if items[middle] < wanted:\n            low = middle + 1\n        else:\n            high = middle - 1\n    return None", hint = { en = "the first and the last element", de = "das erste und das letzte Element" } },
+  { code = "def binary_search(items, wanted):\n    low, high = 0, len(items) - 1\n    while low <= high:\n        middle = (low + high) // 2\n        if items[middle] == wanted:\n            return middle\n        if items[middle] < wanted:\n            low = middle + 1\n        else:\n            high = middle - 1\n    return low", hint = { en = "a value that is not in the list", de = "ein Wert, der nicht in der Liste ist" } },
+  { code = "def binary_search(items, wanted):\n    if not items:\n        return 0\n    return items.index(wanted) if wanted in items else None", hint = { en = "an empty list", de = "eine leere Liste" } },
+]
+rules = [
+  { en = "Test every position once: loops are allowed in tests too.", de = "Teste jede Position einmal: Schleifen sind auch in Tests erlaubt." },
+]
+[[bug]]
+title = { en = "The forgetful twin finder", de = "Der vergessliche Zwillingssucher" }
+task = { en = "The program looks for the first number that appears twice. It should print `7`, but it prints `None`.", de = "Das Programm sucht die erste Zahl, die doppelt vorkommt. Es soll `7` ausgeben, es kommt aber `None`." }
+hint = { en = "The set never learns which numbers were already there.", de = "Die Menge erfährt nie, welche Zahlen schon da waren." }
+code = "def first_twin(numbers):\n    seen = set()\n    for number in numbers:\n        if number in seen:\n            return number\n    return None\n\n\nprint(first_twin([3, 7, 1, 7, 3]))\n"
+fixed = "def first_twin(numbers):\n    seen = set()\n    for number in numbers:\n        if number in seen:\n            return number\n        seen.add(number)\n    return None\n\n\nprint(first_twin([3, 7, 1, 7, 3]))\n"
+expect = "7"
+
+# --- Error Trainer ---
+[[errors]]
+code = "numbers = {3, 1, 2}\nnumbers.sort()\nprint(numbers)"
+fixes = [
+  "numbers = sorted(numbers)",
+  "numbers = numbers.sort()",
+  "sort(numbers)",
+]
+output = "[1, 2, 3]"
+why = { en = "A set has no order, so it has no `sort`. `sorted` makes a list.", de = "Eine Menge hat keine Reihenfolge, also kein `sort`. `sorted` macht eine Liste." }
+[[errors]]
+code = "def middle(row):\n    return row[len(row) / 2]\n\nprint(middle([4, 5, 6]))"
+fixes = [
+  "    return row[len(row) // 2]",
+  "    return row[len(row)]",
+  "    return row(len(row) // 2)",
+]
+output = "5"
+why = { en = "`/` gives a float, and there is no place 1.5. `//` gives a whole number.", de = "`/` ergibt einen float, und einen Platz 1.5 gibt es nicht. `//` ergibt eine ganze Zahl." }
+[[errors]]
+code = "seen = {}\nseen.add(3)\nprint(len(seen))"
+at = 1
+fixes = [
+  "seen = set()",
+  "seen = []",
+  "seen = ()",
+]
+output = "1"
+why = { en = "`{}` is an empty dictionary. The empty set is `set()`.", de = "`{}` ist ein leeres Dictionary. Die leere Menge ist `set()`." }
+
+# --- sorting ---
+[[sorting]]
+how = "selection"
+numbers = [4, 3, 5, 1, 2]
+rules = [
+  { en = "The name of the algorithm and its rule stand at the top.", de = "Oben stehen der Name des Algorithmus und seine Regel." },
+  { en = "Take one car, then the other one: they are swapped.", de = "Nimm einen Wagen, dann den anderen: Sie werden getauscht." },
+  { en = "Every wrong swap costs a heart.", de = "Jeder falsche Tausch kostet ein Herz." },
+]
+
+[[sorting]]
+how = "bubble"
+numbers = [3, 1, 4, 2]
+
+[[sorting]]
+how = "insertion"
+numbers = [2, 5, 1, 4]
+
+[[sorting]]
+how = "selection"
+numbers = [6, 3, 1, 5, 2, 4]
+
+[[sorting]]
+how = "bubble"
+numbers = [5, 2, 3, 1]
+
+[[sorting]]
+how = "insertion"
+numbers = [4, 3, 5, 1]
+
+# --- trace ---
+[[trace]]
+code = "cars = [4, 1, 3]\nfor place in range(len(cars) - 1):\n    if cars[place] > cars[place + 1]:\n        cars[place], cars[place + 1] = cars[place + 1], cars[place]\nlast = cars[-1]\nprint(last, cars)"
+
+[[trace]]
+code = "import heapq\nheap = [5, 9, 7]\nheapq.heapify(heap)\nheapq.heappush(heap, 2)\nfirst = heapq.heappop(heap)\nsecond = heapq.heappop(heap)\nprint(first, second)"
+
+# --- lines ---
+[[lines]]
+code = "def find(items, wanted):\n    for place, item in enumerate(items):\n        if item == wanted:\n            return place\n    return -1\nprint(find([\"red\", \"blue\"], \"blue\"))"
+output = "1"
+
+[[lines]]
+code = "steps = 0\nlow, high = 1, 100\nwhile low < high:\n    middle = (low + high) // 2\n    if middle < 30:\n        low = middle + 1\n    else:\n        high = middle\n    steps += 1\nprint(low)"
+output = "30"
+
+# --- trap ---
+[[trap]]
+module = "merging"
+task = { en = "`merge(a, b)` joins two sorted lists into one sorted list. Both lists stay as they are.", de = "`merge(a, b)` verbindet zwei sortierte Listen zu einer sortierten. Beide Listen bleiben, wie sie sind." }
+starter = "from merging import merge\n\n\ndef test_simple():\n    assert merge([1], [2]) == [1, 2]\n"
+solution = "from merging import merge\n\n\ndef test_all():\n    assert merge([1, 5], [2, 3]) == [1, 2, 3, 5]\n    assert merge([2], [2]) == [2, 2]\n    a = [1, 4]\n    assert merge(a, [9]) == [1, 4, 9]\n    assert a == [1, 4]\n    assert merge([], []) == []\n"
+right = "def merge(a, b):\n    return sorted([*a, *b])"
+copies = [
+  { code = "def merge(a, b):\n    return [*a, *b]", hint = { en = "numbers that alternate between the lists", de = "Zahlen, die zwischen den Listen wechseln" } },
+  { code = "def merge(a, b):\n    return sorted({*a, *b})", hint = { en = "the same number in both lists", de = "dieselbe Zahl in beiden Listen" } },
+  { code = "def merge(a, b):\n    a.extend(b)\n    a.sort()\n    return a", hint = { en = "what happens to the lists themselves?", de = "was passiert mit den Listen selbst?" } },
+]
+
+[[trap]]
+module = "ranking"
+task = { en = "`ranks(times)` gives each time its place: the fastest is 1. Equal times share a place, and the next place is left out: `[5, 5, 9]` gives `[1, 1, 3]`.", de = "`ranks(times)` gibt jeder Zeit ihren Platz: Die schnellste ist 1. Gleiche Zeiten teilen sich einen Platz, und der nächste fällt aus: `[5, 5, 9]` ergibt `[1, 1, 3]`." }
+starter = "from ranking import ranks\n\n\ndef test_simple():\n    assert ranks([5, 9]) == [1, 2]\n"
+solution = "from ranking import ranks\n\n\ndef test_all():\n    assert ranks([5, 5, 9]) == [1, 1, 3]\n    assert ranks([9, 5]) == [2, 1]\n    assert ranks([]) == []\n"
+right = "def ranks(times):\n    return [1 + sum(other < t for other in times) for t in times]"
+copies = [
+  { code = "def ranks(times):\n    return list(range(1, len(times) + 1))", hint = { en = "times that are not sorted", de = "Zeiten, die nicht sortiert sind" } },
+  { code = "def ranks(times):\n    return [sorted(set(times)).index(t) + 1 for t in times]", hint = { en = "the place after a tie", de = "der Platz nach einem Gleichstand" } },
+  { code = "def ranks(times):\n    return [sum(other <= t for other in times) for t in times]", hint = { en = "a tie for first place", de = "ein Gleichstand auf Platz eins" } },
+]
+
+# --- bug ---
+[[bug]]
+title = { en = "The endless search", de = "Die endlose Suche" }
+task = { en = "The binary search should print `4`, the place of 9.", de = "Die binäre Suche soll `4` ausgeben, die Stelle der 9." }
+hint = { en = "Does the search area get smaller in every step?", de = "Wird der Suchbereich in jedem Schritt kleiner?" }
+code = "items = [1, 3, 5, 7, 9]\nlow, high = 0, len(items) - 1\nwhile low < high:\n    middle = (low + high) // 2\n    if items[middle] < 9:\n        low = middle\n    else:\n        high = middle\nprint(low)\n"
+fixed = "items = [1, 3, 5, 7, 9]\nlow, high = 0, len(items) - 1\nwhile low < high:\n    middle = (low + high) // 2\n    if items[middle] < 9:\n        low = middle + 1\n    else:\n        high = middle\nprint(low)\n"
+expect = "4"
+
+[[bug]]
+title = { en = "The race of the words", de = "Das Rennen der Wörter" }
+task = { en = "The times should be sorted as numbers. The program should print `['9', '10', '100']`.", de = "Die Zeiten sollen als Zahlen sortiert werden. Das Programm soll `['9', '10', '100']` ausgeben." }
+hint = { en = "How does Python compare texts?", de = "Wie vergleicht Python Texte?" }
+code = "times = [\"100\", \"9\", \"10\"]\nprint(sorted(times))\n"
+fixed = "times = [\"100\", \"9\", \"10\"]\nprint(sorted(times, key=int))\n"
+expect = "['9', '10', '100']"

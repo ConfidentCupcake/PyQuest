@@ -1,0 +1,15 @@
+id = "warehouse"
+order = 21
+map = "harbour"
+title = { en = "Warehouse: databases", de = "Lagerhaus: Datenbanken" }
+icon = "factory:73"
+backdrop = "factory"
+boss = "GiantSlime2"
+npc = "Sultan"
+greeting = { en = "Ten thousand crates, and I find each one in a moment. My secret is called SQL.", de = "Zehntausend Kisten, und ich finde jede in einem Augenblick. Mein Geheimnis heißt SQL." }
+projects = ["inventory", "scoreboard"]
+rules = [
+  { en = "Values always go through `?` placeholders, never through f-strings.", de = "Werte gehen immer über `?`-Platzhalter, nie über f-Strings." },
+  { en = "`WHERE` decides which rows. Without it, `UPDATE` and `DELETE` hit **all** of them.", de = "`WHERE` entscheidet über die Zeilen. Ohne es treffen `UPDATE` und `DELETE` **alle**." },
+  { en = "A transaction: all changes, or none.", de = "Eine Transaktion: alle Änderungen oder keine." },
+]

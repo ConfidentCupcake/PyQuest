@@ -1,0 +1,15 @@
+id = "townhall"
+order = 20
+map = "harbour"
+title = { en = "Town hall: tools for real projects", de = "Rathaus: Werkzeuge für echte Projekte" }
+icon = "ScrollEmpty"
+backdrop = "castle"
+boss = "DemonCyclop2"
+npc = "Noble"
+greeting = { en = "Order, please! A program that other people use needs clear options, clear messages, a history and a proper address.", de = "Ordnung, bitte! Ein Programm, das andere benutzen, braucht klare Optionen, klare Meldungen, eine Geschichte und eine ordentliche Adresse." }
+projects = ["wordcount", "finder"]
+rules = [
+  { en = "Exit code 0 means success, every other number a problem.", de = "Exit-Code 0 heißt Erfolg, jede andere Zahl ein Problem." },
+  { en = "Results go to `stdout`, error messages to `stderr`.", de = "Ergebnisse gehen nach `stdout`, Fehlermeldungen nach `stderr`." },
+  { en = "Passwords and keys never belong in a git repository.", de = "Passwörter und Schlüssel gehören nie in ein Git-Repository." },
+]

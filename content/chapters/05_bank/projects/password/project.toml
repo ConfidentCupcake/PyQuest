@@ -1,0 +1,28 @@
+title = { en = "Password generator", de = "Passwort-Generator" }
+[task]
+en = """The bank needs safe passwords.
+
+- Ask how many **letters**, then how many **digits**, then how many **symbols** the password should have.
+- If an answer is not a whole number, say so and **ask again**.
+- Build the password from the right number of each kind, **mixed**, and print it as the last line.
+- Use `secrets`, not `random`.
+
+Use these symbols: `!#$%&*+?`
+
+A tip for the way there: build a first version with `random`, and change to `secrets` when it works."""
+de = """Die Bank braucht sichere Passwörter.
+
+- Frage, wie viele **Buchstaben**, dann wie viele **Ziffern** und dann wie viele **Sonderzeichen** das Passwort haben soll.
+- Ist eine Antwort keine ganze Zahl, sag das und **frage noch einmal**.
+- Bau das Passwort aus der richtigen Anzahl jeder Sorte, **gemischt**, und gib es als letzte Zeile aus.
+- Nimm `secrets`, nicht `random`.
+
+Nimm diese Sonderzeichen: `!#$%&*+?`
+
+Ein Tipp für den Weg: Bau zuerst eine Version mit `random` und stell auf `secrets` um, wenn sie läuft."""
+[[hints]]
+en = "One loop can ask all three questions: `for question in [\"Letters? \", \"Digits? \", \"Symbols? \"]:` and append each number to a list."
+de = "Eine Schleife kann alle drei Fragen stellen: `for question in [\"Letters? \", \"Digits? \", \"Symbols? \"]:`. Häng jede Zahl an eine Liste an."
+[[hints]]
+en = "Collect the characters in a list, mix it with `secrets.SystemRandom().shuffle(characters)` and glue it with `\"\".join(characters)`."
+de = "Sammle die Zeichen in einer Liste, misch sie mit `secrets.SystemRandom().shuffle(characters)` und kleb sie mit `\"\".join(characters)` zusammen."

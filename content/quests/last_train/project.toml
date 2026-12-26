@@ -1,0 +1,30 @@
+title = { en = "The last train", de = "Der letzte Zug" }
+map = "harbour"
+at = "station"
+person = "OldMan"
+after = ["archive", "racetrack"]
+ask = { en = "The big clock is right, but the timetable is a list of 10,000 trains!", de = "Die große Uhr stimmt, aber der Fahrplan ist eine Liste mit 10.000 Zügen!" }
+
+[task]
+en = """`trains` is a **sorted** list of times such as `"09:45"`.
+
+Write `next_trains(trains, now, count=3)`. It returns the next `count` trains that leave **at or after** `now`. When the day is over, it goes on with the first trains of the next day. No train appears twice.
+
+The function is called thousands of times, so it must not look at every train: use `bisect`.
+
+`next_trains(["06:00", "12:30", "22:15"], "13:00", 2)` gives `["22:15", "06:00"]`."""
+de = """`trains` ist eine **sortierte** Liste von Zeiten wie `"09:45"`.
+
+Schreibe `next_trains(trains, now, count=3)`. Sie liefert die nächsten `count` Züge, die **um oder nach** `now` abfahren. Ist der Tag vorbei, geht es mit den ersten Zügen des nächsten Tages weiter. Kein Zug erscheint doppelt.
+
+Die Funktion wird tausendfach aufgerufen und darf deshalb nicht jeden Zug ansehen: Benutze `bisect`.
+
+`next_trains(["06:00", "12:30", "22:15"], "13:00", 2)` ergibt `["22:15", "06:00"]`."""
+
+[[hints]]
+en = """Times such as `"09:45"` can be compared as texts."""
+de = """Zeiten wie `"09:45"` lassen sich als Texte vergleichen."""
+
+[[hints]]
+en = "`bisect.bisect_left(trains, now)` is the place of the first train that has not left yet. A slice after it, then a slice from the beginning."
+de = "`bisect.bisect_left(trains, now)` ist die Stelle des ersten Zuges, der noch nicht weg ist. Ein Slice ab dort, dann ein Slice vom Anfang."

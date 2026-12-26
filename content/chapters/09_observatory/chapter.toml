@@ -1,0 +1,15 @@
+id = "observatory"
+order = 9
+map = "town"
+title = { en = "Observatory: scope, recursion, testing", de = "Sternwarte: Scope, Rekursion, Testen" }
+icon = "Moon"
+backdrop = "night"
+boss = "GiantBlueSamurai"
+npc = "Master"
+greeting = { en = "Look closely: the same name can mean different things in different places. Downstairs: names and recursion. Upstairs: tests.", de = "Sieh genau hin: Derselbe Name kann an verschiedenen Orten Verschiedenes bedeuten. Unten: Namen und Rekursion. Oben: Tests." }
+projects = ["recursion", "primes", "guessing"]
+rules = [
+  { en = "A name that a function assigns is local, unless it says `global`.", de = "Ein Name, dem eine Funktion etwas zuweist, ist lokal, außer dort steht `global`." },
+  { en = "Every call has its own local variables.", de = "Jeder Aufruf hat seine eigenen lokalen Variablen." },
+  { en = "Recursion needs a base case that ends it.", de = "Rekursion braucht einen Basisfall, der sie beendet." },
+]

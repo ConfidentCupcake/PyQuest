@@ -1,0 +1,22 @@
+title = { en = "The diary", de = "Das Tagebuch" }
+optional = true
+
+[task]
+en = """The diary is a JSON file with a list of entries. Write:
+
+- `load(path)`: the list of entries. If the file is missing or broken, an empty list
+- `add(path, day, text)`: adds `{"day": day, "text": text}` and saves the file. Letters such as `ü` have to survive
+- `search(path, word)`: the days of all entries that contain the word, without regard to capital letters"""
+de = """Das Tagebuch ist eine JSON-Datei mit einer Liste von Einträgen. Schreib:
+
+- `load(path)`: die Liste der Einträge. Fehlt die Datei oder ist sie kaputt, eine leere Liste
+- `add(path, day, text)`: fügt `{"day": day, "text": text}` hinzu und speichert die Datei. Buchstaben wie `ü` müssen überleben
+- `search(path, word)`: die Tage aller Einträge, die das Wort enthalten, ohne auf Großschreibung zu achten"""
+
+[[hints]]
+en = "`json.JSONDecodeError` is a `ValueError`."
+de = "`json.JSONDecodeError` ist ein `ValueError`."
+
+[[hints]]
+en = "Always write and read with `encoding=\"utf-8\"`."
+de = "Schreib und lies immer mit `encoding=\"utf-8\"`."

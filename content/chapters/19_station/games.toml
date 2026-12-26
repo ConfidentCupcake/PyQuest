@@ -1,0 +1,105 @@
+[[trace]]
+code = "from collections import deque\ntrack = deque([\"coal\", \"mail\"])\ntrack.append(\"fruit\")\nfirst = track.popleft()\ntrack.appendleft(\"post\")\nlast = track.pop()\norder = list(track)\nprint(first, last, len(order))"
+rules = [
+  { en = "`popleft` takes from the front, `pop` from the back.", de = "`popleft` nimmt vorn weg, `pop` hinten." },
+  { en = "A queue works like that too: put at the back, take from the front.", de = "So arbeitet auch eine Queue: hinten anstellen, vorn abholen." },
+]
+[[lines]]
+code = "import queue\ntrack = queue.Queue()\nfor wagon in [\"coal\", \"mail\", None]:\n    track.put(wagon)\nwhile (wagon := track.get()) is not None:\n    print(wagon)\nprint(\"empty\")"
+output = "coal\nmail\nempty"
+rules = [
+  { en = "`None` is the sign for the end.", de = "`None` ist das Zeichen für das Ende." },
+]
+[[bug]]
+title = { en = "The impatient station", de = "Der ungeduldige Bahnhof" }
+task = { en = "The program should print `['mail', 'coal']`, but it prints an empty list. The threads are started correctly.", de = "Das Programm soll `['mail', 'coal']` ausgeben, es kommt aber eine leere Liste. Die Threads werden richtig gestartet." }
+hint = { en = "Does the main program wait for the trains?", de = "Wartet das Hauptprogramm auf die Züge?" }
+code = "import threading\nimport time\n\narrived = []\n\n\ndef train(name, seconds):\n    time.sleep(seconds)\n    arrived.append(name)\n\n\nthreads = [threading.Thread(target=train, args=(\"coal\", 0.4)),\n           threading.Thread(target=train, args=(\"mail\", 0.1))]\nfor thread in threads:\n    thread.start()\nprint(arrived)\n"
+fixed = "import threading\nimport time\n\narrived = []\n\n\ndef train(name, seconds):\n    time.sleep(seconds)\n    arrived.append(name)\n\n\nthreads = [threading.Thread(target=train, args=(\"coal\", 0.4)),\n           threading.Thread(target=train, args=(\"mail\", 0.1))]\nfor thread in threads:\n    thread.start()\nfor thread in threads:\n    thread.join()\nprint(arrived)\n"
+expect = "['mail', 'coal']"
+
+# --- Error Trainer ---
+[[errors]]
+code = "from queue import Queue\nline = Queue()\nline.put(\"train\")\nprint(line[0])"
+fixes = [
+  "print(line.get())",
+  "print(line.pop())",
+  "print(line(0))",
+]
+output = "train"
+why = { en = "A queue has no places. `get` takes out the oldest entry.", de = "Eine Queue hat keine Plätze. `get` nimmt den ältesten Eintrag heraus." }
+[[errors]]
+code = "from threading import Thread\nworker = Thread(target=print)\nworker.join()\nprint(\"end\")"
+fixes = [
+  "worker.start(); worker.join()",
+  "worker.stop()",
+  "worker.run(1)",
+]
+output = "end"
+why = { en = "Only a started thread can be waited for.", de = "Warten kann man nur auf einen gestarteten Thread." }
+[[errors]]
+code = "import asyncio\n\nasync def five():\n    return 5\n\nprint(five() + 1)"
+fixes = [
+  "print(asyncio.run(five()) + 1)",
+  "print(five + 1)",
+  "print(asyncio(five()) + 1)",
+]
+output = "6"
+why = { en = "Calling an `async` function only gives a coroutine. Something has to run it.", de = "Der Aufruf einer `async`-Funktion ergibt nur eine Coroutine. Etwas muss sie ausführen." }
+
+# --- signal ---
+[[signal]]
+rules = [
+  { en = "Reading, changing and writing back must stay together.", de = "Lesen, Ändern und Zurückschreiben müssen zusammenbleiben." },
+  { en = "Mark as few lines as possible: whoever waits for the lock does nothing else.", de = "Markiere so wenige Zeilen wie möglich: Wer auf das Lock wartet, tut sonst nichts." },
+]
+tracks = [
+  { code = "name = load_name()\nold = tickets\ntickets = old - 1\nprint(name)", guard = [2, 3], why = { en = "Between reading and writing, the other thread could sell the same ticket.", de = "Zwischen Lesen und Schreiben könnte der andere Thread dasselbe Ticket verkaufen." } },
+  { code = "price = 5 * 3\ntotal += price\nsend_mail(price)", guard = [2, 2], why = { en = "`+=` reads and writes. `price` belongs to this thread alone.", de = "`+=` liest und schreibt. `price` gehört nur diesem Thread." } },
+]
+
+[[signal]]
+tracks = [
+  { code = "seat = ask_guest()\nif seat not in taken:\n    taken.add(seat)\n    print(\"yours\")\nwrite_diary(seat)", guard = [2, 3], why = { en = "Checking and adding belong together. Otherwise two guests get one seat.", de = "Prüfen und Eintragen gehören zusammen. Sonst bekommen zwei Gäste einen Platz." } },
+  { code = "data = download(url)\nresult = parse(data)\nresults.append(result)\ncount = len(results)\nprint(\"done\")", guard = [3, 4], why = { en = "Both lines use the shared list, and the count has to fit.", de = "Beide Zeilen benutzen die gemeinsame Liste, und die Anzahl soll passen." } },
+]
+
+[[signal]]
+tracks = [
+  { code = "money = 20\nif account >= money:\n    account -= money\n    safe += money\nprint_receipt(money)\nsleep(1)", guard = [2, 4], why = { en = "Nobody may see the account while the money is only half moved.", de = "Niemand darf das Konto sehen, solange das Geld nur halb umgebucht ist." } },
+  { code = "sleep(2)\ntext = read_file(\"log\")\ntext += \"train 7\"\nwrite_file(\"log\", text)\nbeep()", guard = [2, 4], why = { en = "The file is read, changed and written. In between, nobody else may write.", de = "Die Datei wird gelesen, geändert und geschrieben. Dazwischen darf niemand sonst schreiben." } },
+  { code = "ticket = make_ticket()\nqueue_length += 1\nplace = queue_length\nshow(ticket, place)", guard = [2, 3], why = { en = "The place is read again. In between, another thread could have added one.", de = "Der Platz wird noch einmal gelesen. Dazwischen könnte ein anderer Thread eins addiert haben." } },
+]
+
+# --- trace ---
+[[trace]]
+code = "import queue\ntrack = queue.Queue()\nfor train in [7, 3]:\n    track.put(train)\nwaiting = track.qsize()\nfirst = track.get()\nempty = track.empty()\nprint(waiting, first, empty)"
+
+[[trace]]
+code = "tickets = 5\nmine = tickets\nyours = tickets\ntickets = mine - 1\ntickets = yours - 1\nlost = 5 - 2 != tickets\nprint(tickets, lost)"
+
+# --- lines ---
+[[lines]]
+code = "import threading\nlock = threading.Lock()\nbell = []\ndef ring(name):\n    with lock:\n        bell.append(name)\nthread = threading.Thread(target=ring, args=(\"noon\",))\nthread.start()\nthread.join()\nprint(bell)"
+output = "['noon']"
+
+[[lines]]
+code = "from concurrent.futures import ThreadPoolExecutor\ndef double(n):\n    return n * 2\nwith ThreadPoolExecutor() as pool:\n    results = pool.map(double, [1, 2, 3])\nprint(list(results))"
+output = "[2, 4, 6]"
+
+# --- bug ---
+[[bug]]
+title = { en = "The call in the wrong place", de = "Der Aufruf am falschen Ort" }
+task = { en = "The work should run in the thread. The program should print `main` and then `thread`.", de = "Die Arbeit soll im Thread laufen. Das Programm soll erst `main` und dann `thread` ausgeben." }
+hint = { en = "Does `target` get a function or its result?", de = "Bekommt `target` eine Funktion oder ihr Ergebnis?" }
+code = "import threading\n\n\ndef work():\n    print(\"thread\")\n\n\nthread = threading.Thread(target=work())\nprint(\"main\")\nthread.start()\nthread.join()\n"
+fixed = "import threading\n\n\ndef work():\n    print(\"thread\")\n\n\nthread = threading.Thread(target=work)\nprint(\"main\")\nthread.start()\nthread.join()\n"
+expect = "main\nthread"
+
+[[bug]]
+title = { en = "The forgotten await", de = "Das vergessene await" }
+task = { en = "The program should print `7`.", de = "Das Programm soll `7` ausgeben." }
+hint = { en = "What does calling an `async` function give you?", de = "Was liefert der Aufruf einer `async`-Funktion?" }
+code = "import asyncio\n\n\nasync def platform():\n    await asyncio.sleep(0)\n    return 7\n\n\nasync def main():\n    number = platform()\n    print(number)\n\n\nasyncio.run(main())\n"
+fixed = "import asyncio\n\n\nasync def platform():\n    await asyncio.sleep(0)\n    return 7\n\n\nasync def main():\n    number = await platform()\n    print(number)\n\n\nasyncio.run(main())\n"
+expect = "7"

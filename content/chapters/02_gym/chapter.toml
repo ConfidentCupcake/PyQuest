@@ -1,0 +1,15 @@
+id = "gym"
+order = 2
+map = "town"
+title = { en = "Gym: maths and number types", de = "Turnhalle: Rechnen und Zahlentypen" }
+icon = "factory:130"
+backdrop = "town"
+boss = "GiantRacoon"
+npc = "FighterRed"
+greeting = { en = "Time to train! Here you lift expressions instead of weights. Precedence and division decide who is strong.", de = "Training! Hier stemmst du Ausdrücke statt Gewichte. Rangfolge und Division entscheiden, wer stark ist." }
+projects = ["bmi", "trip"]
+rules = [
+  { en = "First `**`, then `*` `/` `//` `%`, then `+` `-`. Brackets go first.", de = "Zuerst `**`, dann `*` `/` `//` `%`, dann `+` `-`. Klammern gehen vor." },
+  { en = "`/` always gives a `float`, `//` rounds down, `%` is the remainder.", de = "`/` ergibt immer einen `float`, `//` rundet ab, `%` ist der Rest." },
+  { en = "`x += 2` means `x = x + 2`.", de = "`x += 2` bedeutet `x = x + 2`." },
+]

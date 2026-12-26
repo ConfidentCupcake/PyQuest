@@ -1,0 +1,15 @@
+id = "clocktower"
+order = 14
+map = "town"
+title = { en = "Clock tower: parser and interpreter", de = "Uhrturm: Parser und Interpreter" }
+icon = "Hourglass"
+backdrop = "castle"
+boss = "GiantRedSamurai"
+npc = "SorcererBlack"
+greeting = { en = "Wheels turn wheels, rules call rules. Up here you build a machine that understands arithmetic, down to the last bracket.", de = "Räder drehen Räder, Regeln rufen Regeln. Hier oben baust du eine Maschine, die Rechnen versteht, bis zur letzten Klammer." }
+projects = ["calculator2", "roman"]
+rules = [
+  { en = "One function per grammar rule. The strongest operators sit deepest.", de = "Eine Funktion pro Grammatikregel. Die stärksten Operatoren sitzen am tiefsten." },
+  { en = "`peek()` only looks, `advance()` uses the token up.", de = "`peek()` schaut nur, `advance()` verbraucht das Token." },
+  { en = "A tree is evaluated from the leaves up to the root.", de = "Ein Baum wird von den Blättern bis zur Wurzel ausgerechnet." },
+]

@@ -1,0 +1,26 @@
+title = { en = "Recursion warm-ups", de = "Rekursion zum Aufwärmen" }
+[task]
+en = """Write three small functions. Each one must call **itself**.
+
+- `factorial(n)`: `factorial(5)` is `5 * 4 * 3 * 2 * 1`, so `120`. `factorial(0)` is `1`.
+- `sum_digits(n)`: `sum_digits(4096)` is `4 + 0 + 9 + 6`, so `19`.
+- `nested_sum(items)`: the sum of all numbers in a list that may contain lists: `nested_sum([1, [2, 3], [4, [5]]])` is `15`.
+
+Do not change the lists that you receive.
+
+**Extra:** `flatten(items)` returns one flat list: `flatten([1, [2, [3]]])` is `[1, 2, 3]`."""
+de = """Schreib drei kleine Funktionen. Jede muss **sich selbst** aufrufen.
+
+- `factorial(n)`: `factorial(5)` ist `5 * 4 * 3 * 2 * 1`, also `120`. `factorial(0)` ist `1`.
+- `sum_digits(n)`: `sum_digits(4096)` ist `4 + 0 + 9 + 6`, also `19`.
+- `nested_sum(items)`: die Summe aller Zahlen einer Liste, die wieder Listen enthalten kann: `nested_sum([1, [2, 3], [4, [5]]])` ist `15`.
+
+Verändere die Listen nicht, die du bekommst.
+
+**Extra:** `flatten(items)` gibt eine einzige flache Liste zurück: `flatten([1, [2, [3]]])` ist `[1, 2, 3]`."""
+[[hints]]
+en = "`sum_digits`: the last digit is `n % 10`, the rest of the number is `n // 10`. Which numbers are already finished?"
+de = "`sum_digits`: Die letzte Ziffer ist `n % 10`, der Rest der Zahl `n // 10`. Welche Zahlen sind schon fertig?"
+[[hints]]
+en = "`nested_sum`: loop over the items. For a list, add `nested_sum(item)`, otherwise add the item itself."
+de = "`nested_sum`: Geh die Elemente durch. Bei einer Liste addiere `nested_sum(item)`, sonst das Element selbst."

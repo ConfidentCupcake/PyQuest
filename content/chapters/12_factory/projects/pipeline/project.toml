@@ -1,0 +1,36 @@
+title = { en = "Data pipeline", de = "Datenfließband" }
+[task]
+en = """The factory writes a log, `factory.log`:
+
+`2026-03-14 08:15 ERROR oven too hot`
+
+Some lines are empty, others have extra spaces. Build four stations:
+
+- `read_lines(path)`: a generator that yields the lines of a file, one by one
+- `clean(lines)`: a generator that skips empty lines and reduces all spaces to single ones
+- `only(lines, level)`: a generator that lets only one level through, such as `"ERROR"`. The level is always the **third** word.
+- `count_words(lines)`: returns a `Counter` with the words of all messages (everything after the level)
+
+The stations must be **lazy**: the checks connect them to an endless source and take only three lines.
+
+**Extra:** `batches(lines, size=10)` yields the lines in lists of ten. The last list may be shorter."""
+de = """Die Fabrik schreibt ein Protokoll, `factory.log`:
+
+`2026-03-14 08:15 ERROR oven too hot`
+
+Manche Zeilen sind leer, andere haben zu viele Leerzeichen. Bau vier Stationen:
+
+- `read_lines(path)`: ein Generator, der die Zeilen einer Datei einzeln liefert
+- `clean(lines)`: ein Generator, der leere Zeilen überspringt und mehrere Leerzeichen auf eines kürzt
+- `only(lines, level)`: ein Generator, der nur eine Stufe durchlässt, etwa `"ERROR"`. Die Stufe ist immer das **dritte** Wort.
+- `count_words(lines)`: gibt einen `Counter` mit den Wörtern aller Meldungen zurück (alles nach der Stufe)
+
+Die Stationen müssen **faul** sein: Die Prüfung schließt sie an eine endlose Quelle an und nimmt nur drei Zeilen.
+
+**Extra:** `batches(lines, size=10)` liefert die Zeilen in Zehnerlisten. Die letzte Liste darf kürzer sein."""
+[[hints]]
+en = "`\" \".join(line.split())` removes all extra spaces at once."
+de = "`\" \".join(line.split())` entfernt alle überflüssigen Leerzeichen auf einmal."
+[[hints]]
+en = "If a station collects everything in a list first, it is not lazy. Use `for line in lines:` with `yield` inside."
+de = "Sammelt eine Station zuerst alles in einer Liste, ist sie nicht faul. Nimm `for line in lines:` und darin `yield`."

@@ -1,0 +1,24 @@
+title = { en = "The toy chest", de = "Die Spielzeugkiste" }
+optional = true
+
+[task]
+en = """A `Chest` should behave like something that Python has built in:
+
+- `Chest("car", "ball")`, `len(chest)`, `"car" in chest`, `for toy in chest`, `chest[0]`
+- `chest + other` makes a **new** chest with all toys
+- two chests with the same toys are equal, whatever their order
+- `repr(chest)` gives `Chest('car', 'ball')`"""
+de = """Eine `Chest` soll sich verhalten wie etwas, das Python schon mitbringt:
+
+- `Chest("car", "ball")`, `len(chest)`, `"car" in chest`, `for toy in chest`, `chest[0]`
+- `chest + other` macht eine **neue** Kiste mit allen Spielzeugen
+- zwei Kisten mit denselben Spielzeugen sind gleich, egal in welcher Reihenfolge
+- `repr(chest)` ergibt `Chest('car', 'ball')`"""
+
+[[hints]]
+en = "`for` and `in` work by themselves when `__iter__` exists."
+de = "`for` und `in` gehen von selbst, wenn es `__iter__` gibt."
+
+[[hints]]
+en = "Compare the sorted lists."
+de = "Vergleiche die sortierten Listen."

@@ -1,0 +1,106 @@
+[[path]]
+name = "data"
+data = """{
+    "anna": {"points": [90, 75, 80], "city": "Ulm"},
+    "ben": {"points": [60], "city": "Bonn"},
+}"""
+goals = [
+  { path = "data[\"anna\"][\"city\"]", target = { en = "Anna's city", de = "Annas Stadt" } },
+  { path = "data[\"anna\"][\"points\"][0]", target = { en = "Anna's first points: 90", de = "Annas erste Punkte: 90" } },
+  { path = "data[\"ben\"][\"points\"]", target = { en = "the whole list of Ben's points", de = "die ganze Liste mit Bens Punkten" } },
+]
+rules = [
+  { en = "Every pair of brackets opens one box: `data[\"anna\"][\"points\"]`.", de = "Jedes Klammerpaar öffnet eine Kiste: `data[\"anna\"][\"points\"]`." },
+  { en = "Dictionaries need the key, lists the index (from 0).", de = "Dictionaries brauchen den Schlüssel, Listen den Index (ab 0)." },
+]
+[[path]]
+name = "post"
+data = """[
+    {"to": "Mia", "size": (30, 20), "stamps": ["red", "blue"]},
+    {"to": "Leo", "size": (10, 5), "stamps": []},
+    {"to": "Zoe", "size": (50, 40), "stamps": ["gold"]},
+]"""
+goals = [
+  { path = "post[1][\"to\"]", target = { en = "the name on the second letter", de = "der Name auf dem zweiten Brief" } },
+  { path = "post[2][\"stamps\"][0]", target = { en = "the gold stamp", de = "die goldene Marke" } },
+  { path = "post[0][\"size\"][1]", target = { en = "the number 20", de = "die Zahl 20" } },
+  { path = "post[0][\"stamps\"][1]", target = { en = "the blue stamp", de = "die blaue Marke" } },
+]
+
+[[trace]]
+code = "a = [1, 2]\nb = a\nc = a.copy()\nb.append(3)\na = [9]\nprint(len(a), len(b), len(c))"
+rules = [
+  { en = "If two names mean the same list, both see every change.", de = "Meinen zwei Namen dieselbe Liste, sehen beide jede Änderung." },
+  { en = "`copy()` makes an independent list.", de = "`copy()` macht eine unabhängige Liste." },
+]
+[[trace]]
+code = "counts = {}\nfor c in \"abba\":\n    counts[c] = counts.get(c, 0) + 1\nbest = max(counts.values())\nprint(best)"
+
+[[bug]]
+title = { en = "The shared list", de = "Die geteilte Liste" }
+task = { en = "Two teams start with the same players. Then only team B gets `Zoe`. The program should print `['Ann', 'Ben']` and then `['Ann', 'Ben', 'Zoe']`.", de = "Zwei Teams beginnen mit denselben Leuten. Dann bekommt nur Team B `Zoe` dazu. Das Programm soll `['Ann', 'Ben']` und dann `['Ann', 'Ben', 'Zoe']` ausgeben." }
+hint = { en = "How many lists are there really?", de = "Wie viele Listen gibt es wirklich?" }
+code = "team_a = [\"Ann\", \"Ben\"]\nteam_b = team_a\nteam_b.append(\"Zoe\")\nprint(team_a)\nprint(team_b)\n"
+fixed = "team_a = [\"Ann\", \"Ben\"]\nteam_b = team_a.copy()\nteam_b.append(\"Zoe\")\nprint(team_a)\nprint(team_b)\n"
+expect = "['Ann', 'Ben']\n['Ann', 'Ben', 'Zoe']"
+
+# --- Error Trainer ---
+[[errors]]
+code = "ages = {\"Mia\": 9}\nprint(ages[\"Ben\"])"
+fixes = [
+  "print(ages.get(\"Ben\", 0))",
+  "print(ages[Ben])",
+  "print(ages.get[\"Ben\"])",
+]
+output = "0"
+why = { en = "Ben is not in the dictionary. `get` gives a replacement instead of an error.", de = "Ben steht nicht im Dictionary. `get` gibt einen Ersatz statt eines Fehlers." }
+[[errors]]
+code = "point = (3, 5)\npoint[0] = 4\nprint(point)"
+fixes = [
+  "point = (4, point[1])",
+  "point = 4, ",
+  "point(0) = 4",
+]
+output = "(4, 5)"
+why = { en = "A tuple cannot be changed. Make a new one.", de = "Ein Tupel lässt sich nicht ändern. Mach ein neues." }
+[[errors]]
+code = "data = {\"pets\": [\"cat\"]}\nprint(data[\"pets\"][1])"
+fixes = [
+  "print(data[\"pets\"][0])",
+  "print(data[\"pets\", 0])",
+  "print(data[0][\"pets\"])",
+]
+output = "cat"
+why = { en = "The list has only one element, at place 0.", de = "Die Liste hat nur ein Element, auf Platz 0." }
+
+# --- trace ---
+[[trace]]
+code = "team = {\"Ann\": 3}\nteam[\"Ben\"] = team[\"Ann\"] + 1\nteam[\"Ann\"] = 0\nold = team.pop(\"Ben\")\nnames = list(team)\nprint(old, names)"
+
+# --- path ---
+[[path]]
+name = "post"
+data = "{\n    \"routes\": [\n        {\"to\": \"Ulm\", \"stops\": [\"Aal\", \"Bad\"]},\n        {\"to\": \"Kiel\", \"stops\": []},\n    ],\n    \"closed\": {\"sunday\": True, \"monday\": False},\n}"
+goals = [
+  { path = "post[\"routes\"][0][\"to\"]", target = { en = "where the first route goes: Ulm", de = "wohin die erste Strecke führt: Ulm" } },
+  { path = "post[\"routes\"][0][\"stops\"][1]", target = { en = "the second stop on the way to Ulm", de = "der zweite Halt auf dem Weg nach Ulm" } },
+  { path = "post[\"closed\"][\"sunday\"]", target = { en = "is the post office closed on Sundays?", de = "ist die Post sonntags geschlossen?" } },
+  { path = "post[\"routes\"][1][\"stops\"]", target = { en = "the empty list of stops", de = "die leere Liste der Halte" } },
+]
+
+# --- bug ---
+[[bug]]
+title = { en = "Nobody by this name", de = "Niemand mit diesem Namen" }
+task = { en = "The program should print `0` for a name that is not there.", de = "Das Programm soll `0` ausgeben, wenn ein Name fehlt." }
+hint = { en = "Which method knows a replacement?", de = "Welche Methode kennt einen Ersatz?" }
+code = "letters = {\"Ann\": 4, \"Ben\": 2}\nprint(letters[\"Zoe\"])\n"
+fixed = "letters = {\"Ann\": 4, \"Ben\": 2}\nprint(letters.get(\"Zoe\", 0))\n"
+expect = "0"
+
+[[bug]]
+title = { en = "The shy tuple", de = "Das schüchterne Tupel" }
+task = { en = "The program should print `1`: there is one stamp in the tuple.", de = "Das Programm soll `1` ausgeben: Im Tupel ist eine Briefmarke." }
+hint = { en = "What makes a tuple a tuple?", de = "Was macht ein Tupel zum Tupel?" }
+code = "stamps = (\"blue\")\nprint(len(stamps))\n"
+fixed = "stamps = (\"blue\",)\nprint(len(stamps))\n"
+expect = "1"

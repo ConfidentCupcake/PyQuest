@@ -1,0 +1,146 @@
+# --- maze ---
+[[maze]]
+kind = "maze"
+task = { en = "Your program steers the figure to the yellow field. `way` is a text of steps: `R` right, `L` left, `U` up, `D` down.", de = "Dein Programm steuert die Figur zum gelben Feld. `way` ist ein Text aus Schritten: `R` rechts, `L` links, `U` hoch, `D` runter." }
+starter = "way = \"RR\"\n"
+solution = "way = \"RRRRDDRR\"\n"
+items = [
+  { maze = ["#########", "#S....#.#", "###.#.#.#", "#...#..G#", "#########"], x = 1, y = 1 },
+]
+result = "way"
+wanted = ["RRRRDDRR"]
+rules = [
+  { en = "F5 runs your program. It gets `maze`, `x` and `y`, and has to set `way`.", de = "F5 startet dein Programm. Es bekommt `maze`, `x` und `y` und muss `way` setzen." },
+  { en = "`maze` is a list of rows. `#` is a hedge, `S` the start, `G` the goal: `maze[y][x]`.", de = "`maze` ist eine Liste aus Zeilen. `#` ist Hecke, `S` der Start, `G` das Ziel: `maze[y][x]`." },
+  { en = "Later one program has to solve **several** mazes.", de = "Später muss ein Programm **mehrere** Labyrinthe lösen." },
+]
+
+[[maze]]
+kind = "maze"
+task = { en = "A long corridor. Text can be multiplied: `\"R\" * 3` is `RRR`. Write the way short.", de = "Ein langer Flur. Text lässt sich malnehmen: `\"R\" * 3` ist `RRR`. Schreib den Weg kurz." }
+starter = "way = \"R\" * 3\n"
+solution = "way = \"R\" * 6 + \"D\" * 2 + \"L\" * 6\n"
+items = [
+  { maze = ["#########", "#S......#", "#######.#", "#G......#", "#########"], x = 1, y = 1 },
+]
+result = "way"
+wanted = ["RRRRRRDDLLLLLL"]
+
+[[maze]]
+kind = "maze"
+task = { en = "Two corridors of different length: one program for both! Walk right as long as the field to the right is no hedge.", de = "Zwei verschieden lange Flure: ein Programm für beide! Geh nach rechts, solange rechts keine Hecke ist." }
+starter = "way = \"\"\nif maze[y][x + 1] != \"#\":\n    way += \"R\"\n    x += 1\n"
+solution = "way = \"\"\nwhile maze[y][x + 1] != \"#\":\n    way += \"R\"\n    x += 1\n"
+items = [
+  { maze = ["######", "#S..G#", "######"], x = 1, y = 1 },
+  { maze = ["##########", "#S......G#", "##########"], x = 1, y = 1 },
+]
+result = "way"
+wanted = ["RRR", "RRRRRRR"]
+
+[[maze]]
+kind = "maze"
+task = { en = "A search for every maze: BFS. The next field and its way wait in the queue. Fill the gap at `???`.", de = "Eine Suche für jedes Labyrinth: BFS. Das nächste Feld und sein Weg warten in der Schlange. Füll die Lücke bei `???`." }
+starter = "from collections import deque\n\nSTEPS = [(\"R\", 1, 0), (\"L\", -1, 0), (\"D\", 0, 1), (\"U\", 0, -1)]\n\ntodo = deque([(x, y, \"\")])\nseen = {(x, y)}\nway = \"\"\nwhile todo:\n    x, y, path = todo.popleft()\n    if maze[y][x] == \"G\":\n        way = path\n        break\n    for letter, dx, dy in STEPS:\n        place = (x + dx, y + dy)\n        if maze[y + dy][x + dx] != \"#\" and place not in seen:\n            seen.add(place)\n            ???\n"
+solution = "from collections import deque\n\nSTEPS = [(\"R\", 1, 0), (\"L\", -1, 0), (\"D\", 0, 1), (\"U\", 0, -1)]\n\ntodo = deque([(x, y, \"\")])\nseen = {(x, y)}\nway = \"\"\nwhile todo:\n    x, y, path = todo.popleft()\n    if maze[y][x] == \"G\":\n        way = path\n        break\n    for letter, dx, dy in STEPS:\n        place = (x + dx, y + dy)\n        if maze[y + dy][x + dx] != \"#\" and place not in seen:\n            seen.add(place)\n            todo.append((x + dx, y + dy, path + letter))\n"
+items = [
+  { maze = ["###########", "#S..#...#.#", "##.##.#.#.#", "#.....#.#.#", "#.###.#...#", "#...#.###G#", "###########"], x = 1, y = 1 },
+  { maze = [
+  "#############",
+  "#....#......#",
+  "#.##.#.####.#",
+  "#.#S.#.#..#.#",
+  "#.####.#....#",
+  "#......#G##.#",
+  "#.########..#",
+  "#..........##",
+  "#############",
+], x = 3, y = 3 },
+  { maze = ["#########", "#G..#...#", "###.#.#.#", "#...#.#.#", "#.###.#.#", "#.....#S#", "#########"], x = 7, y = 5 },
+]
+result = "way"
+wanted = ["RDDRRRUURRDDDRRD", "RUULLLDDDDDDRRRRRRRRRURUULLLD", "UUUULLDDDDLLLLUURRUULL"]
+
+[[maze]]
+kind = "maze"
+task = { en = "This search finds the goal, but not on the **shortest** way. Which end of the queue is wrong?", de = "Diese Suche findet das Ziel, aber nicht auf dem **kürzesten** Weg. Welches Ende der Schlange ist falsch?" }
+starter = "from collections import deque\n\nSTEPS = [(\"R\", 1, 0), (\"L\", -1, 0), (\"D\", 0, 1), (\"U\", 0, -1)]\n\ntodo = deque([(x, y, \"\")])\nseen = {(x, y)}\nwhile todo:\n    x, y, way = todo.pop()\n    if maze[y][x] == \"G\":\n        break\n    for letter, dx, dy in STEPS:\n        place = (x + dx, y + dy)\n        if maze[y + dy][x + dx] != \"#\" and place not in seen:\n            seen.add(place)\n            todo.append((*place, way + letter))\n"
+solution = "from collections import deque\n\nSTEPS = [(\"R\", 1, 0), (\"L\", -1, 0), (\"D\", 0, 1), (\"U\", 0, -1)]\n\ntodo = deque([(x, y, \"\")])\nseen = {(x, y)}\nwhile todo:\n    x, y, way = todo.popleft()\n    if maze[y][x] == \"G\":\n        break\n    for letter, dx, dy in STEPS:\n        place = (x + dx, y + dy)\n        if maze[y + dy][x + dx] != \"#\" and place not in seen:\n            seen.add(place)\n            todo.append((*place, way + letter))\n"
+items = [
+  { maze = ["############", "#S.........#", "#.##.####..#", "#....#..#..#", "#.##.#..##.#", "#........G.#", "############"], x = 1, y = 1 },
+  { maze = ["##########", "#........#", "#.##..##.#", "#.#S...G.#", "#.##.###.#", "#........#", "##########"], x = 3, y = 3 },
+]
+result = "way"
+wanted = ["RRRDDDDRRRRR", "RRRR"]
+shortest = true
+
+# --- trace ---
+[[trace]]
+code = "stack = [1]\nstack.append(2)\nstack.append(3)\nfirst = stack.pop()\nstack.append(first * 2)\nprint(stack)"
+rules = [
+  { en = "A stack in slow motion: what came last goes first.", de = "Ein Stapel in Zeitlupe: Was zuletzt kam, geht zuerst." },
+]
+
+[[trace]]
+code = "from collections import deque\nline = deque([4, 5, 6])\nfirst = line.popleft()\nline.append(first * 2)\nsecond = line.popleft()\nlast = line.pop()\nprint(second + last)"
+
+[[trace]]
+code = "came = {\"C\": \"B\", \"B\": \"A\", \"A\": \"\"}\nplace, way = \"C\", \"\"\nwhile place:\n    way = place + way\n    place = came[place]\nprint(way)"
+
+# --- lines ---
+[[lines]]
+code = "from collections import deque\ntodo = deque([\"A\"])\nwhile todo:\n    place = todo.popleft()\n    print(place)\n    if len(place) < 3:\n        todo.append(place + \"b\")"
+output = "A\nAb\nAbb"
+rules = [
+  { en = "The queue comes before the loop that empties it.", de = "Die Schlange kommt vor der Schleife, die sie leert." },
+]
+
+[[lines]]
+code = "tree = {\"a\": [\"b\", \"c\"]}\ndef show(name):\n    print(name)\n    for child in tree.get(name, []):\n        show(child)\nshow(\"a\")"
+output = "a\nb\nc"
+
+[[lines]]
+code = "from heapq import heappop, heappush\nheap = []\nfor number in [5, 2, 8]:\n    heappush(heap, number)\nprint(heappop(heap))"
+output = "2"
+
+# --- errors ---
+[[errors]]
+code = "roads = {\"gate\": [\"well\"], \"well\": []}\nplace = \"gate\"\nnext_place = roads[place][0]\nprint(roads[next_place][0])"
+fixes = ["print(roads[next_place])", "print(roads[next_place][1])", "print(roads[0][next_place])"]
+output = "[]"
+why = { en = "The well is a dead end: its list is empty.", de = "Der Brunnen ist eine Sackgasse: Seine Liste ist leer." }
+
+[[errors]]
+code = "from collections import deque\nline = deque([\"Ann\", \"Bob\"])\nfirst = line.pop_left()\nprint(first)"
+fixes = ["first = line.popleft()", "first = line.pop(0)", "first = line.left()"]
+output = "Ann"
+why = { en = "The method is one word: `popleft`.", de = "Die Methode ist ein Wort: `popleft`." }
+
+[[errors]]
+code = "maze = [\"S..G\", \"####\"]\nx, y = 3, 0\nletter = maze[x][y]\nprint(letter)"
+fixes = ["letter = maze[y][x]", "letter = maze[x, y]", "letter = maze[x + y][x]"]
+output = "G"
+why = { en = "First the row, then the letter in it.", de = "Erst die Zeile, dann das Zeichen darin." }
+
+[[errors]]
+code = "came = {\"tower\": \"well\", \"well\": \"gate\"}\nplace = \"tower\"\nfor step in range(3):\n    place = came[place]\nprint(place)"
+fixes = ["    place = came.get(place, place)", "    place = came(place)", "    place = came[step]"]
+output = "gate"
+why = { en = "The gate came from nowhere. `get` stays there.", de = "Das Tor kam von nirgendwo. `get` bleibt dort stehen." }
+
+# --- bug ---
+[[bug]]
+title = { en = "The endless walk", de = "Der endlose Spaziergang" }
+task = { en = "The garden has a round path. The program should print how many places can be reached, `4`, but it never ends.", de = "Der Garten hat einen Rundweg. Das Programm soll ausgeben, wie viele Orte erreichbar sind, `4`, hört aber nie auf." }
+hint = { en = "Which places may go into `todo`, and when are they noted in `seen`?", de = "Welche Orte dürfen in `todo`, und wann werden sie in `seen` notiert?" }
+code = "roads = {\"gate\": [\"well\"], \"well\": [\"oak\", \"pond\"], \"oak\": [\"gate\"], \"pond\": []}\n\nseen, todo = [\"gate\"], [\"gate\"]\nwhile todo:\n    place = todo.pop()\n    for other in roads[place]:\n        if other not in todo:\n            seen.append(other)\n            todo.append(other)\nprint(len(seen))\n"
+fixed = "roads = {\"gate\": [\"well\"], \"well\": [\"oak\", \"pond\"], \"oak\": [\"gate\"], \"pond\": []}\n\nseen, todo = [\"gate\"], [\"gate\"]\nwhile todo:\n    place = todo.pop()\n    for other in roads[place]:\n        if other not in seen:\n            seen.append(other)\n            todo.append(other)\nprint(len(seen))\n"
+expect = "4"
+
+[[bug]]
+title = { en = "Undo gone wrong", de = "Rückgängig, aber falsch" }
+task = { en = "Undo twice should turn `abc` into `a`. The program prints `abc`.", de = "Zweimal Rückgängig soll aus `abc` wieder `a` machen. Das Programm gibt `abc` aus." }
+hint = { en = "Does the old or the new text go on the stack?", de = "Kommt der alte oder der neue Text auf den Stapel?" }
+code = "text, undo = \"\", []\nfor letter in \"abc\":\n    text += letter\n    undo.append(text)\n\nundo.pop()\ntext = undo.pop() + \"c\"\nprint(text)\n"
+fixed = "text, undo = \"\", []\nfor letter in \"abc\":\n    undo.append(text)\n    text += letter\n\nundo.pop()\ntext = undo.pop()\nprint(text)\n"
+expect = "a"

@@ -1,0 +1,183 @@
+# Code Golf: solve the task with as few characters as possible.
+# short is a very short solution, clear one that is nice to read. The outputs are checked by tools/validate.py.
+
+[[task]]
+id = "stars"
+title = { en = "A staircase", de = "Eine Treppe" }
+task = { en = "Read a number `n`. Print a staircase of stars: one star in the first line, `n` in the last.", de = "Lies eine Zahl `n`. Gib eine Treppe aus Sternen aus: ein Stern in der ersten Zeile, `n` in der letzten." }
+inputs = ["3", "5", "1"]
+outputs = ["*\n**\n***", "*\n**\n***\n****\n*****", "*"]
+short = """
+for i in range(int(input())):print("*"*-~i)"""
+clear = """
+n = int(input())
+for row in range(1, n + 1):
+    print("*" * row)"""
+
+[[task]]
+id = "mirror"
+title = { en = "The mirror", de = "Der Spiegel" }
+task = { en = "Read a line of text. Print it backwards.", de = "Lies eine Zeile Text. Gib sie rückwärts aus." }
+inputs = ["python", "a b c"]
+outputs = ["nohtyp", "c b a"]
+short = """
+print(input()[::-1])"""
+clear = """
+text = input()
+print(text[::-1])"""
+
+[[task]]
+id = "even"
+title = { en = "Even numbers", de = "Gerade Zahlen" }
+task = { en = "Read a number `n`. Print all even numbers from 2 to `n` in one line, with spaces between them.", de = "Lies eine Zahl `n`. Gib alle geraden Zahlen von 2 bis `n` in einer Zeile aus, mit Leerzeichen dazwischen." }
+inputs = ["10", "7", "2"]
+outputs = ["2 4 6 8 10", "2 4 6", "2"]
+short = """
+print(*range(2,int(input())+1,2))"""
+clear = """
+n = int(input())
+numbers = []
+for number in range(2, n + 1, 2):
+    numbers.append(str(number))
+print(" ".join(numbers))"""
+
+[[task]]
+id = "sum_digits"
+title = { en = "Sum of the digits", de = "Quersumme" }
+task = { en = "Read a whole number. Print the sum of its digits.", de = "Lies eine ganze Zahl. Gib die Summe ihrer Ziffern aus." }
+inputs = ["1234", "9", "90817"]
+outputs = ["10", "9", "25"]
+short = """
+print(sum(map(int,input())))"""
+clear = """
+total = 0
+for digit in input():
+    total += int(digit)
+print(total)"""
+
+[[task]]
+id = "vowels"
+title = { en = "Count the vowels", de = "Vokale zählen" }
+task = { en = "Read a line in small letters. Print how many of its letters are `a`, `e`, `i`, `o` or `u`.", de = "Lies eine Zeile in Kleinbuchstaben. Gib aus, wie viele ihrer Buchstaben `a`, `e`, `i`, `o` oder `u` sind." }
+inputs = ["hello world", "rhythm", "aeiou"]
+outputs = ["3", "0", "5"]
+short = """
+print(sum(c in"aeiou"for c in input()))"""
+clear = """
+count = 0
+for letter in input():
+    if letter in "aeiou":
+        count += 1
+print(count)"""
+
+[[task]]
+id = "palindrome"
+title = { en = "The same both ways", de = "Vorwärts wie rückwärts" }
+task = { en = "Read a word. Print `yes` if it reads the same backwards, otherwise `no`.", de = "Lies ein Wort. Gib `yes` aus, wenn es rückwärts gleich heißt, sonst `no`." }
+inputs = ["level", "python", "a"]
+outputs = ["yes", "no", "yes"]
+short = """
+s=input();print("yneos"[s!=s[::-1]::2])"""
+clear = """
+word = input()
+if word == word[::-1]:
+    print("yes")
+else:
+    print("no")"""
+
+[[task]]
+id = "fizz"
+title = { en = "Fizz Buzz", de = "Fizz Buzz" }
+task = { en = "Read a number `n`. Print the numbers from 1 to `n`, one per line. Instead of multiples of 3 print `Fizz`, instead of multiples of 5 `Buzz`, and for both `FizzBuzz`.", de = "Lies eine Zahl `n`. Gib die Zahlen von 1 bis `n` aus, eine je Zeile. Statt Vielfachen von 3 gib `Fizz` aus, statt Vielfachen von 5 `Buzz`, und bei beidem `FizzBuzz`." }
+inputs = ["15", "3"]
+outputs = ["1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz", "1\n2\nFizz"]
+short = """
+for i in range(int(input())):print(i%3//2*"Fizz"+i%5//4*"Buzz"or i+1)"""
+clear = """
+n = int(input())
+for number in range(1, n + 1):
+    text = ""
+    if number % 3 == 0:
+        text += "Fizz"
+    if number % 5 == 0:
+        text += "Buzz"
+    print(text or number)"""
+
+[[task]]
+id = "initials"
+title = { en = "Initials", de = "Anfangsbuchstaben" }
+task = { en = "Read a name with several words. Print the first letter of every word, without spaces.", de = "Lies einen Namen aus mehreren Wörtern. Gib den ersten Buchstaben jedes Wortes aus, ohne Leerzeichen." }
+inputs = ["Ada Lovelace", "Guido van Rossum"]
+outputs = ["AL", "GvR"]
+short = """
+for w in input().split():print(w[0],end="")"""
+clear = """
+letters = ""
+for word in input().split():
+    letters += word[0]
+print(letters)"""
+
+[[task]]
+id = "largest"
+title = { en = "The largest gap", de = "Der größte Abstand" }
+task = { en = "Read numbers in one line, separated by spaces. Print the largest minus the smallest.", de = "Lies Zahlen aus einer Zeile, getrennt durch Leerzeichen. Gib die größte minus die kleinste aus." }
+inputs = ["3 9 4", "-5 5", "7"]
+outputs = ["6", "10", "0"]
+short = """
+*a,=map(int,input().split());print(max(a)-min(a))"""
+clear = """
+numbers = []
+for text in input().split():
+    numbers.append(int(text))
+print(max(numbers) - min(numbers))"""
+
+[[task]]
+id = "unique"
+title = { en = "Every letter once", de = "Jeder Buchstabe einmal" }
+task = { en = "Read a word. Print its letters in the order of the alphabet, every letter only once.", de = "Lies ein Wort. Gib seine Buchstaben in der Reihenfolge des Alphabets aus, jeden nur einmal." }
+inputs = ["banana", "python"]
+outputs = ["abn", "hnopty"]
+short = """
+print(*sorted({*input()}),sep="")"""
+clear = """
+word = input()
+letters = sorted(set(word))
+print("".join(letters))"""
+
+[[task]]
+id = "table"
+title = { en = "Times table", de = "Einmaleins" }
+task = { en = "Read a number `n`. Print a table with `n` lines. Line `a` holds `a` times 1 to `n`, separated by spaces.", de = "Lies eine Zahl `n`. Gib eine Tabelle mit `n` Zeilen aus. Zeile `a` enthält `a` mal 1 bis `n`, getrennt durch Leerzeichen." }
+inputs = ["3", "5"]
+outputs = ["1 2 3\n2 4 6\n3 6 9", "1 2 3 4 5\n2 4 6 8 10\n3 6 9 12 15\n4 8 12 16 20\n5 10 15 20 25"]
+short = """
+n=int(input());r=range(1,n+1)
+for a in r:print(*[a*b for b in r])"""
+clear = """
+n = int(input())
+for a in range(1, n + 1):
+    row = []
+    for b in range(1, n + 1):
+        row.append(str(a * b))
+    print(" ".join(row))"""
+
+[[task]]
+id = "collatz"
+title = { en = "Down to one", de = "Hinunter zur Eins" }
+task = { en = "Read a number. If it is even, halve it. If it is odd, take it times 3 plus 1. Print how many steps it takes to reach 1.", de = "Lies eine Zahl. Ist sie gerade, halbiere sie. Ist sie ungerade, nimm sie mal 3 plus 1. Gib aus, wie viele Schritte es bis zur 1 sind." }
+inputs = ["6", "1", "27"]
+outputs = ["8", "0", "111"]
+short = """
+n=int(input());c=0
+while n>1:n=[n//2,n*3+1][n%2];c+=1
+print(c)"""
+clear = """
+number = int(input())
+steps = 0
+while number != 1:
+    if number % 2 == 0:
+        number //= 2
+    else:
+        number = number * 3 + 1
+    steps += 1
+print(steps)"""

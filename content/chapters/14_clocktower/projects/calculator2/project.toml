@@ -1,0 +1,30 @@
+title = { en = "Calculator 2.0", de = "Taschenrechner 2.0" }
+files = ["lexer.py", "nodes.py", "calc.py"]
+[task]
+en = """A calculator that understands whole expressions, without `eval`.
+
+- `lexer.py` is ready to use. You may replace it with your own from the printing press.
+- `nodes.py`: the parts of the syntax tree, `Number` (with `value`) and `BinOp` (with `left`, `operator`, `right`), both children of `Node`.
+- `calc.py`: `parse(text)` returns the tree, `evaluate(node)` its value, and `calculate(text)` does both.
+- `2 * (3 + 4.5)` gives `15.0`, `10 - 4 - 3` gives `3.0`, and `-2 * 3` gives `-6.0`.
+- An invalid expression such as `2 +`, `(3` or `4 5` raises `ParseError`.
+
+**Extra:** variables. `calculate(text, variables)` gets a dictionary: `"x = 5"` stores the value and returns it, `"x * 2"` uses it. An unknown name raises `ParseError` or `NameError`."""
+de = """Ein Taschenrechner, der ganze Ausdrücke versteht, ohne `eval`.
+
+- `lexer.py` ist fertig. Du darfst sie durch deine eigene aus der Druckerei ersetzen.
+- `nodes.py`: die Teile des Syntaxbaums, `Number` (mit `value`) und `BinOp` (mit `left`, `operator`, `right`), beide Kinder von `Node`.
+- `calc.py`: `parse(text)` gibt den Baum zurück, `evaluate(node)` seinen Wert, und `calculate(text)` macht beides.
+- `2 * (3 + 4.5)` ergibt `15.0`, `10 - 4 - 3` ergibt `3.0` und `-2 * 3` ergibt `-6.0`.
+- Ein ungültiger Ausdruck wie `2 +`, `(3` oder `4 5` löst `ParseError` aus.
+
+**Extra:** Variablen. `calculate(text, variables)` bekommt ein Dictionary: `"x = 5"` speichert den Wert und gibt ihn zurück, `"x * 2"` benutzt ihn. Ein unbekannter Name löst `ParseError` oder `NameError` aus."""
+[[hints]]
+en = "Write a class `Parser` with `peek()`, `advance()` and one method per rule: `sum`, `product`, `factor`."
+de = "Schreib eine Klasse `Parser` mit `peek()`, `advance()` und einer Methode pro Regel: `sum`, `product`, `factor`."
+[[hints]]
+en = "`-5` can be stored as `BinOp(Number(0), \"-\", Number(5))`. Then you need no third class."
+de = "`-5` lässt sich als `BinOp(Number(0), \"-\", Number(5))` speichern. Dann brauchst du keine dritte Klasse."
+[[hints]]
+en = "After parsing, all tokens must be used up. If `peek()` still finds one, raise `ParseError`."
+de = "Nach dem Parsen müssen alle Tokens verbraucht sein. Findet `peek()` noch eins, löse `ParseError` aus."

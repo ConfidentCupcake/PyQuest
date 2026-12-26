@@ -1,0 +1,32 @@
+title = { en = "How strong is it?", de = "Wie stark ist es?" }
+map = "town"
+at = "spytower"
+person = "Monk"
+after = ["library", "spytower"]
+ask = { en = "Glitch guessed my password. I need somebody who judges the new one.", de = "Glitch hat mein Passwort erraten. Jemand muss das neue beurteilen." }
+
+[task]
+en = """Write the function `strength(password)`. It gives one point for each of these:
+
+- at least 10 characters
+- at least one digit
+- small **and** capital letters
+- the word `password` is not in it, no matter how it is written
+
+It returns `"weak"` for 0 to 2 points, `"okay"` for 3 and `"strong"` for 4."""
+de = """Schreibe die Funktion `strength(password)`. Es gibt je einen Punkt für:
+
+- mindestens 10 Zeichen
+- mindestens eine Ziffer
+- kleine **und** große Buchstaben
+- das Wort `password` kommt nicht vor, egal wie es geschrieben ist
+
+Bei 0 bis 2 Punkten liefert sie `"weak"`, bei 3 `"okay"` und bei 4 `"strong"`."""
+
+[[hints]]
+en = "`password.lower()` differs from `password` as soon as there is a capital letter."
+de = "`password.lower()` unterscheidet sich von `password`, sobald ein großer Buchstabe vorkommt."
+
+[[hints]]
+en = "Go through the characters with a loop and ask `char.isdigit()`."
+de = "Geh die Zeichen mit einer Schleife durch und frag `char.isdigit()`."

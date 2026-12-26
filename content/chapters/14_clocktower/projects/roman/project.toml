@@ -1,0 +1,20 @@
+title = { en = "Roman numbers", de = "Römische Zahlen" }
+optional = true
+
+[task]
+en = """The old clock shows Roman numbers. Write:
+
+- `to_roman(n)` for 1 to 3999: 4 is `IV`, 9 is `IX`, 1994 is `MCMXCIV`
+- `from_roman(text)`: the way back"""
+de = """Die alte Uhr zeigt römische Zahlen. Schreib:
+
+- `to_roman(n)` für 1 bis 3999: 4 ist `IV`, 9 ist `IX`, 1994 ist `MCMXCIV`
+- `from_roman(text)`: der Weg zurück"""
+
+[[hints]]
+en = "Put pairs such as `(900, \"CM\")` and `(4, \"IV\")` into a list, big ones first."
+de = "Leg Paare wie `(900, \"CM\")` und `(4, \"IV\")` in eine Liste, große zuerst."
+
+[[hints]]
+en = "Backwards: a sign that is smaller than the next one is subtracted."
+de = "Rückwärts: Ein Zeichen, das kleiner ist als das nächste, wird abgezogen."

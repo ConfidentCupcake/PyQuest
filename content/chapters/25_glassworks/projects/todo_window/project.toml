@@ -1,0 +1,37 @@
+title = { en = "The to-do list", de = "Die Aufgabenliste" }
+
+[task]
+en = """A list that forgets nothing. The class `TodoApp(window, path)` in `main.py` has these widgets:
+
+- `entry`: the line for a new task
+- `add_button`: puts the text of `entry` at the end of the list and empties the field. Empty texts and texts of only spaces are not added.
+- `listbox`: a `tk.Listbox` with all tasks
+- `delete_button`: removes the selected task. If nothing is selected, nothing happens.
+- `info`: a `Label` such as `3 tasks`
+
+After **every** change the list is saved as JSON in `path`. When the program starts, it is loaded again. If the file is missing, the list is empty.
+
+**Extra:** `done_button` marks the selected task with `✓ ` in front, and takes the mark away again."""
+de = """Eine Liste, die nichts vergisst. Die Klasse `TodoApp(window, path)` in `main.py` hat diese Widgets:
+
+- `entry`: die Zeile für eine neue Aufgabe
+- `add_button`: hängt den Text aus `entry` an die Liste an und leert das Feld. Leere Texte und Texte nur aus Leerzeichen kommen nicht dazu.
+- `listbox`: eine `tk.Listbox` mit allen Aufgaben
+- `delete_button`: entfernt die ausgewählte Aufgabe. Ist nichts ausgewählt, passiert nichts.
+- `info`: ein `Label` wie `3 tasks`
+
+Nach **jeder** Änderung wird die Liste als JSON in `path` gespeichert. Beim Start wird sie wieder geladen. Fehlt die Datei, ist die Liste leer.
+
+**Extra:** `done_button` setzt vor die ausgewählte Aufgabe ein `✓ ` und nimmt es auch wieder weg."""
+
+[[hints]]
+en = """Keep the tasks in a list `self.tasks`. One method `show()` empties the listbox and fills it anew: `self.listbox.delete(0, "end")`."""
+de = """Halte die Aufgaben in einer Liste `self.tasks`. Eine Methode `show()` leert die Listbox und füllt sie neu: `self.listbox.delete(0, "end")`."""
+
+[[hints]]
+en = "`self.listbox.curselection()` returns a tuple of the selected places. It is empty if nothing is selected."
+de = "`self.listbox.curselection()` gibt ein Tupel mit den ausgewählten Stellen zurück. Es ist leer, wenn nichts ausgewählt ist."
+
+[[hints]]
+en = "One method `changed()` that saves and shows saves you from forgetting it somewhere."
+de = "Eine Methode `changed()`, die speichert und anzeigt, bewahrt dich davor, es irgendwo zu vergessen."

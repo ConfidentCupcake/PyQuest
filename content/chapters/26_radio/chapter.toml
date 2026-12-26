@@ -1,0 +1,16 @@
+id = "radio"
+order = 26
+map = "island"
+title = { en = "Radio house: websites", de = "Funkhaus: Websites" }
+icon = "Talk"
+backdrop = "night"
+boss = "TenguRed"
+npc = "Villager5"
+greeting = { en = "Hello, world! And I mean that literally: whatever you send from here can be read everywhere. So please check twice what comes back.", de = "Hallo, Welt! Und das meine ich wörtlich: Was du von hier sendest, kann man überall lesen. Prüf also bitte doppelt, was zurückkommt." }
+projects = ["mini_flask", "guest_book", "flask_site"]
+rules = [
+  { en = "Request in, response out: an address, then a status and a text.", de = "Anfrage hinein, Antwort heraus: eine Adresse, dann ein Status und ein Text." },
+  { en = "`GET` fetches, `POST` changes. After a `POST` comes a redirect.", de = "`GET` holt, `POST` ändert. Nach einem `POST` kommt eine Weiterleitung." },
+  { en = "Whatever comes from outside is checked on the server and escaped in the page.", de = "Was von außen kommt, wird auf dem Server geprüft und in der Seite entschärft." },
+  { en = "`debug=True` never on the internet.", de = "`debug=True` nie im Internet." },
+]

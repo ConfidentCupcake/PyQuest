@@ -1,0 +1,118 @@
+[[trace]]
+code = "def make(step):\n    total = 0\n    def add():\n        nonlocal total\n        total += step\n        return total\n    return add\n\nfive = make(5)\ntwo = make(2)\na = five()\nb = five()\nc = two()\nprint(a + b + c)"
+rules = [
+  { en = "Every call of the outer function creates its own variables.", de = "Jeder Aufruf der äußeren Funktion legt eigene Variablen an." },
+  { en = "The inner function keeps them between its calls.", de = "Die innere Funktion behält sie zwischen ihren Aufrufen." },
+]
+[[lines]]
+code = "def framed(function):\n    def wrapper(text):\n        return \"[\" + function(text) + \"]\"\n    return wrapper\n@framed\ndef loud(text):\n    return text.upper()\nprint(loud(\"hi\"))"
+output = "[HI]"
+rules = [
+  { en = "`return wrapper` belongs to the outer function, not into the wrapper.", de = "`return wrapper` gehört zur äußeren Funktion, nicht in den Wrapper." },
+  { en = "The `@` line stands directly above its function.", de = "Die `@`-Zeile steht direkt über ihrer Funktion." },
+]
+[[bug]]
+title = { en = "The silent decorator", de = "Der stumme Dekorator" }
+task = { en = "The program should print `calling` and then `12`. Instead of 12 it prints `None`.", de = "Das Programm soll `calling` und dann `12` ausgeben. Statt 12 kommt `None`." }
+hint = { en = "What does the wrapper do with the result of the original function?", de = "Was macht der Wrapper mit dem Ergebnis der Originalfunktion?" }
+code = "def announce(function):\n    def wrapper(*args):\n        print(\"calling\")\n        function(*args)\n    return wrapper\n\n\n@announce\ndef multiply(a, b):\n    return a * b\n\n\nprint(multiply(3, 4))\n"
+fixed = "def announce(function):\n    def wrapper(*args):\n        print(\"calling\")\n        return function(*args)\n    return wrapper\n\n\n@announce\ndef multiply(a, b):\n    return a * b\n\n\nprint(multiply(3, 4))\n"
+expect = "calling\n12"
+
+# --- Error Trainer ---
+[[errors]]
+code = "def twice(function):\n    return function() + function()\n\nprint(twice(4))"
+at = 4
+fixes = [
+  "print(twice(lambda: 4))",
+  "print(twice(\"4\"))",
+  "print(twice(4()))",
+]
+output = "8"
+why = { en = "`twice` calls what it gets. A number cannot be called.", de = "`twice` ruft auf, was es bekommt. Eine Zahl kann man nicht aufrufen." }
+[[errors]]
+code = "def counter():\n    n = 0\n    def step():\n        n += 1\n        return n\n    return step\n\nprint(counter()())"
+at = 3
+fixes = [
+  "    def step(n=n):",
+  "    def step(count):",
+  "    def n():",
+]
+output = "1"
+why = { en = "`n += 1` makes `n` local. The parameter brings the outer value in. `nonlocal n` would work as well.", de = "`n += 1` macht `n` lokal. Der Parameter holt den äußeren Wert herein. `nonlocal n` ginge auch." }
+[[errors]]
+code = "def loud(text):\n    return text.upper()\n\ndef build(function):\n    return function(\"hi\")\n\nprint(build(loud()))"
+fixes = [
+  "print(build(loud))",
+  "print(build(loud(\"hi\")))",
+  "print(build(\"loud\"))",
+]
+output = "HI"
+why = { en = "`loud()` calls the function at once. Without the brackets, you hand over the function itself.", de = "`loud()` ruft die Funktion sofort auf. Ohne Klammern übergibst du die Funktion selbst." }
+
+# --- wrap ---
+[[wrap]]
+code = "def bang(f):\n    def inner():\n        return f() + \"!\"\n    return inner\n\ndef star(f):\n    def inner():\n        return \"*\" + f() + \"*\"\n    return inner\n\ndef twice(f):\n    def inner():\n        return f() + f()\n    return inner"
+function = "def say():\n    return \"hi\""
+call = "say()"
+orders = [
+  ["star", "twice", "bang"],
+  ["twice", "bang", "star"],
+]
+rules = [
+  { en = "`@a` above `@b` means: `a(b(f))`.", de = "`@a` über `@b` heißt: `a(b(f))`." },
+  { en = "So the lowest one is wrapped around first, and the top one is outside.", de = "Der unterste wird also zuerst herumgewickelt, der oberste ist außen." },
+]
+
+[[wrap]]
+code = "def plus(f):\n    def inner(n):\n        return f(n) + 1\n    return inner\n\ndef double(f):\n    def inner(n):\n        return f(n) * 2\n    return inner\n\ndef square(f):\n    def inner(n):\n        return f(n) ** 2\n    return inner"
+function = "def same(n):\n    return n"
+call = "same(3)"
+orders = [
+  ["plus", "double", "square"],
+  ["square", "plus", "double"],
+  ["double", "square", "plus"],
+]
+
+[[wrap]]
+code = "def box(f):\n    def inner():\n        return \"[\" + f() + \"]\"\n    return inner\n\ndef cut(f):\n    def inner():\n        return f()[1:]\n    return inner\n\ndef back(f):\n    def inner():\n        return f()[::-1]\n    return inner"
+function = "def word():\n    return \"abc\""
+call = "word()"
+orders = [
+  ["box", "cut", "back"],
+  ["cut", "back", "box"],
+  ["back", "box", "cut"],
+]
+
+# --- trace ---
+[[trace]]
+code = "def twice(function):\n    def wrapper(n):\n        return function(function(n))\n    return wrapper\n\n@twice\ndef add_three(n):\n    return n + 3\n\na = add_three(1)\nb = add_three(a)\nprint(a, b)"
+
+[[trace]]
+code = "def total(*numbers, **options):\n    result = sum(numbers)\n    if options.get(\"half\"):\n        result //= 2\n    return result\n\na = total(4, 6)\nb = total(4, 6, half=True)\nfirst, *rest = [a, b, 1]\nprint(first, rest)"
+
+# --- lines ---
+[[lines]]
+code = "def counter():\n    count = 0\n    def step():\n        nonlocal count\n        count += 1\n        return count\n    return step\nnext_number = counter()\nnext_number()\nprint(next_number())"
+output = "2"
+
+[[lines]]
+code = "from contextlib import contextmanager\n@contextmanager\ndef door():\n    print(\"open\")\n    yield\n    print(\"close\")\nwith door():\n    print(\"inside\")"
+output = "open\ninside\nclose"
+
+# --- bug ---
+[[bug]]
+title = { en = "The nameless craftsman", de = "Der namenlose Handwerker" }
+task = { en = "The program should print `hammer`, not `wrapper`.", de = "Das Programm soll `hammer` ausgeben, nicht `wrapper`." }
+hint = { en = "Something from `functools` keeps the name.", de = "Etwas aus `functools` behält den Namen." }
+code = "def tool(function):\n    def wrapper(*args):\n        return function(*args)\n    return wrapper\n\n\n@tool\ndef hammer():\n    pass\n\n\nprint(hammer.__name__)\n"
+fixed = "from functools import wraps\n\n\ndef tool(function):\n    @wraps(function)\n    def wrapper(*args):\n        return function(*args)\n    return wrapper\n\n\n@tool\ndef hammer():\n    pass\n\n\nprint(hammer.__name__)\n"
+expect = "hammer"
+
+[[bug]]
+title = { en = "The basket that remembers", de = "Der Korb mit Gedächtnis" }
+task = { en = "Every call without a basket should start with an empty one. The program should print `['axe'] ['saw']`.", de = "Jeder Aufruf ohne Korb soll mit einem leeren beginnen. Das Programm soll `['axe'] ['saw']` ausgeben." }
+hint = { en = "When is the default value made?", de = "Wann entsteht der Standardwert?" }
+code = "def pack(tool, basket=[]):\n    basket.append(tool)\n    return basket\n\n\nfirst = pack(\"axe\")\nsecond = pack(\"saw\")\nprint(first, second)\n"
+fixed = "def pack(tool, basket=None):\n    basket = basket or []\n    basket.append(tool)\n    return basket\n\n\nfirst = pack(\"axe\")\nsecond = pack(\"saw\")\nprint(first, second)\n"
+expect = "['axe'] ['saw']"

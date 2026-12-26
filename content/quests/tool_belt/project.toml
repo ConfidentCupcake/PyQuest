@@ -1,0 +1,28 @@
+title = { en = "The tool belt", de = "Der Werkzeuggürtel" }
+map = "harbour"
+at = "guild"
+person = "Monk"
+after = ["factory", "guild"]
+ask = { en = "I always do the same steps in a row. Can you tie them together?", de = "Ich mache immer dieselben Schritte nacheinander. Kannst du sie zusammenbinden?" }
+
+[task]
+en = """Write `belt(*steps)`. It takes any number of functions and returns **one new function**. That function gives its value to the first step, the result to the second one, and so on.
+
+- `belt()` without steps returns the value unchanged.
+- The new function has a list `log`. Each call adds the values after every step as a list.
+
+`double = belt(str.strip, str.upper)`, then `double(" hi ")` gives `"HI"`, and `double.log` is `[["hi", "HI"]]`."""
+de = """Schreibe `belt(*steps)`. Sie nimmt beliebig viele Funktionen und liefert **eine neue Funktion**. Diese gibt ihren Wert an den ersten Schritt, das Ergebnis an den zweiten und so weiter.
+
+- `belt()` ohne Schritte liefert den Wert unverändert zurück.
+- Die neue Funktion hat eine Liste `log`. Jeder Aufruf hängt die Werte nach jedem Schritt als Liste an.
+
+`double = belt(str.strip, str.upper)`, dann ergibt `double(" hi ")` `"HI"`, und `double.log` ist `[["hi", "HI"]]`."""
+
+[[hints]]
+en = "A function inside a function still knows `steps`: a closure."
+de = "Eine Funktion in einer Funktion kennt `steps` weiterhin: eine Closure."
+
+[[hints]]
+en = "Functions are objects: `run.log = []` works."
+de = "Funktionen sind Objekte: `run.log = []` funktioniert."

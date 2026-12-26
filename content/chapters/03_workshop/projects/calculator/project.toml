@@ -1,0 +1,26 @@
+title = { en = "Calculator", de = "Taschenrechner" }
+[task]
+en = """Write a calculator for two numbers.
+
+- Ask for the **first number**, the **operator** and the **second number**, in this order.
+- Support `+`, `-`, `*` and `/`.
+- Print the result as the last thing.
+- Dividing by zero must not crash. Print a friendly message that contains the word `zero`.
+- For an unknown operator, print a message that contains the word `unknown`.
+
+Decimal numbers must work too: `2.5 * 4` is `10`."""
+de = """Schreib einen Taschenrechner für zwei Zahlen.
+
+- Frage nach der **ersten Zahl**, dem **Rechenzeichen** und der **zweiten Zahl**, in dieser Reihenfolge.
+- Er kann `+`, `-`, `*` und `/`.
+- Gib das Ergebnis als Letztes aus.
+- Teilen durch null darf nicht abstürzen. Gib eine freundliche Meldung aus, die das Wort `zero` enthält.
+- Bei einem unbekannten Rechenzeichen kommt eine Meldung mit dem Wort `unknown`.
+
+Kommazahlen gehen auch: `2.5 * 4` ist `10`."""
+[[hints]]
+en = "Convert both numbers with `float()`. The operator stays a text."
+de = "Wandle beide Zahlen mit `float()` um. Das Rechenzeichen bleibt ein Text."
+[[hints]]
+en = "Check for zero **before** you divide: `elif operator == \"/\" and second == 0:`"
+de = "Prüfe auf null, **bevor** du teilst: `elif operator == \"/\" and second == 0:`"

@@ -1,0 +1,1255 @@
+# The first task of every mini-game, played together with the player (see pyquest/states/coach.py).
+#
+# [name]          the game; its other keys are the round that is played
+# [[name.steps]]  keys: the keys that work in this step ("text" stands for typing). Without keys, Enter goes on.
+#                 until: the step is done when this is true. s is the screen, r its round, typed the entry.
+#                 look: a rectangle on the 480 x 270 canvas to point at
+#                 en, de: at most two lines
+
+# --- questions ---------------------------------------------------------------
+[drill]
+[[drill.drills]]
+id = "tutorial:1"
+kind = "value"
+code = "2 + 3"
+answer = "5"
+why = { en = "2 + 3 is 5.", de = "2 + 3 ist 5." }
+[[drill.drills]]
+id = "tutorial:2"
+kind = "prints"
+code = "print(\"a\")\nprint(\"b\")"
+answer = "a\nb"
+why = { en = "Every `print` starts a new line.", de = "Jedes `print` beginnt eine neue Zeile." }
+
+[[drill.steps]]
+look = [130, 30, 340, 118]
+en = "Here is the question. A monster falls while you think. Now, while you learn, it waits for you."
+de = "Hier steht die Frage. Während du nachdenkst, fällt ein Monster herunter. Jetzt beim Üben wartet es auf dich."
+[[drill.steps]]
+keys = ["text"]
+until = "typed == '5'"
+look = [90, 154, 300, 18]
+en = "Type the value of the expression into this line: `5`"
+de = "Tippe den Wert des Ausdrucks in diese Zeile: `5`"
+[[drill.steps]]
+keys = ["enter"]
+until = "s.feedback"
+en = "Enter shoots. The answer counts now."
+de = "Enter schießt. Jetzt zählt die Antwort."
+[[drill.steps]]
+keys = ["enter"]
+until = "r.index == 1"
+en = "Hit! Below you can read why the answer is right. This text also comes after a mistake. Enter goes on."
+de = "Treffer! Unten steht, warum die Antwort stimmt. Diesen Text gibt es auch nach einem Fehler. Weiter mit Enter."
+[[drill.steps]]
+keys = ["text"]
+until = "typed == 'a'"
+look = [130, 30, 340, 118]
+en = "This program prints **two lines**. Type the first one: `a`"
+de = "Dieses Programm gibt **zwei Zeilen** aus. Tippe die erste: `a`"
+[[drill.steps]]
+keys = ["shift+enter"]
+until = "typed == 'a\\n'"
+en = "Hold Shift and press Enter. That starts a new line and does not send the answer yet."
+de = "Halte Shift und drücke Enter. Das beginnt eine neue Zeile und schickt die Antwort noch nicht ab."
+[[drill.steps]]
+keys = ["text"]
+until = "typed == 'a\\nb'"
+en = "Now the second line: `b`"
+de = "Jetzt die zweite Zeile: `b`"
+[[drill.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "Send it with Enter, read the explanation, and go on with Enter."
+de = "Schick sie mit Enter ab, lies die Erklärung und geh mit Enter weiter."
+
+# --- Type Sorter -------------------------------------------------------------
+[sorter]
+values = ["3.5", "\"42\""]
+[[sorter.steps]]
+look = [56, 180, 368, 46]
+en = "Values fall from the sky. Each of these four bins takes one type: `int`, `float`, `str` or `bool`."
+de = "Werte fallen vom Himmel. Jeder dieser vier Behälter nimmt einen Typ: `int`, `float`, `str` oder `bool`."
+[[sorter.steps]]
+look = [152, 30, 80, 24]
+en = "`3.5` has a dot, so it is a `float`. The bright column already stands above the right bin."
+de = "`3.5` hat einen Punkt, ist also ein `float`. Die helle Spalte steht schon über dem richtigen Behälter."
+[[sorter.steps]]
+keys = ["down"]
+until = "r.index == 1"
+en = "Press Down to let the value drop. In a real round it falls by itself."
+de = "Drücke Runter, damit der Wert fällt. In einer echten Runde fällt er von selbst."
+[[sorter.steps]]
+keys = ["right"]
+until = "r.lane == 2"
+look = [248, 180, 80, 46]
+en = "`\"42\"` looks like a number, but the quotes make it text. Press Right to move it above `str`."
+de = "`\"42\"` sieht aus wie eine Zahl, aber die Anführungszeichen machen Text daraus. Mit Rechts kommt es über `str`."
+[[sorter.steps]]
+keys = ["down"]
+until = "r.over"
+en = "And drop it with Down."
+de = "Und fallen lassen mit Runter."
+
+# --- Weight Rack -------------------------------------------------------------
+[weight]
+expressions = ["2 + 3 * 4"]
+[[weight.steps]]
+look = [110, 26, 260, 34]
+en = "First work out the calculation. `*` goes before `+`: `3 * 4` is 12, plus 2 is **14**."
+de = "Rechne zuerst die Aufgabe aus. `*` geht vor `+`: `3 * 4` ist 12, plus 2 ist **14**."
+[[weight.steps]]
+keys = ["right"]
+until = "PLATES[s.plate] == 10"
+look = [96, 72, 288, 24]
+en = "There is no plate with 14. You build it from several plates. Press Right until 10 is marked."
+de = "Eine Scheibe mit 14 gibt es nicht. Du baust sie aus mehreren. Drücke Rechts, bis 10 markiert ist."
+[[weight.steps]]
+keys = ["up"]
+until = "10 in s.load"
+en = "Press Up to put this plate on the bar."
+de = "Drücke Hoch, um diese Scheibe auf die Stange zu legen."
+[[weight.steps]]
+keys = ["left"]
+until = "PLATES[s.plate] == 2"
+look = [112, 98, 256, 18]
+en = "Here you see what is on the bar. 4 are still missing. Press Left until 2 is marked."
+de = "Hier steht, was auf der Stange liegt. Es fehlen noch 4. Drücke Links, bis 2 markiert ist."
+[[weight.steps]]
+keys = ["up"]
+until = "s.load.count(2) == 2"
+en = "Press Up twice. You can use the same plate as often as you like."
+de = "Drücke zweimal Hoch. Du kannst dieselbe Scheibe beliebig oft nehmen."
+[[weight.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "10 + 2 + 2 = 14. Now lift with Enter. Down would take a plate off again."
+de = "10 + 2 + 2 = 14. Jetzt mit Enter heben. Runter würde eine Scheibe wieder abnehmen."
+
+# --- Trace -------------------------------------------------------------------
+[trace]
+code = "x = 2\ny = x + 3\nx = y * 2"
+[[trace.steps]]
+look = [14, 26, 288, 176]
+en = "The program runs one line at a time. The yellow mark on the left shows the line that has just run."
+de = "Das Programm läuft Zeile für Zeile. Die gelbe Marke links zeigt die Zeile, die gerade gelaufen ist."
+[[trace.steps]]
+keys = ["text"]
+until = "typed == '2'"
+look = [90, 205, 300, 40]
+en = "The question is here. After line 1, `x` holds the value 2. Type `2`"
+de = "Hier steht die Frage. Nach Zeile 1 hat `x` den Wert 2. Tippe `2`"
+[[trace.steps]]
+keys = ["enter"]
+until = "r.index == 1"
+en = "Send the answer with Enter, then go on with Enter."
+de = "Schick die Antwort mit Enter ab, dann weiter mit Enter."
+[[trace.steps]]
+keys = ["text"]
+until = "typed == '5'"
+look = [308, 26, 162, 176]
+en = "This box remembers every value for you. `x` is 2, so `x + 3` is 5. Type `5`"
+de = "Dieser Kasten merkt sich alle Werte für dich. `x` ist 2, also ist `x + 3` gleich 5. Tippe `5`"
+[[trace.steps]]
+keys = ["enter"]
+until = "r.index == 2"
+en = "Again Enter to answer and Enter to go on."
+de = "Wieder Enter zum Antworten und Enter zum Weitergehen."
+[[trace.steps]]
+keys = ["text"]
+until = "typed == '10'"
+en = "Now `x` gets a new value, and the old one is gone: `5 * 2`. Type `10`"
+de = "Jetzt bekommt `x` einen neuen Wert, der alte ist weg: `5 * 2`. Tippe `10`"
+[[trace.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "Enter to answer, Enter to finish."
+de = "Enter zum Antworten, Enter zum Beenden."
+
+# --- Path Finder -------------------------------------------------------------
+[path]
+name = "data"
+data = "{\"name\": \"Mia\", \"pets\": [\"cat\", \"dog\"]}"
+goals = [{ path = "data[\"pets\"][1]", target = { en = "the dog", de = "der Hund" } }]
+[[path.steps]]
+look = [30, 26, 420, 160]
+en = "This is the data. The parcel has to reach the value that is named below: the dog."
+de = "Das sind die Daten. Das Paket muss zu dem Wert, der unten genannt ist: zum Hund."
+[[path.steps]]
+keys = ["text"]
+until = "typed == 'data'"
+look = [90, 226, 300, 18]
+en = "Every path starts with the name of the variable. Type `data`"
+de = "Jeder Pfad beginnt mit dem Namen der Variablen. Tippe `data`"
+[[path.steps]]
+keys = ["text"]
+until = "typed.replace(\"'\", '\"') == 'data[\"pets\"]'"
+en = "The dog is in the list behind the key `\"pets\"`. Go on typing: `[\"pets\"]`"
+de = "Der Hund steht in der Liste hinter dem Schlüssel `\"pets\"`. Tippe weiter: `[\"pets\"]`"
+[[path.steps]]
+keys = ["text"]
+until = "typed.replace(\"'\", '\"') == 'data[\"pets\"][1]'"
+en = "Lists count from 0: the cat is 0, the dog is 1. Go on typing: `[1]`"
+de = "Listen zählen ab 0: Die Katze ist 0, der Hund ist 1. Tippe weiter: `[1]`"
+[[path.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "The path is complete. Send the parcel with Enter."
+de = "Der Pfad ist fertig. Schick das Paket mit Enter los."
+
+# --- Call Stack --------------------------------------------------------------
+[stack]
+code = "def count(n):\n    if n == 0:\n        return 0\n    return 1 + count(n - 1)"
+call = "count(1)"
+function = "count"
+[[stack.steps]]
+look = [14, 26, 250, 120]
+en = "This function calls itself. The game follows every call."
+de = "Diese Funktion ruft sich selbst auf. Das Spiel verfolgt jeden Aufruf."
+[[stack.steps]]
+look = [290, 186, 160, 18]
+en = "Every call that is not finished yet lies on this tower. `count(1)` has just started."
+de = "Jeder Aufruf, der noch nicht fertig ist, liegt auf diesem Turm. `count(1)` hat gerade begonnen."
+[[stack.steps]]
+keys = ["text"]
+until = "typed == '0'"
+look = [14, 152, 250, 40]
+en = "`n` is 1, so the last line calls `count(n - 1)`. The argument is 0. Type `0`"
+de = "`n` ist 1, also ruft die letzte Zeile `count(n - 1)` auf. Das Argument ist 0. Tippe `0`"
+[[stack.steps]]
+keys = ["enter"]
+until = "r.index == 1"
+en = "Enter to answer, Enter to go on."
+de = "Enter zum Antworten, Enter zum Weitergehen."
+[[stack.steps]]
+keys = ["text"]
+until = "typed == '0'"
+look = [290, 166, 160, 18]
+en = "Now `count(0)` is on top. For `n == 0` the function returns 0. Type `0`"
+de = "Jetzt liegt `count(0)` oben. Bei `n == 0` gibt die Funktion 0 zurück. Tippe `0`"
+[[stack.steps]]
+keys = ["enter"]
+until = "r.index == 2"
+en = "Enter to answer, Enter to go on. The finished call leaves the tower."
+de = "Enter zum Antworten, Enter zum Weitergehen. Der fertige Aufruf verlässt den Turm."
+[[stack.steps]]
+keys = ["text"]
+until = "typed == '1'"
+en = "`count(1)` goes on where it waited: `1 + 0`. What does it return? Type `1`"
+de = "`count(1)` macht dort weiter, wo es gewartet hat: `1 + 0`. Was gibt es zurück? Tippe `1`"
+[[stack.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "Enter to answer, Enter to finish."
+de = "Enter zum Antworten, Enter zum Beenden."
+
+# --- Slice Shooter -----------------------------------------------------------
+[slice]
+data = "[\"a\", \"b\", \"c\", \"d\", \"e\"]"
+slices = ["1:3"]
+[[slice.steps]]
+look = [110, 30, 260, 34]
+en = "`data[1:3]` takes the elements from position 1 **up to, but not including,** position 3."
+de = "`data[1:3]` nimmt die Elemente ab Position 1 **bis vor** Position 3."
+[[slice.steps]]
+look = [122, 118, 236, 36]
+en = "Positions count from 0. `a` is 0, `b` is 1, `c` is 2. So the slice takes `b` and `c`."
+de = "Positionen zählen ab 0. `a` ist 0, `b` ist 1, `c` ist 2. Der Slice nimmt also `b` und `c`."
+[[slice.steps]]
+keys = ["right"]
+until = "s.aim == 1"
+en = "Press Right to aim at `b`."
+de = "Drücke Rechts, um auf `b` zu zielen."
+[[slice.steps]]
+keys = ["space"]
+until = "s.marked == {1}"
+en = "Mark it with Space. Space again would remove the mark."
+de = "Markiere es mit der Leertaste. Noch einmal würde die Marke entfernen."
+[[slice.steps]]
+keys = ["right"]
+until = "s.aim == 2"
+en = "On to `c` with Right."
+de = "Weiter zu `c` mit Rechts."
+[[slice.steps]]
+keys = ["space"]
+until = "s.marked == {1, 2}"
+en = "Mark this one too."
+de = "Markiere auch dieses."
+[[slice.steps]]
+keys = ["enter"]
+until = "s.feedback"
+en = "All elements are marked. Fire with Enter."
+de = "Alle Elemente sind markiert. Feuer mit Enter."
+[[slice.steps]]
+keys = ["enter"]
+until = "r.over"
+look = [122, 156, 236, 14]
+en = "After every shot, the positions appear below the crates. Enter goes on."
+de = "Nach jedem Schuss erscheinen unter den Kisten die Positionen. Weiter mit Enter."
+
+# --- Scope Trace -------------------------------------------------------------
+[scope]
+code = "name = \"Mia\"\n\ndef greet():\n    text = \"Hi \"\n    print(text + name)\n\ngreet()"
+asks = [[5, "text", "local"], [5, "name", "global"]]
+[[scope.steps]]
+look = [14, 26, 260, 156]
+en = "The yellow mark shows a line. You say where Python finds a name that is used there."
+de = "Die gelbe Marke zeigt eine Zeile. Du sagst, wo Python einen Namen findet, der dort steht."
+[[scope.steps]]
+look = [286, 29, 180, 19]
+en = "Here it is about `text`. It gets its value inside the function, so it is a **local** variable."
+de = "Hier geht es um `text`. Es bekommt seinen Wert in der Funktion, ist also eine **lokale** Variable."
+[[scope.steps]]
+keys = ["enter"]
+until = "r.index == 1"
+look = [286, 52, 180, 21]
+en = "\"Local\" is already marked. Enter to answer, Enter to go on."
+de = "\"Lokal\" ist schon markiert. Enter zum Antworten, Enter zum Weitergehen."
+[[scope.steps]]
+keys = ["down"]
+until = "s.choice == 2"
+look = [286, 102, 180, 21]
+en = "`name` was made outside of all functions: a **global** variable. Press Down until it is marked."
+de = "`name` entstand außerhalb aller Funktionen: eine **globale** Variable. Drücke Runter, bis sie markiert ist."
+[[scope.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "Enter to answer, Enter to finish."
+de = "Enter zum Antworten, Enter zum Beenden."
+
+# --- Error Trainer -----------------------------------------------------------
+[errors]
+code = "name = \"Mia\"\nprint(\"Hi \" + nane)"
+fixes = ["print(\"Hi \" + name)", "print(\"Hi + nane\")", "print(Hi + nane)"]
+output = "Hi Mia"
+why = { en = "`nane` is a typo.", de = "`nane` ist ein Tippfehler." }
+[[errors.steps]]
+look = [10, 26, 256, 124]
+en = "This program crashes. You find out where, why, and what helps."
+de = "Dieses Programm stürzt ab. Du findest heraus, wo, warum und was hilft."
+[[errors.steps]]
+keys = ["down"]
+until = "s.choice == 1"
+look = [10, 26, 256, 124]
+en = "Line 1 is fine. Line 2 uses `nane`, which does not exist. Mark line 2 with Down."
+de = "Zeile 1 ist in Ordnung. Zeile 2 benutzt `nane`, das es nicht gibt. Markiere Zeile 2 mit Runter."
+[[errors.steps]]
+keys = ["enter"]
+until = "r.index == 1"
+en = "Enter to answer, Enter to go on."
+de = "Enter zum Antworten, Enter zum Weitergehen."
+[[errors.steps]]
+keys = ["down", "up"]
+until = "r.task['options'][s.choice] == 'NameError'"
+look = [270, 26, 200, 124]
+en = "Python's message says that a **name** is not defined. Choose `NameError` with Up and Down."
+de = "Pythons Meldung sagt, dass ein **Name** nicht definiert ist. Wähle `NameError` mit Hoch und Runter."
+[[errors.steps]]
+keys = ["enter"]
+until = "r.index == 2"
+en = "Enter to answer, Enter to go on."
+de = "Enter zum Antworten, Enter zum Weitergehen."
+[[errors.steps]]
+keys = ["down", "up"]
+until = "r.task['options'][s.choice] == r.task['answer']"
+look = [10, 170, 460, 53]
+en = "Now the repair: `name` instead of `nane`, and outside of the quotes. Choose the right line."
+de = "Jetzt die Reparatur: `name` statt `nane`, und außerhalb der Anführungszeichen. Wähle die richtige Zeile."
+[[errors.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "Enter to answer, Enter to finish."
+de = "Enter zum Antworten, Enter zum Beenden."
+
+# --- Flowchart Builder -------------------------------------------------------
+[flow]
+nodes = [
+  { kind = "box", x = 240, y = 44, fixed = true, text = { en = "Start", de = "Start" } },
+  { kind = "box", x = 240, y = 94, text = { en = "Ask for a name", de = "Nach dem Namen fragen" } },
+  { kind = "box", x = 240, y = 144, text = { en = "Say hello", de = "Grüßen" } },
+  { kind = "box", x = 240, y = 194, fixed = true, text = { en = "End", de = "Ende" } },
+]
+edges = [[0, 1], [1, 2], [2, 3]]
+[[flow.steps]]
+look = [177, 34, 126, 170]
+en = "A flowchart shows the order of a program. Here two blocks are in the wrong places."
+de = "Ein Flussdiagramm zeigt die Reihenfolge eines Programms. Hier sind zwei Blöcke am falschen Platz."
+[[flow.steps]]
+keys = ["down", "up"]
+until = "s.slot == 1"
+look = [177, 134, 126, 20]
+en = "The bright frame is your place. Up and Down choose another one. Press Down."
+de = "Der helle Rahmen ist dein Platz. Hoch und Runter wählen einen anderen. Drücke Runter."
+[[flow.steps]]
+keys = ["left", "right"]
+until = "not r.wrong()"
+en = "You can only greet after you know the name. Left or Right swaps the blocks."
+de = "Grüßen geht erst, wenn man den Namen kennt. Links oder Rechts tauscht die Blöcke."
+[[flow.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "That makes sense. Test the flowchart with Enter. A wrong test costs a heart."
+de = "So ergibt es Sinn. Teste das Diagramm mit Enter. Ein falscher Test kostet ein Herz."
+
+# --- Line Puzzle -------------------------------------------------------------
+[lines]
+code = "for n in range(2):\n    print(n)"
+output = "0\n1"
+[[lines.steps]]
+look = [310, 26, 160, 104]
+en = "The lines on the left are mixed up. Built correctly, the program prints exactly this."
+de = "Links sind die Zeilen durcheinander. Richtig gebaut gibt das Programm genau das hier aus."
+[[lines.steps]]
+keys = ["shift+down"]
+until = "r.lines[0].startswith('for')"
+look = [22, 34, 274, 15]
+en = "The `for` has to be at the top. Hold Shift and press Down to move this line down."
+de = "Das `for` muss nach oben. Halte Shift und drücke Runter, um diese Zeile nach unten zu schieben."
+[[lines.steps]]
+keys = ["right"]
+until = "r.indents == [0, 1]"
+look = [22, 51, 274, 15]
+en = "`print` belongs to the loop, so it is indented. Press Right."
+de = "`print` gehört zur Schleife, wird also eingerückt. Drücke Rechts."
+[[lines.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "Test it with Enter. Python really runs your program."
+de = "Teste es mit Enter. Python führt dein Programm wirklich aus."
+
+# --- Code Machine ------------------------------------------------------------
+[machine]
+kind = "belt"
+task = { en = "Parts **over 10 kg** go into bin `\"A\"`, all others into `\"B\"`.", de = "Teile **über 10 kg** kommen in Behälter `\"A\"`, alle anderen in `\"B\"`." }
+starter = "if weight > 10:\n    bin = \"A\"\nelse:\n    bin = "
+solution = "if weight > 10:\n    bin = \"A\"\nelse:\n    bin = \"B\""
+result = "bin"
+bins = ["A", "B"]
+items = [{ weight = 12 }, { weight = 3 }, { weight = 10 }]
+wanted = ["A", "B", "B"]
+[[machine.steps]]
+look = [264, 24, 210, 60]
+en = "This is the task. Parts come along the belt one after another, and your code decides about each one."
+de = "Das ist die Aufgabe. Teile kommen nacheinander über das Band, und dein Code entscheidet über jedes."
+[[machine.steps]]
+look = [6, 24, 252, 220]
+en = "This is your code. The variable `weight` is already there for every part. The end is still missing."
+de = "Das ist dein Code. Die Variable `weight` gibt es schon für jedes Teil. Am Ende fehlt noch etwas."
+[[machine.steps]]
+keys = ["text"]
+until = "s.editor.text.rstrip().endswith('bin = \"B\"')"
+en = "Light parts belong into bin B. Type `\"B\"`, with the quotes."
+de = "Leichte Teile gehören in Behälter B. Tippe `\"B\"`, mit den Anführungszeichen."
+[[machine.steps]]
+keys = ["f5"]
+until = "s.messages"
+en = "Start the machine with F5."
+de = "Starte die Maschine mit F5."
+[[machine.steps]]
+keys = ["none"]
+until = "s.feedback"
+look = [268, 140, 202, 98]
+en = "Watch the parts. If one decision is wrong, the machine stops, and you can change your code."
+de = "Sieh dir die Teile an. Ist eine Entscheidung falsch, stoppt die Maschine, und du kannst den Code ändern."
+[[machine.steps]]
+keys = ["enter"]
+until = "s.over"
+en = "All parts are in the right bins. You can try as often as you like. Enter goes on."
+de = "Alle Teile sind im richtigen Behälter. Du darfst beliebig oft probieren. Weiter mit Enter."
+
+# --- Test Trap ---------------------------------------------------------------
+[trap]
+module = "maths"
+task = { en = "`double(n)` returns twice as much as `n`.", de = "`double(n)` gibt das Doppelte von `n` zurück." }
+starter = "from maths import double\n\n\ndef test_double():\n    assert double(2) == 4\n    "
+solution = "from maths import double\n\n\ndef test_double():\n    assert double(2) == 4\n    assert double(3) == 6\n"
+right = "def double(n):\n    return n * 2"
+copies = [{ code = "def double(n):\n    return n + 2", hint = { en = "try another number than 2", de = "probiere eine andere Zahl als 2" } }]
+[[trap.steps]]
+look = [268, 140, 90, 50]
+en = "The green robot is a correct function. The grey one is a broken copy. Your tests must find the broken one."
+de = "Der grüne Roboter ist eine richtige Funktion, der graue eine kaputte Kopie. Deine Tests müssen die kaputte finden."
+[[trap.steps]]
+keys = ["f5"]
+until = "s.note"
+look = [6, 24, 252, 220]
+en = "There is already one test: `double(2)` must be 4. Try it with F5."
+de = "Einen Test gibt es schon: `double(2)` muss 4 sein. Probiere ihn mit F5."
+[[trap.steps]]
+look = [264, 24, 210, 50]
+en = "The copy was not caught. It calculates `n + 2`, and `2 + 2` is also 4. So the test needs another number."
+de = "Die Kopie wurde nicht gefangen. Sie rechnet `n + 2`, und `2 + 2` ist auch 4. Der Test braucht eine andere Zahl."
+[[trap.steps]]
+keys = ["text"]
+until = "'assert double(3) == 6' in s.editor.text"
+en = "Add a second line: `assert double(3) == 6`"
+de = "Ergänze eine zweite Zeile: `assert double(3) == 6`"
+[[trap.steps]]
+keys = ["f5"]
+until = "s.feedback"
+en = "Open the trapdoors again with F5."
+de = "Öffne die Falltüren noch einmal mit F5."
+[[trap.steps]]
+keys = ["enter"]
+until = "s.over"
+look = [314, 140, 38, 50]
+en = "Caught! A good test looks for the case in which a wrong function gives itself away. Enter goes on."
+de = "Gefangen! Ein guter Test sucht den Fall, in dem sich eine falsche Funktion verrät. Weiter mit Enter."
+
+# --- the games of single buildings -------------------------------------------
+[memory]
+pairs = [
+  ["2 + 3", "5"],
+]
+[[memory.steps]]
+en = "The cards lie face down. One shows code, another one shows its value."
+de = "Die Karten liegen verdeckt. Eine zeigt Code, eine andere seinen Wert."
+
+[[memory.steps]]
+keys = ["enter"]
+until = "r.open"
+en = "Enter turns over the chosen card."
+de = "Enter dreht die gewählte Karte um."
+
+[[memory.steps]]
+keys = ["right"]
+until = "s.aim == 1"
+en = "`2 + 3` is 5. Go to the other card."
+de = "`2 + 3` ist 5. Geh zur anderen Karte."
+
+[[memory.steps]]
+keys = ["enter"]
+until = "r.won"
+en = "Turn it over as well. A pair stays open."
+de = "Dreh auch sie um. Ein Paar bleibt offen."
+
+[labels]
+names = ["my_age", "2cool"]
+[[labels.steps]]
+en = "A name tag comes in. Can a variable have this name?"
+de = "Ein Namensschild kommt herein. Darf eine Variable so heißen?"
+
+[[labels.steps]]
+keys = ["right"]
+until = "s.feedback"
+en = "Letters and an underscore: allowed. Send it to the right."
+de = "Buchstaben und ein Unterstrich: erlaubt. Schick es nach rechts."
+
+[[labels.steps]]
+keys = ["enter"]
+until = "r.index == 1"
+en = "Here you read why. Enter brings the next tag."
+de = "Hier steht der Grund. Enter bringt das nächste Schild."
+
+[[labels.steps]]
+keys = ["left"]
+until = "s.feedback"
+en = "This one begins with a digit. That is not allowed: to the left."
+de = "Dieser Name beginnt mit einer Ziffer. Das geht nicht: nach links."
+
+[[labels.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "That was all. Enter ends the exercise."
+de = "Das war alles. Enter beendet die Übung."
+
+[lamp]
+conditions = ["power and not night"]
+[[lamp.steps]]
+en = "Above stands a condition. The lamp goes on when it is True."
+de = "Oben steht eine Bedingung. Die Lampe geht an, wenn sie True ist."
+
+[[lamp.steps]]
+keys = ["space"]
+until = "s.up == {'power'}"
+en = "`power` has to be True. The space bar switches it."
+de = "`power` muss True sein. Die Leertaste schaltet um."
+
+[[lamp.steps]]
+keys = ["enter"]
+until = "s.feedback"
+en = "`not night` is True as long as `night` is False. So leave it. Enter tests."
+de = "`not night` ist True, solange `night` False ist. Also lass es so. Enter testet."
+
+[[lamp.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "It shines! Enter goes on."
+de = "Sie leuchtet! Weiter mit Enter."
+
+[dial]
+ranges = ["range(1, 4)"]
+[[dial.steps]]
+en = "The safe shows 1 2 3. Which range makes these numbers?"
+de = "Der Tresor zeigt 1 2 3. Welcher range erzeugt diese Zahlen?"
+
+[[dial.steps]]
+keys = ["text"]
+until = "typed == 'range(1, 4)'"
+en = "It starts at 1. The end is never part of it, so it is 4. Type `range(1, 4)`"
+de = "Er beginnt bei 1. Das Ende gehört nie dazu, also ist es 4. Tippe `range(1, 4)`"
+
+[[dial.steps]]
+keys = ["enter"]
+until = "s.feedback"
+en = "Enter turns the wheel."
+de = "Enter dreht das Rad."
+
+[[dial.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "Open! Enter goes on."
+de = "Offen! Weiter mit Enter."
+
+[disguise]
+wheels = [
+  [".lower()", ".upper()"],
+  ["[::-1]", "[:2]"],
+]
+tasks = [
+  { text = "spy", right = [1, 1] },
+]
+[[disguise.steps]]
+en = "The text on the left has to become the one on the right. Two steps do it."
+de = "Aus dem linken Text soll der rechte werden. Dafür gibt es zwei Schritte."
+
+[[disguise.steps]]
+keys = ["down"]
+until = "s.turned[0] == 1"
+en = "The result has capital letters. Turn the wheel down to `.upper()`."
+de = "Das Ergebnis hat Großbuchstaben. Dreh das Rad auf `.upper()`."
+
+[[disguise.steps]]
+keys = ["right"]
+until = "s.wheel == 1"
+en = "Right goes to the next wheel."
+de = "Rechts geht zum nächsten Rad."
+
+[[disguise.steps]]
+keys = ["down"]
+until = "s.turned[1] == 1"
+en = "Only two letters are left: `[:2]`."
+de = "Es bleiben nur zwei Buchstaben: `[:2]`."
+
+[[disguise.steps]]
+keys = ["enter"]
+until = "s.feedback"
+en = "Enter tests this position."
+de = "Enter prüft diese Stellung."
+
+[[disguise.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "Right! Enter goes on."
+de = "Richtig! Weiter mit Enter."
+
+[pipe]
+data = [1, 2, 3, 4]
+wheels = [
+  ["n", "n * 10"],
+  ["n < 3", "n > 2"],
+]
+tasks = [
+  { right = [1, 1] },
+]
+[[pipe.steps]]
+en = "Above stand the numbers that go in, and in green what should come out."
+de = "Oben stehen die Zahlen, die hineingehen, und in Grün, was herauskommen soll."
+
+[[pipe.steps]]
+keys = ["down"]
+until = "s.turned[0] == 1"
+en = "The results are ten times as big: `n * 10`."
+de = "Die Ergebnisse sind zehnmal so groß: `n * 10`."
+
+[[pipe.steps]]
+keys = ["right"]
+until = "s.wheel == 1"
+en = "Right goes to the next wheel."
+de = "Rechts geht zum nächsten Rad."
+
+[[pipe.steps]]
+keys = ["down"]
+until = "s.turned[1] == 1"
+en = "Only 3 and 4 were used: `n > 2`."
+de = "Nur 3 und 4 wurden benutzt: `n > 2`."
+
+[[pipe.steps]]
+keys = ["enter"]
+until = "s.feedback"
+en = "Enter tests this position."
+de = "Enter prüft diese Stellung."
+
+[[pipe.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "Right! Enter goes on."
+de = "Richtig! Weiter mit Enter."
+
+[relay]
+wheels = [
+  ["GET", "POST"],
+  ["/people", "/letters"],
+]
+tasks = [
+  { right = [1, 1], ask = { en = "Send a new letter.", de = "Schick einen neuen Brief." }, why = { en = "`POST` creates something.", de = "`POST` legt etwas an." } },
+]
+[[relay.steps]]
+en = "Above stands what you want. The wheels make a request of it."
+de = "Oben steht, was du willst. Die Räder machen eine Anfrage daraus."
+
+[[relay.steps]]
+keys = ["down"]
+until = "s.turned[0] == 1"
+en = "Something new is created: `POST`."
+de = "Etwas Neues wird angelegt: `POST`."
+
+[[relay.steps]]
+keys = ["right"]
+until = "s.wheel == 1"
+en = "Right goes to the next wheel."
+de = "Rechts geht zum nächsten Rad."
+
+[[relay.steps]]
+keys = ["down"]
+until = "s.turned[1] == 1"
+en = "It is about letters, not about people."
+de = "Es geht um Briefe, nicht um Personen."
+
+[[relay.steps]]
+keys = ["enter"]
+until = "s.feedback"
+en = "Enter tests this position."
+de = "Enter prüft diese Stellung."
+
+[[relay.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "Right! Enter goes on."
+de = "Richtig! Weiter mit Enter."
+
+[family]
+code = "class Animal:\n    def eat(self):\n        return \"yum\"\n\n\nclass Cat(Animal):\n    def purr(self):\n        return \"rrr\""
+asks = ["Cat().eat"]
+[[family.steps]]
+look = [284, 44, 120, 16]
+en = "On the right somebody calls a method. In which class is it?"
+de = "Rechts ruft jemand eine Methode auf. In welcher Klasse steht sie?"
+
+[[family.steps]]
+en = "`Cat` itself has no `eat`. The next class is the one in brackets: `Animal`."
+de = "`Cat` selbst hat kein `eat`. Als Nächstes kommt die Klasse in den Klammern: `Animal`."
+
+[[family.steps]]
+keys = ["enter"]
+until = "s.feedback"
+en = "`Animal` is chosen. Enter answers."
+de = "`Animal` ist gewählt. Enter antwortet."
+
+[[family.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "Here you see the whole way. Enter goes on."
+de = "Hier steht der ganze Weg. Weiter mit Enter."
+
+[repair]
+toys = [
+  { code = "class Box:\n    size = 3\n\n@@\n\nprint(len(Box()))", fix = "    def __len__(self):\n        return self.size", others = ["    def __size__(self):"], wanted = "3", why = { en = "`len()` asks `__len__`.", de = "`len()` fragt `__len__`." } },
+]
+[[repair.steps]]
+en = "At `???` a method is missing. The last line shows what is done with the toy."
+de = "Bei `???` fehlt eine Methode. Die letzte Zeile zeigt, was mit dem Spielzeug gemacht wird."
+
+[[repair.steps]]
+keys = ["enter"]
+until = "s.feedback"
+en = "It uses `len()`. Python calls `__len__` for that. Enter puts it in."
+de = "Sie benutzt `len()`. Python ruft dafür `__len__` auf. Enter baut sie ein."
+
+[[repair.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "Repaired! Enter goes on."
+de = "Repariert! Weiter mit Enter."
+
+[shelf]
+files = ["home/a.txt", "home/pics/cat.png"]
+ways = [
+  ["home/pics", "home/a.txt"],
+]
+[[shelf.steps]]
+en = "You are in the folder `pics` and need the file `a.txt`, one folder higher."
+de = "Du bist im Ordner `pics` und brauchst die Datei `a.txt`, einen Ordner höher."
+
+[[shelf.steps]]
+keys = ["text"]
+until = "typed == '../a.txt'"
+en = "`..` goes up. Type `../a.txt`"
+de = "`..` geht nach oben. Tippe `../a.txt`"
+
+[[shelf.steps]]
+keys = ["enter"]
+until = "s.feedback"
+en = "Enter goes the way."
+de = "Enter geht den Weg."
+
+[[shelf.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "Found! Enter goes on."
+de = "Gefunden! Weiter mit Enter."
+
+[tokens]
+code = ["a=12"]
+[[tokens.steps]]
+en = "The line has three tokens: `a`, `=` and `12`. Cut between them. Here the belt waits for you."
+de = "Die Zeile hat drei Tokens: `a`, `=` und `12`. Schneide dazwischen. Hier wartet das Band auf dich."
+
+[[tokens.steps]]
+keys = ["space"]
+until = "s.marks == {1}"
+en = "The knife stands behind `a`. The space bar cuts."
+de = "Das Messer steht hinter `a`. Die Leertaste schneidet."
+
+[[tokens.steps]]
+keys = ["right"]
+until = "s.aim == 2"
+en = "One step to the right, behind `=`."
+de = "Einen Schritt nach rechts, hinter `=`."
+
+[[tokens.steps]]
+keys = ["space"]
+until = "s.marks == {1, 2}"
+en = "Cut again. `12` stays in one piece."
+de = "Schneide noch einmal. `12` bleibt ganz."
+
+[[tokens.steps]]
+keys = ["enter"]
+until = "s.feedback"
+en = "Enter delivers the pieces."
+de = "Enter gibt die Stücke ab."
+
+[[tokens.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "Well cut! Enter goes on."
+de = "Gut geschnitten! Weiter mit Enter."
+
+[tree]
+expressions = ["2 + 3 * 4"]
+[[tree.steps]]
+en = "The round signs are operations. Build the one first that Python works out first."
+de = "Die runden Zeichen sind Rechnungen. Bau zuerst die, die Python zuerst ausrechnet."
+
+[[tree.steps]]
+keys = ["right"]
+until = "s.aim == 1"
+en = "That is `*`. Go to it."
+de = "Das ist `*`. Geh dorthin."
+
+[[tree.steps]]
+keys = ["enter"]
+until = "r.right == 1"
+en = "Enter joins 3 and 4 under it."
+de = "Enter verbindet darunter 3 und 4."
+
+[[tree.steps]]
+keys = ["left"]
+until = "s.aim == 0"
+en = "Now `+` has two finished sides. Go back."
+de = "Jetzt hat `+` zwei fertige Seiten. Geh zurück."
+
+[[tree.steps]]
+keys = ["enter"]
+until = "s.feedback"
+en = "Build the root."
+de = "Bau die Wurzel."
+
+[[tree.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "The tree is finished. Enter goes on."
+de = "Der Baum ist fertig. Weiter mit Enter."
+
+[paint]
+code = "if x:"
+[[paint.steps]]
+en = "The word in the frame needs its colour. Below are the pots."
+de = "Das Wort im Rahmen braucht seine Farbe. Unten stehen die Töpfe."
+
+[[paint.steps]]
+keys = ["enter"]
+until = "r.index == 1"
+en = "`if` is one of Python's own words: a keyword. Its pot is chosen. Enter paints."
+de = "`if` ist eins von Pythons eigenen Wörtern: ein Schlüsselwort. Sein Topf ist gewählt. Enter malt."
+
+[[paint.steps]]
+keys = ["right"]
+until = "s.color == 1"
+en = "`x` is a name. That is the next pot."
+de = "`x` ist ein Name. Das ist der nächste Topf."
+
+[[paint.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "Paint it."
+de = "Mal es an."
+
+[wrap]
+code = "def star(f):\n    def inner():\n        return \"*\" + f()\n    return inner\n\ndef loud(f):\n    def inner():\n        return f().upper() + \"!\"\n    return inner"
+function = "def say():\n    return \"hi\""
+call = "say()"
+orders = [
+  ["loud", "star"],
+]
+[[wrap.steps]]
+en = "Two decorators are wrapped around `say`. The lowest one comes first."
+de = "Zwei Decorators werden um `say` gewickelt. Der unterste kommt zuerst."
+
+[[wrap.steps]]
+keys = ["shift+down"]
+until = "s.order == ['loud', 'star']"
+en = "The output should be `*HI!`: first the star, then loud. So `star` belongs below. Move it down with Shift."
+de = "Es soll `*HI!` herauskommen: erst star, dann loud. `star` gehört also nach unten. Schieb es mit Shift hinunter."
+
+[[wrap.steps]]
+keys = ["enter"]
+until = "s.feedback"
+en = "Enter wraps the present."
+de = "Enter packt das Geschenk ein."
+
+[[wrap.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "Exactly right. Enter goes on."
+de = "Genau richtig. Weiter mit Enter."
+
+[sorting]
+how = "selection"
+numbers = [3, 2, 1]
+[[sorting.steps]]
+en = "Above stands the rule: the smallest of the rest goes to the front."
+de = "Oben steht die Regel: Der Kleinste im Rest kommt nach vorn."
+
+[[sorting.steps]]
+keys = ["space"]
+until = "s.first == 0"
+en = "The first place is wrong. Take this car with the space bar."
+de = "Der erste Platz stimmt nicht. Nimm diesen Wagen mit der Leertaste."
+
+[[sorting.steps]]
+keys = ["left"]
+until = "s.aim == 2"
+en = "The smallest is the 1, on the far right. Left goes there around the edge."
+de = "Der Kleinste ist die 1, ganz rechts. Links führt über den Rand dorthin."
+
+[[sorting.steps]]
+keys = ["space"]
+until = "s.feedback"
+en = "Swap the two."
+de = "Tausche die beiden."
+
+[[sorting.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "Everything is in order. Enter goes on."
+de = "Alles steht richtig. Weiter mit Enter."
+
+[signal]
+tracks = [
+  { code = "old = tickets\ntickets = old - 1\nprint(\"sold\")", guard = [1, 2], why = { en = "Reading and writing belong together.", de = "Lesen und Schreiben gehören zusammen." } },
+]
+[[signal.steps]]
+en = "Two threads run these lines at the same time, and both sell from `tickets`."
+de = "Zwei Threads führen diese Zeilen gleichzeitig aus, und beide verkaufen aus `tickets`."
+
+[[signal.steps]]
+keys = ["space"]
+until = "s.first == 1"
+en = "Line 1 reads the shared number. The space bar holds this end."
+de = "Zeile 1 liest die gemeinsame Zahl. Die Leertaste hält dieses Ende fest."
+
+[[signal.steps]]
+keys = ["down"]
+until = "s.row == 2"
+en = "Line 2 writes it. Pull the marking down to it."
+de = "Zeile 2 schreibt sie. Zieh die Markierung bis dorthin."
+
+[[signal.steps]]
+keys = ["enter"]
+until = "s.feedback"
+en = "`print` needs no lock. Enter sets the signal."
+de = "`print` braucht kein Lock. Enter stellt das Signal."
+
+[[signal.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "No crash! Enter goes on."
+de = "Kein Zusammenstoß! Weiter mit Enter."
+
+[git]
+cases = [
+  { setup = ["edit app.py v1", "git add .", "git commit -m 'start'", "edit app.py broken"], ask = { en = "`app.py` is broken. Get the saved version back.", de = "`app.py` ist kaputt. Hol die gespeicherte Version zurück." }, solution = ["git restore app.py"], why = { en = "`restore` brings back the last saved state.", de = "`restore` bringt den letzten gespeicherten Stand zurück." } },
+]
+[[git.steps]]
+en = "Above stands the problem, on the right the project with its commits."
+de = "Oben steht das Problem, rechts das Projekt mit seinen Commits."
+
+[[git.steps]]
+keys = ["text"]
+until = "typed == 'git restore app.py'"
+en = "Type `git restore app.py`"
+de = "Tippe `git restore app.py`"
+
+[[git.steps]]
+keys = ["enter"]
+until = "s.feedback"
+en = "Enter runs the command."
+de = "Enter führt den Befehl aus."
+
+[[git.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "Saved! Enter goes on."
+de = "Gerettet! Weiter mit Enter."
+
+[detective]
+setup = "CREATE TABLE cats (name TEXT, age INTEGER);\nINSERT INTO cats VALUES ('Tom', 3), ('Mia', 9);"
+tables = ["cats", "  name, age"]
+clues = [
+  { ask = { en = "What is the `name` of every cat?", de = "Wie ist der `name` jeder Katze?" }, solution = "SELECT name FROM cats", story = { en = "Tom and Mia it is.", de = "Es sind Tom und Mia." } },
+]
+[[detective.steps]]
+en = "Above stands a question, on the right the tables of the database."
+de = "Oben steht eine Frage, rechts die Tabellen der Datenbank."
+
+[[detective.steps]]
+keys = ["text"]
+until = "typed == 'SELECT name FROM cats'"
+en = "Type `SELECT name FROM cats`"
+de = "Tippe `SELECT name FROM cats`"
+
+[[detective.steps]]
+keys = ["enter"]
+until = "s.feedback"
+en = "Enter asks the database."
+de = "Enter fragt die Datenbank."
+
+[[detective.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "Case solved. Enter goes on."
+de = "Fall gelöst. Weiter mit Enter."
+
+[lab]
+kind = "lab"
+task = { en = "Move the boat by 40.", de = "Beweg das Boot um 40." }
+starter = "x = x "
+solution = "x = x + 40"
+items = [
+  { x = 10 },
+]
+result = "x"
+wanted = [50]
+spots = [
+  { boat = [10, 40, 24, 14] },
+  { boat = [50, 40, 24, 14] },
+]
+[[lab.steps]]
+en = "Above right stands the task, below it is the pool. Your code runs once for every picture."
+de = "Oben rechts steht die Aufgabe, darunter ist das Becken. Dein Code läuft einmal für jedes Bild."
+
+[[lab.steps]]
+keys = ["text"]
+until = "s.editor.text.strip() == 'x = x + 40'"
+en = "Finish the line. Type `+ 40`"
+de = "Vervollständige die Zeile. Tippe `+ 40`"
+
+[[lab.steps]]
+keys = ["f5"]
+until = "s.messages or s.feedback"
+en = "F5 starts the test."
+de = "F5 startet den Test."
+
+[[lab.steps]]
+keys = ["none"]
+until = "s.feedback"
+en = "Watch the boat ..."
+de = "Sieh dem Boot zu ..."
+
+[[lab.steps]]
+keys = ["enter"]
+until = "s.phase != 'play'"
+en = "It sails! Enter goes on."
+de = "Es fährt! Weiter mit Enter."
+
+[maze]
+kind = "maze"
+task = { en = "Lead the figure to the yellow field. It is two steps to the right and one down.", de = "Führ die Figur zum gelben Feld. Es liegt zwei Schritte rechts und einen darunter." }
+starter = "way = \"RR"
+solution = "way = \"RRD\""
+items = [
+  { maze = ["#####", "#S..#", "###G#", "#####"], x = 1, y = 1 },
+]
+result = "way"
+wanted = ["RRD"]
+[[maze.steps]]
+en = "Above right stands the task, below it is the maze. Your program builds the way: a text of steps."
+de = "Oben rechts steht die Aufgabe, darunter ist das Labyrinth. Dein Programm baut den Weg: einen Text aus Schritten."
+
+[[maze.steps]]
+keys = ["text"]
+until = "s.editor.text.strip() == 'way = \"RRD\"'"
+en = "`R` is right, `D` is down. Finish the line. Type `D\"`"
+de = "`R` heißt rechts, `D` nach unten (down). Vervollständige die Zeile. Tippe `D\"`"
+
+[[maze.steps]]
+keys = ["f5"]
+until = "s.messages or s.feedback"
+en = "F5 starts the figure."
+de = "F5 lässt die Figur loslaufen."
+
+[[maze.steps]]
+keys = ["none"]
+until = "s.feedback"
+en = "Watch it walk ..."
+de = "Sieh ihr zu ..."
+
+[[maze.steps]]
+keys = ["enter"]
+until = "s.phase != 'play'"
+en = "Found it! Enter goes on."
+de = "Gefunden! Weiter mit Enter."
+
+
+[window]
+title = { en = "Hello", de = "Hallo" }
+widgets = [
+  { kind = "Label", name = "title", text = "Hello", at = [0, 0, 2] },
+  { kind = "Button", name = "ok", text = "OK", at = [1, 1, 1] },
+]
+[[window.steps]]
+en = "On the left is the model. On the right is your window: a grid of rows and columns."
+de = "Links ist das Vorbild. Rechts ist dein Fenster: ein Raster aus Zeilen und Spalten."
+
+[[window.steps]]
+keys = ["space"]
+until = "r.at[0][2] == 2"
+en = "The title is two columns wide. Space makes the chosen part wider."
+de = "Der Titel ist zwei Spalten breit. Die Leertaste macht das gewählte Teil breiter."
+
+[[window.steps]]
+keys = ["tab"]
+until = "s.chosen == 1"
+en = "Good. Tab goes to the next part."
+de = "Gut. Tab geht zum nächsten Teil."
+
+[[window.steps]]
+keys = ["right"]
+until = "r.at[1][1] == 1"
+en = "The button belongs one column further to the right."
+de = "Der Knopf gehört eine Spalte weiter nach rechts."
+
+[[window.steps]]
+keys = ["enter"]
+until = "s.feedback"
+en = "Below you see the line of Python for it. Now both look the same: Enter."
+de = "Unten steht die passende Zeile Python. Jetzt sehen beide gleich aus: Enter."
+
+[[window.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "That fits. Enter goes on."
+de = "Das passt. Weiter mit Enter."
+
+
+[routes]
+routes = [
+  ["/", "GET", "home"],
+  ["/tea", "GET", "tea"],
+]
+asks = ["GET /"]
+[[routes.steps]]
+en = "On the left are the functions of a website. Above each one stands its address."
+de = "Links stehen die Funktionen einer Website. Über jeder steht ihre Adresse."
+
+[[routes.steps]]
+keys = ["enter"]
+until = "s.feedback"
+en = "Somebody opens the page `/`. That is the address above `home`. Enter chooses it."
+de = "Jemand ruft die Seite `/` auf. Das ist die Adresse über `home`. Enter wählt sie."
+
+[[routes.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "Right! Enter goes on."
+de = "Richtig! Weiter mit Enter."
+
+
+[tidy]
+title = { en = "Hello", de = "Hallo" }
+code = "x = \"Mia\"\nprint(\"Hello\", x)"
+changes = [
+  { old = "x = \"Mia\"\nprint(\"Hello\", x)", new = "name = \"Mia\"\nprint(\"Hello\", name)", others = [
+  { code = "name = \"Mia\"\nprint(\"Hello\", x)" },
+], why = { en = "A name says what something is.", de = "Ein Name sagt, was etwas ist." } },
+]
+[[tidy.steps]]
+en = "This program works, but nobody likes to read it. The red lines should become better."
+de = "Dieses Programm läuft, aber niemand liest es gern. Die roten Zeilen sollen besser werden."
+
+[[tidy.steps]]
+keys = ["enter"]
+until = "s.feedback"
+en = "On the right are the suggestions. The first one uses a good name everywhere. Enter puts it in and runs the test."
+de = "Rechts stehen die Vorschläge. Der erste benutzt überall einen guten Namen. Enter setzt ihn ein und startet den Test."
+
+[[tidy.steps]]
+keys = ["enter"]
+until = "r.over"
+en = "The test is still green. Enter goes on."
+de = "Der Test ist noch grün. Weiter mit Enter."
+
+
+# --- projects and Bug Hunt: played with the project that is open ----------------
+[project]
+[[project.steps]]
+look = [306, 27, 168, 227]
+en = "Welcome to your workshop. On the right is the task. Take your time to read it."
+de = "Willkommen in deiner Werkstatt. Rechts steht die Aufgabe. Lies sie in Ruhe."
+[[project.steps]]
+look = [6, 27, 296, 227]
+en = "On the left is your program. You can change everything here, like in a normal editor."
+de = "Links ist dein Programm. Du kannst hier alles ändern, wie in einem normalen Editor."
+[[project.steps]]
+keys = ["f5"]
+until = "s.mode == 'console'"
+en = "F5 runs the program. Try it now, even if it is not finished."
+de = "F5 startet das Programm. Probiere es jetzt, auch wenn es noch nicht fertig ist."
+[[project.steps]]
+keys = ["text", "enter", "f5"]
+until = "not s.process"
+look = [306, 27, 168, 227]
+en = "The program is running. If it asks for something, type an answer on the right and press Enter."
+de = "Das Programm läuft. Wenn es etwas fragt, tippe rechts eine Antwort und drücke Enter."
+[[project.steps]]
+keys = ["f1"]
+until = "s.mode == 'task'"
+look = [306, 27, 168, 227]
+en = "Here you see what the program printed, or its error message. F1 brings the task back."
+de = "Hier steht, was das Programm ausgegeben hat, oder seine Fehlermeldung. F1 holt die Aufgabe zurück."
+[[project.steps]]
+keys = ["f6"]
+until = "s.mode == 'checks' or not s.project.tests"
+en = "F1 again would show a hint. When you think you are done, F6 checks your program. Press F6."
+de = "Noch einmal F1 zeigt einen Tipp. Wenn du glaubst, fertig zu sein, prüft F6 dein Programm. Drücke F6."
+[[project.steps]]
+keys = ["none"]
+until = "not s.check or s.check.done"
+look = [306, 27, 168, 227]
+en = "The checks are running..."
+de = "Die Prüfungen laufen..."
+[[project.steps]]
+look = [306, 27, 168, 227]
+en = "✗ shows what is still missing. Change your program and check as often as you like. Shift+F1 repeats this help."
+de = "✗ zeigt, was noch fehlt. Ändere dein Programm und prüfe, so oft du willst. Shift+F1 zeigt diese Hilfe noch einmal."

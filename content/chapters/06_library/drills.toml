@@ -1,0 +1,176 @@
+[[q]]
+kind = "prints"
+code = "def f():\n    print(\"A\")\n\nprint(\"B\")"
+answer = "B"
+why = { en = "f is defined, but never called.", de = "f wird angelegt, aber nie aufgerufen." }
+[[q]]
+kind = "prints"
+code = "def f(x):\n    return x + 1\n\nprint(f(f(3)))"
+answer = "5"
+level = 2
+why = { en = "f(3) is 4, and f(4) is 5.", de = "f(3) ist 4, und f(4) ist 5." }
+[[q]]
+kind = "prints"
+code = "def f(x):\n    x = x * 2\n    return x\n\nn = 5\nf(n)\nprint(n)"
+answer = "5"
+level = 2
+why = { en = "The result is not stored, and n itself never changes.", de = "Das Ergebnis wird nicht gespeichert, und n selbst ändert sich nie." }
+[[q]]
+kind = "prints"
+code = "def f(word):\n    return word[0]\n\nprint(f(\"tea\") + f(\"egg\"))"
+answer = "te"
+level = 2
+why = { en = "Each call returns the first letter.", de = "Jeder Aufruf liefert den ersten Buchstaben." }
+[[q]]
+kind = "prints"
+code = "def f(n):\n    for i in range(n):\n        print(i, end=\"\")\n\nf(3)\nf(2)"
+answer = "01201"
+level = 3
+why = { en = "Two calls: 012, then 01.", de = "Zwei Aufrufe: 012, dann 01." }
+[[q]]
+kind = "prints"
+code = "def f(x):\n    if x > 3:\n        return \"big\"\n    return \"small\"\n\nprint(f(3))"
+answer = "small"
+level = 2
+why = { en = "3 > 3 is false.", de = "3 > 3 ist falsch." }
+[[q]]
+kind = "error"
+code = "def f(x):\n    return x\n\nf()"
+answer = "TypeError"
+why = { en = "The value for x is missing in the call.", de = "Beim Aufruf fehlt der Wert für x." }
+[[q]]
+kind = "error"
+code = "def f():\n    return 1\n\nprint(g())"
+answer = "NameError"
+why = { en = "There is no function g.", de = "Eine Funktion g gibt es nicht." }
+[[q]]
+kind = "text"
+ask = { en = "Which word starts the definition of a function?", de = "Mit welchem Wort beginnt eine Funktion?" }
+answer = "def"
+why = { en = "Short for define.", de = "Kurz für define, festlegen." }
+[[q]]
+kind = "text"
+ask = { en = "Which word hands a value back to the caller?", de = "Welches Wort gibt einen Wert an den Aufrufer zurück?" }
+answer = "return"
+why = { en = "print only shows a value on the screen.", de = "print zeigt einen Wert nur auf dem Bildschirm." }
+[[q]]
+kind = "text"
+ask = { en = "Which name fits PEP 8 for a function?", de = "Welcher Name passt nach PEP 8 zu einer Funktion?" }
+options = ["DrawWord", "draw_word", "DRAWWORD"]
+answer = "draw_word"
+why = { en = "Small letters with underscores.", de = "Kleine Buchstaben mit Unterstrichen." }
+[[q]]
+kind = "text"
+ask = { en = "What is the text in triple quotes at the start of a function called?", de = "Wie heißt der Text in dreifachen Anführungszeichen am Anfang einer Funktion?" }
+answer = "docstring"
+level = 2
+why = { en = "help() shows it.", de = "help() zeigt ihn an." }
+[[q]]
+kind = "text"
+ask = { en = "What does `__name__` contain when you start a file directly?", de = "Was steht in `__name__`, wenn du eine Datei direkt startest?" }
+answer = "__main__"
+accept = ["\"__main__\"", "'__main__'"]
+level = 2
+why = { en = "When the file is imported, it contains the module's name.", de = "Beim Importieren steht dort der Name des Moduls." }
+[[q]]
+kind = "prints"
+code = "def f(a, b):\n    return a * 10 + b\n\nprint(f(2, 3))"
+answer = "23"
+why = { en = "a is 2 and b is 3.", de = "a ist 2 und b ist 3." }
+[[q]]
+kind = "prints"
+code = "def f(a, b):\n    return a * 10 + b\n\nprint(f(3, 2))"
+answer = "32"
+why = { en = "The order decides: now a is 3.", de = "Die Reihenfolge entscheidet: Jetzt ist a 3." }
+[[q]]
+kind = "prints"
+code = "def hello():\n    print(\"Hi\")\n\nhello()\nhello()"
+answer = "Hi\nHi"
+why = { en = "Two calls, two lines.", de = "Zwei Aufrufe, zwei Zeilen." }
+[[q]]
+kind = "prints"
+code = "def f(x):\n    print(x)\n    return x + 1\n\ny = f(1)\nprint(y)"
+answer = "1\n2"
+level = 2
+why = { en = "First the call prints 1, then the result 2 is printed.", de = "Erst gibt der Aufruf 1 aus, dann wird das Ergebnis 2 ausgegeben." }
+[[q]]
+kind = "prints"
+code = "def f(n):\n    if n < 0:\n        return -n\n    return n\n\nprint(f(-4) + f(3))"
+answer = "7"
+level = 2
+why = { en = "4 + 3: the function gives the distance to 0.", de = "4 + 3: Die Funktion ergibt den Abstand zu 0." }
+[[q]]
+kind = "prints"
+code = "def f(items):\n    items.append(9)\n\na = [1]\nf(a)\nprint(a)"
+answer = "[1, 9]"
+level = 3
+why = { en = "The function changes the same list.", de = "Die Funktion ändert dieselbe Liste." }
+[[q]]
+kind = "prints"
+code = "def f(x):\n    x = 5\n\nx = 1\nf(x)\nprint(x)"
+answer = "1"
+level = 3
+why = { en = "Inside, x is a name of its own.", de = "Innen ist x ein eigener Name." }
+[[q]]
+kind = "prints"
+code = "def f(text):\n    return text.upper()\n\nprint(f(\"a\") + \"b\")"
+answer = "Ab"
+why = { en = "Only the argument gets capitals.", de = "Nur das Argument wird großgeschrieben." }
+[[q]]
+kind = "prints"
+code = "def even(n):\n    return n % 2 == 0\n\nprint(even(4), even(7))"
+answer = "True False"
+level = 2
+why = { en = "The comparison itself is the result.", de = "Der Vergleich selbst ist das Ergebnis." }
+[[q]]
+kind = "prints"
+code = "def f(row):\n    total = 0\n    for n in row:\n        total += n\n    return total\n\nprint(f([2, 3]))"
+answer = "5"
+level = 2
+why = { en = "The return stands after the loop, so all are added.", de = "Das return steht nach der Schleife, also werden alle addiert." }
+[[q]]
+kind = "prints"
+code = "def f(row):\n    total = 0\n    for n in row:\n        total += n\n        return total\n\nprint(f([2, 3]))"
+answer = "2"
+level = 3
+why = { en = "The return stands in the loop, so it ends in the first round.", de = "Das return steht in der Schleife, also endet sie in der ersten Runde." }
+[[q]]
+kind = "prints"
+code = "def a():\n    return 2\n\ndef b():\n    return a() * a()\n\nprint(b())"
+answer = "4"
+level = 2
+why = { en = "b calls a twice: 2 * 2.", de = "b ruft a zweimal auf: 2 * 2." }
+[[q]]
+kind = "prints"
+code = "def f():\n    \"\"\"Say hi.\"\"\"\n    return 1\n\nprint(f.__doc__)"
+answer = "Say hi."
+level = 3
+why = { en = "The text in triple quotes belongs to the function.", de = "Der Text in dreifachen Anführungszeichen gehört zur Funktion." }
+[[q]]
+kind = "prints"
+code = "def add(a, b):\n    print(a + b)\n\nx = add(1, 2)\nprint(x)"
+answer = "3\nNone"
+level = 3
+why = { en = "The function prints 3 but returns nothing.", de = "Die Funktion gibt 3 aus, liefert aber nichts zurück." }
+[[q]]
+kind = "error"
+code = "def f(a, b):\n    return a + b\n\nf(1, 2, 3)"
+answer = "TypeError"
+why = { en = "Three values for two parameters.", de = "Drei Werte für zwei Parameter." }
+[[q]]
+kind = "error"
+code = "def f(x)\n    return x"
+answer = "SyntaxError"
+why = { en = "The colon is missing.", de = "Der Doppelpunkt fehlt." }
+[[q]]
+kind = "text"
+ask = { en = "What do you call the names in the brackets after `def`?", de = "Wie heißen die Namen in den Klammern hinter `def`?" }
+answer = "parameters"
+accept = ["parameter"]
+why = { en = "The values in the call are called arguments.", de = "Die Werte im Aufruf heißen Argumente." }
+[[q]]
+kind = "text"
+ask = { en = "How many spaces does PEP 8 want for each step of indentation?", de = "Wie viele Leerzeichen will PEP 8 für jede Einrückung?" }
+answer = "4"
+accept = ["four", "vier"]
+why = { en = "Four spaces, no tabs.", de = "Vier Leerzeichen, keine Tabs." }

@@ -1,0 +1,149 @@
+[[lines]]
+code = "import argparse\nparser = argparse.ArgumentParser()\nparser.add_argument(\"name\")\nparser.add_argument(\"--times\", type=int, default=1)\nargs = parser.parse_args([\"Ann\", \"--times\", \"2\"])\nfor _ in range(args.times):\n    print(\"Hello\", args.name)"
+output = "Hello Ann\nHello Ann"
+rules = [
+  { en = "First describe the arguments, then read them.", de = "Zuerst die Argumente beschreiben, dann einlesen." },
+]
+[[trace]]
+code = "words = \"To be or not to be\".lower().split()\ncounts = {}\nfor word in words:\n    if len(word) > 2:\n        counts[word] = 1\nlongest = max(words, key=len)\nprint(len(words), counts, longest)"
+rules = [
+  { en = "`lower()` first, then `split()`: methods run from left to right.", de = "Erst `lower()`, dann `split()`: Methoden laufen von links nach rechts." },
+  { en = "`max` with a `key` returns the first of several equal ones.", de = "`max` mit `key` liefert bei Gleichstand das erste." },
+]
+[[bug]]
+title = { en = "The number that was a text", de = "Die Zahl, die ein Text war" }
+task = { en = "The program should print the first 2 names: `['Ann', 'Ben']`. It crashes with a `TypeError`.", de = "Das Programm soll die ersten 2 Namen ausgeben: `['Ann', 'Ben']`. Es stürzt mit einem `TypeError` ab." }
+hint = { en = "Which type does an argument have if you say nothing?", de = "Welchen Typ hat ein Argument, wenn du nichts angibst?" }
+code = "import argparse\n\nparser = argparse.ArgumentParser()\nparser.add_argument(\"--top\")\nargs = parser.parse_args([\"--top\", \"2\"])\n\nnames = [\"Ann\", \"Ben\", \"Cem\"]\nprint(names[:args.top])\n"
+fixed = "import argparse\n\nparser = argparse.ArgumentParser()\nparser.add_argument(\"--top\", type=int)\nargs = parser.parse_args([\"--top\", \"2\"])\n\nnames = [\"Ann\", \"Ben\", \"Cem\"]\nprint(names[:args.top])\n"
+expect = "['Ann', 'Ben']"
+
+# --- Error Trainer ---
+[[errors]]
+code = "arguments = [\"tool.py\"]\nname = arguments[1]\nprint(name)"
+fixes = [
+  "name = arguments[1] if len(arguments) > 1 else \"?\"",
+  "name = arguments[2]",
+  "name = arguments[\"1\"]",
+]
+output = "?"
+why = { en = "Nobody has typed anything after the program name. Place 0 is the program itself.", de = "Niemand hat etwas hinter dem Programmnamen getippt. Platz 0 ist das Programm selbst." }
+[[errors]]
+code = "import os\nkey = os.environ[\"PYQUEST_NO_KEY\"]\nprint(key)"
+fixes = [
+  "key = os.environ.get(\"PYQUEST_NO_KEY\", \"none\")",
+  "key = os.environ(\"PYQUEST_NO_KEY\")",
+  "key = os.environ[PYQUEST_NO_KEY]",
+]
+output = "none"
+why = { en = "The setting is missing on this computer. `get` provides a replacement.", de = "Die Einstellung fehlt auf diesem Computer. `get` liefert einen Ersatz." }
+[[errors]]
+code = "import argparse\nparser = argparse.ArgumentParser()\nparser.add_argument(\"--size\", default=3)\nfound = parser.parse_args([])\nprint(found[\"size\"])"
+fixes = [
+  "print(found.size)",
+  "print(size)",
+  "print(found(\"size\"))",
+]
+output = "3"
+why = { en = "`parse_args` returns an object. Its values are attributes.", de = "`parse_args` gibt ein Objekt zurück. Seine Werte sind Attribute." }
+
+# --- git ---
+[[git]]
+rules = [
+  { en = "Look first: `git status` and `git log` cost nothing.", de = "Sieh zuerst nach: `git status` und `git log` kosten nichts." },
+  { en = "Every other command uses up one try.", de = "Jeder andere Befehl verbraucht einen Versuch." },
+  { en = "The case is solved as soon as the project looks right.", de = "Der Fall ist gelöst, sobald das Projekt stimmt." },
+]
+cases = [
+  { setup = ["edit app.py v1", "edit notes.md plan", "git add .", "git commit -m 'first version'", "edit app.py broken"], ask = { en = "The cat walked over the keyboard: `app.py` is broken and not committed. Get the last version back.", de = "Die Katze lief über die Tastatur: `app.py` ist kaputt und nicht committet. Hol die letzte Version zurück." }, solution = ["git restore app.py"], why = { en = "`restore` takes the file from the last saved state.", de = "`restore` holt die Datei aus dem letzten gespeicherten Stand." } },
+  { setup = ["edit app.py v1", "edit notes.md plan", "git add .", "git commit -m 'first version'", "edit app.py v2"], ask = { en = "`app.py` is better now. Save this state as a commit.", de = "`app.py` ist jetzt besser. Speichere diesen Stand als Commit." }, solution = ["git add app.py", "git commit -m 'better'"], why = { en = "First choose with `add`, then save with `commit -m`.", de = "Erst mit `add` auswählen, dann mit `commit -m` speichern." } },
+  { setup = [
+  "edit app.py v1",
+  "edit notes.md plan",
+  "git add .",
+  "git commit -m 'first version'",
+  "edit secret.txt 1234",
+  "git add .",
+], ask = { en = "`secret.txt` was added by mistake. Take it out of the staging area, but keep the file.", de = "`secret.txt` wurde aus Versehen vorgemerkt. Nimm sie aus der Staging Area, aber behalte die Datei." }, solution = ["git restore --staged secret.txt"], why = { en = "`--staged` changes only what the next commit will contain.", de = "`--staged` ändert nur, was der nächste Commit enthält." } },
+]
+
+[[git]]
+cases = [
+  { setup = [
+  "edit app.py v1",
+  "edit notes.md plan",
+  "git add .",
+  "git commit -m 'first version'",
+  "edit app.py bug",
+  "git commit -am 'new menu'",
+], ask = { en = "The last commit contains a mistake, and others have it already. Undo it with a **new** commit.", de = "Der letzte Commit enthält einen Fehler, und andere haben ihn schon. Mach ihn mit einem **neuen** Commit rückgängig." }, solution = ["git revert HEAD"], why = { en = "`revert` adds a commit that does the opposite. The history stays honest.", de = "`revert` fügt einen Commit hinzu, der das Gegenteil tut. Der Verlauf bleibt ehrlich." } },
+  { setup = ["edit app.py v1", "edit notes.md plan", "git add .", "git commit -m 'first version'"], ask = { en = "You want to try something without risk. Create the branch `idea` and switch to it.", de = "Du willst etwas ohne Risiko ausprobieren. Leg den Branch `idea` an und wechsle dorthin." }, solution = ["git switch -c idea"], why = { en = "`-c` creates the branch, and `switch` goes there.", de = "`-c` legt den Branch an, und `switch` wechselt dorthin." } },
+  { setup = [
+  "edit app.py v1",
+  "edit notes.md plan",
+  "git add .",
+  "git commit -m 'first version'",
+  "git switch -c login",
+  "edit login.py ok",
+  "git add .",
+  "git commit -m 'login'",
+  "git switch main",
+], ask = { en = "The branch `login` is finished. Bring its work into `main`.", de = "Der Branch `login` ist fertig. Bring seine Arbeit in `main`." }, solution = ["git merge login"], why = { en = "You stand on the branch that gets the work, and name the other one.", de = "Du stehst auf dem Branch, der die Arbeit bekommt, und nennst den anderen." } },
+]
+
+[[git]]
+cases = [
+  { setup = [
+  "edit app.py v1",
+  "edit notes.md plan",
+  "git add .",
+  "git commit -m 'first version'",
+  "edit app.py v2",
+  "git commit -am 'second'",
+  "edit app.py v3",
+  "git commit -am 'third'",
+], ask = { en = "Everything was better one commit ago, and nobody else has seen the last one. Throw it away completely.", de = "Einen Commit früher war alles besser, und den letzten hat noch niemand gesehen. Wirf ihn ganz weg." }, solution = ["git reset --hard HEAD~1"], why = { en = "`reset --hard` throws away commits and changes. Only do it with what nobody else has.", de = "`reset --hard` wirft Commits und Änderungen weg. Nur bei dem, was sonst niemand hat." } },
+  { setup = ["edit app.py v1", "edit notes.md plan", "git add .", "git commit -m 'first version'", "delete notes.md"], ask = { en = "`notes.md` was deleted by mistake. Get it back.", de = "`notes.md` wurde aus Versehen gelöscht. Hol sie zurück." }, solution = ["git restore notes.md"], why = { en = "What was committed can be fetched back, even a deleted file.", de = "Was committet war, lässt sich zurückholen, sogar eine gelöschte Datei." } },
+  { setup = [
+  "edit app.py v1",
+  "edit notes.md plan",
+  "git add .",
+  "git commit -m 'first version'",
+  "git branch old",
+  "edit app.py v2",
+  "git commit -am 'second'",
+], ask = { en = "The branch `old` is no longer needed. Delete it.", de = "Der Branch `old` wird nicht mehr gebraucht. Lösch ihn." }, solution = ["git branch -d old"], why = { en = "Deleting a branch removes only its name. The commits of `main` stay.", de = "Beim Löschen verschwindet nur der Name. Die Commits von `main` bleiben." } },
+]
+
+# --- trace ---
+[[trace]]
+code = "args = [\"tool.py\", \"notes.txt\", \"--loud\"]\nname = args[1]\nloud = \"--loud\" in args\nanswer = \"saved \" + name\nif loud:\n    answer = answer.upper()\nprint(answer)"
+
+[[trace]]
+code = "version = \"1.4.9\"\nmajor, minor, patch = map(int, version.split(\".\"))\npatch += 1\nminor, patch = minor + 1, 0\nversion = f\"{major}.{minor}.{patch}\"\nprint(version)"
+
+# --- lines ---
+[[lines]]
+code = "import sys\ndef main(args):\n    if len(args) < 1:\n        return \"usage: tool NAME\"\n    return \"Hello \" + args[0]\nprint(main([\"Ann\"]))"
+output = "Hello Ann"
+
+[[lines]]
+code = "import os\nos.environ[\"TOWN\"] = \"Ulm\"\ntown = os.environ.get(\"TOWN\", \"nowhere\")\nkey = os.environ.get(\"MISSING_KEY\", \"no key\")\nprint(town, \"/\", key)"
+output = "Ulm / no key"
+
+# --- bug ---
+[[bug]]
+title = { en = "The silent log", de = "Das stumme Protokoll" }
+task = { en = "The information should appear. The program should print `INFO:root:started`.", de = "Die Information soll erscheinen. Das Programm soll `INFO:root:started` ausgeben." }
+hint = { en = "From which level on are messages shown?", de = "Ab welcher Stufe werden Meldungen gezeigt?" }
+code = "import logging\nimport sys\n\nlogging.basicConfig(stream=sys.stdout, level=logging.WARNING)\nlogging.info(\"started\")\n"
+fixed = "import logging\nimport sys\n\nlogging.basicConfig(stream=sys.stdout, level=logging.INFO)\nlogging.info(\"started\")\n"
+expect = "INFO:root:started"
+
+[[bug]]
+title = { en = "The flag that wants more", de = "Der Schalter, der mehr will" }
+task = { en = "`--loud` is a switch without a value. The program should print `HELLO`.", de = "`--loud` ist ein Schalter ohne Wert. Das Programm soll `HELLO` ausgeben." }
+hint = { en = "Which `action` makes an option a switch?", de = "Welche `action` macht aus einer Option einen Schalter?" }
+code = "import argparse\n\nparser = argparse.ArgumentParser()\nparser.add_argument(\"--loud\")\nargs = parser.parse_args([\"--loud\"])\nprint(\"HELLO\" if args.loud else \"hello\")\n"
+fixed = "import argparse\n\nparser = argparse.ArgumentParser()\nparser.add_argument(\"--loud\", action=\"store_true\")\nargs = parser.parse_args([\"--loud\"])\nprint(\"HELLO\" if args.loud else \"hello\")\n"
+expect = "HELLO"

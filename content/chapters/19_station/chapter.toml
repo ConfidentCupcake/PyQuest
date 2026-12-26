@@ -1,0 +1,16 @@
+id = "station"
+order = 19
+map = "harbour"
+title = { en = "Train station: several things at once", de = "Bahnhof: mehreres gleichzeitig" }
+icon = "dungeon:67"
+backdrop = "dungeon"
+boss = "GiantFlam"
+npc = "OldMan3"
+greeting = { en = "Six tracks, one station master. Nobody waits until one train has gone the whole way before the next may leave.", de = "Sechs Gleise, eine Fahrdienstleitung. Niemand wartet, bis ein Zug ganz am Ziel ist, bevor der nächste fahren darf." }
+after = "guild"
+projects = ["runner", "bakery"]
+rules = [
+  { en = "Threads help with **waiting**, processes help with **calculating**.", de = "Threads helfen beim **Warten**, Prozesse beim **Rechnen**." },
+  { en = "Threads that change the same value need a `Lock`, or better: a `Queue`.", de = "Threads, die denselben Wert ändern, brauchen einen `Lock` oder besser eine `Queue`." },
+  { en = "`start()` starts a thread, `join()` waits for its end.", de = "`start()` startet einen Thread, `join()` wartet auf sein Ende." },
+]

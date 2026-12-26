@@ -1,0 +1,989 @@
+# The Python glossary (F8 everywhere in the game).
+#
+# term    the word itself            find    other words that lead here
+# lesson  chapter/lesson             en, de  one simple sentence
+# code    a small example            out     what it prints (checked by tools/validate.py)
+# bad     a typical mistake
+
+# Words that are underlined in the text of the lessons. Names in `code` are found by themselves.
+mark = """
+variable variables variablen index slice slices traceback tuple tuples tupel recursion rekursion
+decorator decorators dekorator generator generators generatoren closure
+comprehension comprehensions inheritance vererbung method methods methode methoden class classes klasse
+klassen parameter argument arguments argumente scope geltungsbereich dictionary dictionaries f-string
+f-strings loop loops schleife schleifen module modul remainder rest token thread threads commit
+database datenbank json csv sql http pytest git indentation einrückung precedence rangfolge regex
+"""
+
+# --- first steps -------------------------------------------------------------
+[[word]]
+term = "print()"
+lesson = "school/print"
+en = "Shows values on the screen. Every `print` starts a new line."
+de = "Zeigt Werte auf dem Bildschirm. Jedes `print` beginnt eine neue Zeile."
+code = "print(\"Hi\", 3)\nprint(\"a\", \"b\", sep=\"-\")"
+out = "Hi 3\na-b"
+bad = { en = "Without quotes, `print(Hi)` looks for a variable called `Hi`.", de = "Ohne Anführungszeichen sucht `print(Hi)` nach einer Variablen namens `Hi`." }
+[[word]]
+term = "variable"
+find = "variables variablen assignment zuweisung ="
+lesson = "school/variables"
+en = "A name for a value. `=` puts the value on the right under the name on the left."
+de = "Ein Name für einen Wert. `=` legt den Wert von rechts unter dem Namen links ab."
+code = "age = 9\nage = age + 1\nprint(age)"
+out = "10"
+bad = { en = "`=` stores a value, `==` compares two values.", de = "`=` speichert einen Wert, `==` vergleicht zwei Werte." }
+[[word]]
+term = "input()"
+lesson = "school/input"
+en = "Waits until somebody types a line and gives it back. It is always text, even if it looks like a number."
+de = "Wartet, bis jemand eine Zeile tippt, und gibt sie zurück. Das ist immer Text, auch wenn es wie eine Zahl aussieht."
+code = "answer = \"7\"  # what input() gives you\nprint(answer * 2)\nprint(int(answer) * 2)"
+out = "77\n14"
+bad = { en = "Calculating without `int()` or `float()`: `\"7\" * 2` is `\"77\"`.", de = "Ohne `int()` oder `float()` rechnen: `\"7\" * 2` ist `\"77\"`." }
+[[word]]
+term = "type"
+find = "type() types typ typen datentyp"
+lesson = "school/types"
+en = "What kind of value something is. The type decides what you can do with it."
+de = "Die Art eines Wertes. Der Typ bestimmt, was du damit tun kannst."
+code = "print(type(3))\nprint(type(\"3\"))"
+out = "<class 'int'>\n<class 'str'>"
+bad = { en = "`3` and `\"3\"` look alike but are different types.", de = "`3` und `\"3\"` sehen ähnlich aus, haben aber verschiedene Typen." }
+[[word]]
+term = "int"
+find = "integer whole number ganze zahl"
+lesson = "school/types"
+en = "A whole number without a dot. `int()` also turns text or a decimal number into one."
+de = "Eine ganze Zahl ohne Punkt. `int()` macht auch aus Text oder einer Kommazahl eine ganze Zahl."
+code = "print(int(\"12\") + 1)\nprint(int(3.9))"
+out = "13\n3"
+bad = { en = "`int(3.9)` is 3: it cuts off and does not round.", de = "`int(3.9)` ist 3: Es schneidet ab und rundet nicht." }
+[[word]]
+term = "float"
+find = "decimal kommazahl dezimalzahl"
+lesson = "gym/floats"
+en = "A number with a decimal point. It is stored with limited accuracy."
+de = "Eine Zahl mit Dezimalpunkt. Sie wird nur mit begrenzter Genauigkeit gespeichert."
+code = "print(0.1 + 0.2)\nprint(round(0.1 + 0.2, 2))"
+out = "0.30000000000000004\n0.3"
+bad = { en = "Comparing two floats with `==`. Round them first.", de = "Zwei floats mit `==` vergleichen. Runde sie vorher." }
+[[word]]
+term = "str"
+find = "string strings text texts zeichenkette quotes"
+lesson = "school/text"
+en = "Text: letters, digits and signs between quotes."
+de = "Text: Buchstaben, Ziffern und Zeichen zwischen Anführungszeichen."
+code = "name = \"Mia\"\nprint(name + \"!\", len(name))"
+out = "Mia! 3"
+bad = { en = "`\"Age: \" + 9` fails. Use `str(9)` or an f-string.", de = "`\"Alter: \" + 9` geht nicht. Nimm `str(9)` oder einen f-String." }
+[[word]]
+term = "bool"
+find = "true false wahr falsch truth"
+lesson = "workshop/truth"
+en = "A truth value: `True` or `False`. Comparisons give you one."
+de = "Ein Wahrheitswert: `True` oder `False`. Vergleiche ergeben einen."
+code = "print(3 > 2)\nprint(bool(\"\"), bool(\"no\"))"
+out = "True\nFalse True"
+bad = { en = "Any text that is not empty counts as true, even `\"False\"`.", de = "Jeder Text, der nicht leer ist, zählt als wahr, auch `\"False\"`." }
+[[word]]
+term = "None"
+lesson = "library/values"
+en = "The value for \"nothing\". A function without `return` gives it back."
+de = "Der Wert für \"nichts\". Eine Funktion ohne `return` gibt ihn zurück."
+code = "result = print(\"Hi\")\nprint(result)"
+out = "Hi\nNone"
+bad = { en = "`numbers = numbers.sort()` stores `None`, because `sort` changes the list itself.", de = "`numbers = numbers.sort()` speichert `None`, weil `sort` die Liste selbst ändert." }
+[[word]]
+term = "\\n"
+find = "newline line break zeilenumbruch escape backslash"
+lesson = "school/text"
+en = "A line break inside a text. The backslash gives the next letter a special meaning."
+de = "Ein Zeilenumbruch in einem Text. Der Backslash gibt dem nächsten Buchstaben eine besondere Bedeutung."
+code = "print(\"one\\ntwo\")\nprint(len(\"a\\nb\"))"
+out = "one\ntwo\n3"
+bad = { en = "`\\n` is one character, not two.", de = "`\\n` ist ein einziges Zeichen, nicht zwei." }
+[[word]]
+term = "comment"
+find = "# kommentar"
+lesson = "library/readable"
+en = "Text after `#`. Python ignores it; it is meant for people."
+de = "Text hinter `#`. Python ignoriert ihn, er ist für Menschen gedacht."
+code = "# the price in euros\nprice = 4  # with a discount\nprint(price)"
+out = "4"
+bad = { en = "Do not repeat what the code says. Say why it is there.", de = "Wiederhole nicht, was der Code sagt. Schreib, warum er da ist." }
+
+# --- numbers -------------------------------------------------------------------
+[[word]]
+term = "precedence"
+find = "order of operations rangfolge punkt vor strich brackets klammern"
+lesson = "gym/operators"
+en = "The order in which a calculation is done: brackets, `**`, then `*` `/` `//` `%`, then `+` `-`."
+de = "Die Reihenfolge beim Rechnen: Klammern, `**`, dann `*` `/` `//` `%`, dann `+` `-`."
+code = "print(2 + 3 * 4)\nprint((2 + 3) * 4)"
+out = "14\n20"
+bad = { en = "Simply calculating from left to right.", de = "Einfach von links nach rechts zu rechnen." }
+[[word]]
+term = "/"
+find = "division divide teilen geteilt"
+lesson = "gym/division"
+en = "Divides. The result is always a `float`, even if it comes out even."
+de = "Teilt. Das Ergebnis ist immer ein `float`, auch wenn es glatt aufgeht."
+code = "print(9 / 3)\nprint(7 / 2)"
+out = "3.0\n3.5"
+bad = { en = "`9 / 3` is `3.0`, not `3`.", de = "`9 / 3` ist `3.0`, nicht `3`." }
+[[word]]
+term = "//"
+find = "floor division ganzzahlig teilen"
+lesson = "gym/division"
+en = "Divides and rounds down to a whole number."
+de = "Teilt und rundet auf eine ganze Zahl ab."
+code = "print(17 // 5)\nprint(-7 // 2)"
+out = "3\n-4"
+bad = { en = "Down means towards the smaller number: `-7 // 2` is -4.", de = "Abrunden heißt zur kleineren Zahl hin: `-7 // 2` ist -4." }
+[[word]]
+term = "%"
+find = "modulo remainder rest"
+lesson = "gym/division"
+en = "The remainder of a division. `n % 2 == 0` tests whether n is even."
+de = "Der Rest beim Teilen. `n % 2 == 0` prüft, ob n gerade ist."
+code = "print(17 % 5)\nprint(10 % 2 == 0)"
+out = "2\nTrue"
+bad = { en = "It has nothing to do with percent.", de = "Mit Prozent hat es nichts zu tun." }
+[[word]]
+term = "**"
+find = "power exponent hoch potenz"
+lesson = "gym/operators"
+en = "To the power of: `2 ** 3` is 2 * 2 * 2."
+de = "Hoch: `2 ** 3` ist 2 * 2 * 2."
+code = "print(2 ** 3)\nprint(9 ** 0.5)"
+out = "8\n3.0"
+bad = { en = "`2 ^ 3` is something else in Python. Use `**`.", de = "`2 ^ 3` bedeutet in Python etwas anderes. Nimm `**`." }
+[[word]]
+term = "round()"
+find = "runden rounding"
+lesson = "gym/rounding"
+en = "Rounds a number. The second value says how many places stay."
+de = "Rundet eine Zahl. Der zweite Wert sagt, wie viele Stellen bleiben."
+code = "print(round(3.14159, 2))\nprint(round(2.5), round(3.5))"
+out = "3.14\n2 4"
+bad = { en = "Exact halves go to the even neighbour: `round(2.5)` is 2.", de = "Genaue Hälften gehen zur geraden Zahl: `round(2.5)` ist 2." }
+[[word]]
+term = "+="
+find = "-= *= shorter kürzer"
+lesson = "gym/assign"
+en = "Changes a variable: `x += 2` means `x = x + 2`."
+de = "Verändert eine Variable: `x += 2` bedeutet `x = x + 2`."
+code = "points = 10\npoints += 5\npoints *= 2\nprint(points)"
+out = "30"
+bad = { en = "The variable must already exist.", de = "Die Variable muss es schon geben." }
+[[word]]
+term = "f-string"
+find = "fstring format formatting f-strings"
+lesson = "gym/format"
+en = "Text with an `f` in front. Whatever stands in `{ }` is worked out and put in."
+de = "Text mit einem `f` davor. Was in `{ }` steht, wird ausgerechnet und eingesetzt."
+code = "name, price = \"Tea\", 2.5\nprint(f\"{name}: {price:.2f}\")"
+out = "Tea: 2.50"
+bad = { en = "Without the `f`, the brackets are printed as they are.", de = "Ohne das `f` werden die Klammern einfach mit ausgegeben." }
+
+# --- decisions ---------------------------------------------------------------
+[[word]]
+term = "=="
+find = "!= < > <= >= compare comparison vergleich vergleichen"
+lesson = "workshop/compare"
+en = "Tests whether two values are equal. `!=` tests whether they are different."
+de = "Prüft, ob zwei Werte gleich sind. `!=` prüft, ob sie verschieden sind."
+code = "print(3 == 3.0)\nprint(\"a\" != \"A\")"
+out = "True\nTrue"
+bad = { en = "Writing `if x = 3:` with only one `=`.", de = "`if x = 3:` mit nur einem `=` zu schreiben." }
+[[word]]
+term = "if"
+find = "condition bedingung branch wenn"
+lesson = "workshop/if"
+en = "Runs the indented lines only if the condition is true."
+de = "Führt die eingerückten Zeilen nur aus, wenn die Bedingung wahr ist."
+code = "age = 9\nif age < 18:\n    print(\"child\")\nprint(\"done\")"
+out = "child\ndone"
+bad = { en = "Forgetting the colon or the indentation.", de = "Den Doppelpunkt oder die Einrückung zu vergessen." }
+[[word]]
+term = "else"
+find = "otherwise sonst"
+lesson = "workshop/if"
+en = "The lines that run when the `if` was not true."
+de = "Die Zeilen, die laufen, wenn das `if` nicht wahr war."
+code = "n = 7\nif n % 2 == 0:\n    print(\"even\")\nelse:\n    print(\"odd\")"
+out = "odd"
+bad = { en = "`else` never has a condition of its own.", de = "`else` hat nie eine eigene Bedingung." }
+[[word]]
+term = "elif"
+lesson = "workshop/elif"
+en = "Another case. Only the first true one of `if` and `elif` runs."
+de = "Ein weiterer Fall. Von `if` und `elif` läuft nur der erste wahre."
+code = "points = 95\nif points > 50:\n    print(\"good\")\nelif points > 90:\n    print(\"great\")"
+out = "good"
+bad = { en = "The wrong order: here nobody ever reaches \"great\".", de = "Die falsche Reihenfolge: Hier erreicht niemand \"great\"." }
+[[word]]
+term = "and / or / not"
+find = "and or not und oder nicht logic logik"
+lesson = "workshop/logic"
+en = "Combine conditions: both, at least one, the opposite."
+de = "Verbinden Bedingungen: beide, mindestens eine, das Gegenteil."
+code = "age = 9\nprint(age > 5 and age < 12)\nprint(not age > 5)"
+out = "True\nFalse"
+bad = { en = "`x == \"A\" or \"B\"` is always true. Write `x == \"A\" or x == \"B\"`.", de = "`x == \"A\" or \"B\"` ist immer wahr. Schreib `x == \"A\" or x == \"B\"`." }
+[[word]]
+term = "match"
+find = "case"
+lesson = "workshop/short"
+en = "Compares one value with several patterns and runs the first that fits."
+de = "Vergleicht einen Wert mit mehreren Mustern und nimmt das erste, das passt."
+code = "key = \"up\"\nmatch key:\n    case \"up\" | \"w\":\n        print(\"jump\")\n    case _:\n        print(\"wait\")"
+out = "jump"
+bad = { en = "Without `case _`, nothing happens if no pattern fits.", de = "Ohne `case _` passiert nichts, wenn kein Muster passt." }
+
+# --- lists and texts -----------------------------------------------------------
+[[word]]
+term = "list"
+find = "lists liste listen [ ]"
+lesson = "market/lists"
+en = "Many values in a row, in square brackets. You can change it."
+de = "Viele Werte in einer Reihe, in eckigen Klammern. Du kannst sie ändern."
+code = "fruit = [\"apple\", \"pear\"]\nfruit[0] = \"plum\"\nprint(fruit, len(fruit))"
+out = "['plum', 'pear'] 2"
+bad = { en = "Calling your variable `list`: then the built-in name is hidden.", de = "Die Variable `list` zu nennen: Dann ist der eingebaute Name verdeckt." }
+[[word]]
+term = "index"
+find = "position stelle"
+lesson = "market/lists"
+en = "The place of an element. Counting starts at 0; -1 is the last one."
+de = "Der Platz eines Elements. Gezählt wird ab 0; -1 ist das letzte."
+code = "row = [\"a\", \"b\", \"c\"]\nprint(row[0], row[-1])"
+out = "a c"
+bad = { en = "With 3 elements, `row[3]` does not exist.", de = "Bei 3 Elementen gibt es `row[3]` nicht." }
+[[word]]
+term = "append()"
+find = "add insert anhängen hinzufügen"
+lesson = "market/change"
+en = "Puts one element at the end of a list."
+de = "Hängt ein Element hinten an eine Liste an."
+code = "row = [1, 2]\nrow.append(3)\nprint(row)"
+out = "[1, 2, 3]"
+bad = { en = "`row = row.append(3)` turns `row` into `None`.", de = "`row = row.append(3)` macht aus `row` ein `None`." }
+[[word]]
+term = "pop() / remove()"
+find = "pop remove del delete löschen entfernen"
+lesson = "market/change"
+en = "`pop` takes an element out by its place, `remove` by its value."
+de = "`pop` nimmt ein Element nach seinem Platz heraus, `remove` nach seinem Wert."
+code = "row = [5, 6, 7]\nprint(row.pop(0))\nrow.remove(7)\nprint(row)"
+out = "5\n[6]"
+bad = { en = "Removing elements while a loop goes through the same list.", de = "Elemente zu entfernen, während eine Schleife durch dieselbe Liste geht." }
+[[word]]
+term = "slice"
+find = "slicing slices [:] ausschnitt teilstück"
+lesson = "market/slicing"
+en = "A part of a list or text: from the first number up to, but not including, the second."
+de = "Ein Stück einer Liste oder eines Textes: ab der ersten Zahl bis vor die zweite."
+code = "word = \"python\"\nprint(word[1:4])\nprint(word[:2], word[::-1])"
+out = "yth\npy nohtyp"
+bad = { en = "The end is not included: `[1:4]` has three elements.", de = "Das Ende gehört nicht dazu: `[1:4]` hat drei Elemente." }
+[[word]]
+term = "len()"
+find = "length länge"
+lesson = "market/lists"
+en = "How many elements or letters something has."
+de = "Wie viele Elemente oder Buchstaben etwas hat."
+code = "print(len(\"hello\"))\nprint(len([4, 5]))"
+out = "5\n2"
+bad = { en = "The last index is `len(x) - 1`.", de = "Der letzte Index ist `len(x) - 1`." }
+[[word]]
+term = "in"
+find = "contains enthält"
+lesson = "market/lookup"
+en = "Tests whether a value is inside a list, a text or a dictionary."
+de = "Prüft, ob ein Wert in einer Liste, einem Text oder einem Dictionary steckt."
+code = "print(\"a\" in \"banana\")\nprint(3 in [1, 2])"
+out = "True\nFalse"
+bad = { en = "For a dictionary, `in` looks at the keys, not at the values.", de = "Bei einem Dictionary schaut `in` auf die Schlüssel, nicht auf die Werte." }
+[[word]]
+term = "split() / join()"
+find = "split join zerlegen verbinden"
+lesson = "spytower/methods"
+en = "`split` cuts a text into a list, `join` puts a list together into a text."
+de = "`split` zerlegt einen Text in eine Liste, `join` fügt eine Liste zu einem Text zusammen."
+code = "words = \"red green blue\".split()\nprint(words)\nprint(\"-\".join(words))"
+out = "['red', 'green', 'blue']\nred-green-blue"
+bad = { en = "The separator stands in front: `\"-\".join(words)`.", de = "Das Trennzeichen steht vorne: `\"-\".join(words)`." }
+[[word]]
+term = "text methods"
+find = "upper lower strip replace startswith textmethoden"
+lesson = "spytower/methods"
+en = "Functions that belong to a text, such as `upper`, `strip` and `replace`. They give back a new text."
+de = "Funktionen, die zu einem Text gehören, etwa `upper`, `strip` und `replace`. Sie geben einen neuen Text zurück."
+code = "name = \"  mia \"\nname.upper()\nprint(name.strip().upper())"
+out = "MIA"
+bad = { en = "The old text never changes. Store the new one.", de = "Der alte Text ändert sich nie. Speichere den neuen." }
+[[word]]
+term = "import"
+find = "module modul modules from"
+lesson = "market/modules"
+en = "Loads a module, so that you can use what is in it."
+de = "Lädt ein Modul, damit du seinen Inhalt benutzen kannst."
+code = "import math\nfrom math import pi\nprint(math.sqrt(16), round(pi, 2))"
+out = "4.0 3.14"
+bad = { en = "Naming your own file `random.py`: then Python finds yours.", de = "Die eigene Datei `random.py` zu nennen: Dann findet Python deine." }
+
+# --- loops ---------------------------------------------------------------------
+[[word]]
+term = "for"
+find = "loop schleife loops schleifen"
+lesson = "bank/for"
+en = "Runs the indented lines once for every element."
+de = "Führt die eingerückten Zeilen einmal für jedes Element aus."
+code = "for letter in \"abc\":\n    print(letter)"
+out = "a\nb\nc"
+bad = { en = "Changing the list while the loop goes through it.", de = "Die Liste zu ändern, während die Schleife hindurchgeht." }
+[[word]]
+term = "range()"
+lesson = "bank/range"
+en = "Counts: from the start up to, but not including, the end."
+de = "Zählt: vom Anfang bis vor das Ende."
+code = "print(list(range(4)))\nprint(list(range(2, 9, 3)))"
+out = "[0, 1, 2, 3]\n[2, 5, 8]"
+bad = { en = "`range(4)` ends at 3.", de = "`range(4)` endet bei 3." }
+[[word]]
+term = "while"
+find = "endless loop endlosschleife solange"
+lesson = "bank/while"
+en = "Repeats the indented lines as long as the condition is true."
+de = "Wiederholt die eingerückten Zeilen, solange die Bedingung wahr ist."
+code = "n = 3\nwhile n > 0:\n    print(n)\n    n -= 1"
+out = "3\n2\n1"
+bad = { en = "If nothing in the loop changes the condition, it never ends.", de = "Wenn nichts in der Schleife die Bedingung ändert, endet sie nie." }
+[[word]]
+term = "break / continue"
+find = "break continue abbrechen"
+lesson = "bank/break"
+en = "`break` leaves the loop, `continue` goes on with the next round."
+de = "`break` verlässt die Schleife, `continue` macht mit der nächsten Runde weiter."
+code = "for n in range(5):\n    if n == 1:\n        continue\n    if n == 3:\n        break\n    print(n)"
+out = "0\n2"
+bad = { en = "Both belong only to the innermost loop.", de = "Beide gehören nur zur innersten Schleife." }
+[[word]]
+term = "enumerate()"
+lesson = "bank/helpers"
+en = "Gives you the number and the element in every round."
+de = "Gibt dir in jeder Runde die Nummer und das Element."
+code = "for number, name in enumerate([\"Mia\", \"Ben\"], 1):\n    print(number, name)"
+out = "1 Mia\n2 Ben"
+bad = { en = "It starts at 0, if you do not say anything else.", de = "Es beginnt bei 0, wenn du nichts anderes sagst." }
+[[word]]
+term = "zip()"
+lesson = "bank/helpers"
+en = "Goes through several lists at the same time."
+de = "Geht durch mehrere Listen gleichzeitig."
+code = "for name, age in zip([\"Mia\", \"Ben\"], [9, 12]):\n    print(name, age)"
+out = "Mia 9\nBen 12"
+bad = { en = "It stops at the end of the shortest list.", de = "Es hört am Ende der kürzesten Liste auf." }
+[[word]]
+term = "sorted() / sort()"
+find = "sort sorted sortieren key reverse"
+lesson = "bank/sorting"
+en = "`sorted` gives you a new sorted list, `sort` sorts the list itself."
+de = "`sorted` gibt dir eine neue sortierte Liste, `sort` sortiert die Liste selbst."
+code = "row = [3, 1, 2]\nprint(sorted(row), row)\nrow.sort(reverse=True)\nprint(row)"
+out = "[1, 2, 3] [3, 1, 2]\n[3, 2, 1]"
+bad = { en = "`row = row.sort()` stores `None`.", de = "`row = row.sort()` speichert `None`." }
+[[word]]
+term = "random"
+find = "randint choice shuffle zufall chance"
+lesson = "market/modules"
+en = "The module for chance: `randint`, `choice` and `shuffle`."
+de = "Das Modul für den Zufall: `randint`, `choice` und `shuffle`."
+code = "import random\nrandom.seed(1)\nprint(random.randint(1, 6) <= 6)"
+out = "True"
+bad = { en = "For passwords use the module `secrets` instead.", de = "Für Passwörter nimm lieber das Modul `secrets`." }
+
+# --- functions -------------------------------------------------------------------
+[[word]]
+term = "def"
+find = "function functions funktion funktionen"
+lesson = "library/define"
+en = "Makes a function: a piece of code with a name. It runs only when you call it."
+de = "Erstellt eine Funktion: ein Stück Code mit Namen. Es läuft erst, wenn du es aufrufst."
+code = "def greet(name):\n    print(\"Hi\", name)\n\ngreet(\"Mia\")"
+out = "Hi Mia"
+bad = { en = "`greet` without brackets does not call anything.", de = "`greet` ohne Klammern ruft nichts auf." }
+[[word]]
+term = "return"
+find = "rückgabe return value"
+lesson = "spytower/return"
+en = "Ends the function and gives a value back to the place of the call."
+de = "Beendet die Funktion und gibt einen Wert an die Stelle des Aufrufs zurück."
+code = "def double(n):\n    return n * 2\n    print(\"never\")\n\nprint(double(4))"
+out = "8"
+bad = { en = "Printing instead of returning: then nobody can go on calculating with it.", de = "Ausgeben statt zurückgeben: Dann kann niemand damit weiterrechnen." }
+[[word]]
+term = "parameter / argument"
+find = "parameter argument arguments argumente"
+lesson = "library/values"
+en = "The parameter is the name in the function, the argument is the value in the call."
+de = "Der Parameter ist der Name in der Funktion, das Argument ist der Wert im Aufruf."
+code = "def area(width, height):\n    return width * height\n\nprint(area(3, height=2))"
+out = "6"
+bad = { en = "Arguments without a name must come first.", de = "Argumente ohne Namen müssen zuerst kommen." }
+[[word]]
+term = "default value"
+find = "default standardwert"
+lesson = "spytower/arguments"
+en = "The value of a parameter when the call does not give one."
+de = "Der Wert eines Parameters, wenn der Aufruf keinen angibt."
+code = "def greet(name, word=\"Hi\"):\n    print(word, name)\n\ngreet(\"Mia\")\ngreet(\"Ben\", \"Bye\")"
+out = "Hi Mia\nBye Ben"
+bad = { en = "A list as a default is shared by all calls. Use `None` instead.", de = "Eine Liste als Standardwert teilen sich alle Aufrufe. Nimm lieber `None`." }
+[[word]]
+term = "*args / **kwargs"
+find = "args kwargs star stern"
+lesson = "guild/star"
+en = "Collect any number of arguments: `*args` in a tuple, `**kwargs` in a dictionary."
+de = "Sammeln beliebig viele Argumente: `*args` in einem Tupel, `**kwargs` in einem Dictionary."
+code = "def show(*args, **kwargs):\n    print(args, kwargs)\n\nshow(1, 2, size=3)"
+out = "(1, 2) {'size': 3}"
+bad = { en = "The stars matter, the names `args` and `kwargs` are only a habit.", de = "Wichtig sind die Sterne, die Namen `args` und `kwargs` sind nur Gewohnheit." }
+[[word]]
+term = "type hint"
+find = "type hints typhinweis typhinweise annotation ->"
+lesson = "spytower/hints"
+en = "Says which types a function expects and returns. Python does not check it."
+de = "Sagt, welche Typen eine Funktion erwartet und zurückgibt. Python prüft das nicht."
+code = "def double(n: int) -> int:\n    return n * 2\n\nprint(double(\"ab\"))"
+out = "abab"
+bad = { en = "Believing that Python refuses wrong types because of it.", de = "Zu glauben, dass Python deshalb falsche Typen ablehnt." }
+[[word]]
+term = "scope"
+find = "local global variable lokal geltungsbereich"
+lesson = "observatory/scope"
+en = "The part of the program in which a name is known. Names made in a function live only there."
+de = "Der Teil des Programms, in dem ein Name bekannt ist. Namen aus einer Funktion leben nur dort."
+code = "x = 1\n\ndef change():\n    x = 2\n\nchange()\nprint(x)"
+out = "1"
+bad = { en = "Expecting that `x = 2` in the function changes the outer `x`.", de = "Zu erwarten, dass `x = 2` in der Funktion das äußere `x` ändert." }
+[[word]]
+term = "recursion"
+find = "rekursion recursive"
+lesson = "observatory/recursion"
+en = "A function that calls itself with a smaller problem, until the answer is clear."
+de = "Eine Funktion, die sich selbst mit einem kleineren Problem aufruft, bis die Antwort klar ist."
+code = "def total(numbers):\n    if not numbers:\n        return 0\n    return numbers[0] + total(numbers[1:])\n\nprint(total([1, 2, 3]))"
+out = "6"
+bad = { en = "Without an end case, it stops with a `RecursionError`.", de = "Ohne Endfall endet es mit einem `RecursionError`." }
+[[word]]
+term = "lambda"
+lesson = "factory/lambda"
+en = "A small function without a name, in one line."
+de = "Eine kleine Funktion ohne Namen, in einer Zeile."
+code = "words = [\"pear\", \"fig\", \"apple\"]\nprint(sorted(words, key=lambda w: len(w)))"
+out = "['fig', 'pear', 'apple']"
+bad = { en = "If it gets long, a normal `def` is easier to read.", de = "Wird sie lang, ist ein normales `def` besser zu lesen." }
+
+# --- dictionaries and friends ------------------------------------------------------
+[[word]]
+term = "dict"
+find = "dictionary dictionaries wörterbuch key schlüssel { }"
+lesson = "post/dicts"
+en = "Stores values under keys. You look something up by its key, not by its place."
+de = "Speichert Werte unter Schlüsseln. Du schlägst über den Schlüssel nach, nicht über den Platz."
+code = "ages = {\"Mia\": 9}\nages[\"Ben\"] = 12\nprint(ages[\"Ben\"], len(ages))"
+out = "12 2"
+bad = { en = "Reading a key that does not exist: `KeyError`.", de = "Einen Schlüssel zu lesen, den es nicht gibt: `KeyError`." }
+[[word]]
+term = "get()"
+lesson = "post/dicts"
+en = "Reads a key, or gives a replacement if it does not exist."
+de = "Liest einen Schlüssel oder gibt einen Ersatz, wenn es ihn nicht gibt."
+code = "ages = {\"Mia\": 9}\nprint(ages.get(\"Ben\"))\nprint(ages.get(\"Ben\", 0))"
+out = "None\n0"
+bad = { en = "Without a second value, the replacement is `None`.", de = "Ohne zweiten Wert ist der Ersatz `None`." }
+[[word]]
+term = "items()"
+find = "keys values"
+lesson = "post/loop"
+en = "Goes through a dictionary with the key and the value together."
+de = "Geht mit Schlüssel und Wert zusammen durch ein Dictionary."
+code = "for name, age in {\"Mia\": 9, \"Ben\": 12}.items():\n    print(name, age)"
+out = "Mia 9\nBen 12"
+bad = { en = "A loop directly over the dictionary gives only the keys.", de = "Eine Schleife direkt über das Dictionary gibt nur die Schlüssel." }
+[[word]]
+term = "tuple"
+find = "tuples tupel ( )"
+lesson = "post/tuples"
+en = "Several values that belong together. It cannot be changed."
+de = "Mehrere Werte, die zusammengehören. Es kann nicht geändert werden."
+code = "point = (3, 5)\nx, y = point\nprint(y)"
+out = "5"
+bad = { en = "A tuple with one element needs a comma: `(3,)`.", de = "Ein Tupel mit einem Element braucht ein Komma: `(3,)`." }
+[[word]]
+term = "set"
+find = "sets menge mengen"
+lesson = "post/sets"
+en = "A collection without duplicates and without an order."
+de = "Eine Sammlung ohne Doppelte und ohne Reihenfolge."
+code = "print(len({1, 2, 2, 3}))\nprint({1, 2} & {2, 3})"
+out = "3\n{2}"
+bad = { en = "`{}` is an empty dictionary. An empty set is `set()`.", de = "`{}` ist ein leeres Dictionary. Eine leere Menge ist `set()`." }
+[[word]]
+term = "comprehension"
+find = "list comprehension comprehensions"
+lesson = "factory/comprehensions"
+en = "Builds a list in one line: what, for which elements, and if needed under which condition."
+de = "Baut eine Liste in einer Zeile: was, für welche Elemente und, wenn nötig, unter welcher Bedingung."
+code = "print([n * n for n in range(5) if n % 2])"
+out = "[1, 9]"
+bad = { en = "More than one loop and one condition is hard to read.", de = "Mehr als eine Schleife und eine Bedingung ist schwer zu lesen." }
+[[word]]
+term = "reference"
+find = "copy kopie is identity name object"
+lesson = "post/names"
+en = "Two names can mean the same object. Then a change is visible through both."
+de = "Zwei Namen können dasselbe Objekt meinen. Dann sieht man eine Änderung über beide."
+code = "a = [1]\nb = a\nc = a.copy()\nb.append(2)\nprint(a, c)"
+out = "[1, 2] [1]"
+bad = { en = "`b = a` does not copy the list.", de = "`b = a` kopiert die Liste nicht." }
+[[word]]
+term = "Counter"
+find = "count zählen collections"
+lesson = "factory/collections"
+en = "Counts how often each value appears."
+de = "Zählt, wie oft jeder Wert vorkommt."
+code = "from collections import Counter\nprint(Counter(\"banana\").most_common(1))"
+out = "[('a', 3)]"
+bad = { en = "A value that never appears gives 0, not an error.", de = "Ein Wert, der nie vorkommt, ergibt 0 und keinen Fehler." }
+[[word]]
+term = "defaultdict"
+lesson = "factory/collections"
+en = "A dictionary that makes a start value for new keys by itself."
+de = "Ein Dictionary, das für neue Schlüssel selbst einen Startwert anlegt."
+code = "from collections import defaultdict\ngroups = defaultdict(list)\ngroups[\"a\"].append(1)\nprint(dict(groups))"
+out = "{'a': [1]}"
+bad = { en = "Only reading a missing key already creates it.", de = "Schon das Lesen eines fehlenden Schlüssels legt ihn an." }
+
+# --- objects ----------------------------------------------------------------------
+[[word]]
+term = "class"
+find = "classes klasse klassen object objekt"
+lesson = "cafe/objects"
+en = "A plan for objects. It says what they know and what they can do."
+de = "Ein Bauplan für Objekte. Er sagt, was sie wissen und was sie können."
+code = "class Dog:\n    def __init__(self, name):\n        self.name = name\n\nprint(Dog(\"Rex\").name)"
+out = "Rex"
+bad = { en = "The class is the plan, not the dog.", de = "Die Klasse ist der Plan, nicht der Hund." }
+[[word]]
+term = "__init__"
+find = "init constructor konstruktor"
+lesson = "cafe/objects"
+en = "Runs when a new object is made and gives it its first values."
+de = "Läuft, wenn ein neues Objekt entsteht, und gibt ihm seine ersten Werte."
+code = "class Cup:\n    def __init__(self, size=2):\n        self.size = size\n\nprint(Cup().size, Cup(5).size)"
+out = "2 5"
+bad = { en = "Two underscores on each side, not one.", de = "Auf jeder Seite zwei Unterstriche, nicht einer." }
+[[word]]
+term = "self"
+lesson = "cafe/methods"
+en = "The object that a method belongs to. Python fills it in by itself."
+de = "Das Objekt, zu dem eine Methode gehört. Python setzt es selbst ein."
+code = "class Cup:\n    def __init__(self):\n        self.full = 0\n\n    def fill(self):\n        self.full += 1\n\ncup = Cup()\ncup.fill()\nprint(cup.full)"
+out = "1"
+bad = { en = "Writing `full` instead of `self.full` in a method.", de = "In einer Methode `full` statt `self.full` zu schreiben." }
+[[word]]
+term = "method"
+find = "methods methode methoden"
+lesson = "cafe/methods"
+en = "A function that belongs to an object. You call it with a dot."
+de = "Eine Funktion, die zu einem Objekt gehört. Du rufst sie mit einem Punkt auf."
+code = "print(\"mia\".upper())\nprint([3, 1].count(3))"
+out = "MIA\n1"
+bad = { en = "Forgetting the brackets: `text.upper` does not run it.", de = "Die Klammern zu vergessen: `text.upper` führt sie nicht aus." }
+[[word]]
+term = "__str__ / __repr__"
+find = "str repr dunder"
+lesson = "cafe/text"
+en = "Say how an object looks as text: `__str__` for people, `__repr__` for programmers."
+de = "Sagen, wie ein Objekt als Text aussieht: `__str__` für Menschen, `__repr__` für Programmierer."
+code = "class Dog:\n    def __str__(self):\n        return \"a dog\"\n\nprint(Dog())"
+out = "a dog"
+bad = { en = "They must return text, not print it.", de = "Sie müssen Text zurückgeben, nicht ausgeben." }
+[[word]]
+term = "@dataclass"
+find = "dataclass datenklasse"
+lesson = "cafe/dataclass"
+en = "Writes `__init__` and `__repr__` for you, from a list of attributes."
+de = "Schreibt `__init__` und `__repr__` für dich, aus einer Liste von Attributen."
+code = "from dataclasses import dataclass\n\n@dataclass\nclass Drink:\n    name: str\n    price: float = 2.0\n\nprint(Drink(\"Tea\"))"
+out = "Drink(name='Tea', price=2.0)"
+bad = { en = "A list as a start value needs `field(default_factory=list)`.", de = "Eine Liste als Startwert braucht `field(default_factory=list)`." }
+[[word]]
+term = "inheritance"
+find = "inherit vererbung super erben"
+lesson = "cafe/inherit"
+en = "A class takes over everything from another one and adds or changes something."
+de = "Eine Klasse übernimmt alles von einer anderen und ergänzt oder ändert etwas."
+code = "class Animal:\n    def speak(self):\n        return \"...\"\n\nclass Cat(Animal):\n    def speak(self):\n        return \"Meow\"\n\nprint(Cat().speak())"
+out = "Meow"
+bad = { en = "Use it only if you can say: a cat **is** an animal.", de = "Nimm sie nur, wenn du sagen kannst: Eine Katze **ist** ein Tier." }
+[[word]]
+term = "Enum"
+lesson = "cafe/enum"
+en = "A fixed choice of names, such as the days or the states of a game."
+de = "Eine feste Auswahl von Namen, etwa Wochentage oder die Zustände eines Spiels."
+code = "from enum import Enum\n\nclass Size(Enum):\n    SMALL = 1\n    BIG = 2\n\nprint(Size.BIG.name, Size.BIG.value)"
+out = "BIG 2"
+bad = { en = "`Size.BIG == 2` is false. Compare with `Size.BIG`.", de = "`Size.BIG == 2` ist falsch. Vergleiche mit `Size.BIG`." }
+[[word]]
+term = "@property"
+find = "property attribut"
+lesson = "toyshop/property"
+en = "A method that is used like a variable, without brackets."
+de = "Eine Methode, die man wie eine Variable benutzt, ohne Klammern."
+code = "class Box:\n    def __init__(self, w):\n        self.w = w\n\n    @property\n    def area(self):\n        return self.w ** 2\n\nprint(Box(3).area)"
+out = "9"
+bad = { en = "`box.area()` with brackets fails.", de = "`box.area()` mit Klammern geht nicht." }
+
+# --- errors and tests -------------------------------------------------------------
+[[word]]
+term = "traceback"
+find = "error message fehlermeldung error fehler"
+lesson = "library/debug2"
+en = "Python's report about an error. Read it from the bottom: first the kind, then the line."
+de = "Pythons Bericht über einen Fehler. Lies ihn von unten: erst die Art, dann die Zeile."
+code = "try:\n    print(1 / 0)\nexcept ZeroDivisionError as error:\n    print(error)"
+out = "division by zero"
+bad = { en = "Looking only at the top. The most important line is the last one.", de = "Nur oben zu schauen. Die wichtigste Zeile ist die letzte." }
+[[word]]
+term = "try / except"
+find = "try except catch abfangen finally exception ausnahme"
+lesson = "archive/errors"
+en = "Tries something that can go wrong and says what happens then."
+de = "Versucht etwas, das schiefgehen kann, und sagt, was dann passiert."
+code = "try:\n    print(int(\"abc\"))\nexcept ValueError:\n    print(\"not a number\")"
+out = "not a number"
+bad = { en = "`except:` without a name also hides mistakes of your own.", de = "`except:` ohne Namen versteckt auch deine eigenen Fehler." }
+[[word]]
+term = "raise"
+lesson = "cafe/raise"
+en = "Reports an error yourself, when something is not allowed."
+de = "Meldet selbst einen Fehler, wenn etwas nicht erlaubt ist."
+code = "def pay(euros):\n    if euros < 0:\n        raise ValueError(\"less than 0\")\n\ntry:\n    pay(-1)\nexcept ValueError as error:\n    print(error)"
+out = "less than 0"
+bad = { en = "Returning `-1` or `None` for errors: that is easily overlooked.", de = "Bei Fehlern `-1` oder `None` zurückzugeben: Das übersieht man leicht." }
+[[word]]
+term = "assert"
+find = "test tests testen"
+lesson = "observatory/asserts"
+en = "Claims that something is true. If it is not, the program stops."
+de = "Behauptet, dass etwas wahr ist. Stimmt es nicht, hält das Programm an."
+code = "assert 1 + 1 == 2\nprint(\"fine\")"
+out = "fine"
+bad = { en = "Do not check what people type with it. Use `if` for that.", de = "Prüfe damit keine Eingaben. Dafür gibt es `if`." }
+[[word]]
+term = "pytest"
+lesson = "observatory/pytest"
+en = "Finds and runs all functions whose name starts with `test_`."
+de = "Findet und startet alle Funktionen, deren Name mit `test_` beginnt."
+code = "def test_sum():\n    assert sum([1, 2]) == 3\n\ntest_sum()\nprint(\"passed\")"
+out = "passed"
+bad = { en = "A test without `assert` always passes.", de = "Ein Test ohne `assert` klappt immer." }
+
+# --- files and data -----------------------------------------------------------------
+[[word]]
+term = "with"
+find = "context manager open datei file"
+lesson = "archive/files"
+en = "Opens something and closes it again for sure, also after an error."
+de = "Öffnet etwas und schließt es sicher wieder, auch nach einem Fehler."
+code = "with open(\"note.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"Hi\")\nwith open(\"note.txt\", encoding=\"utf-8\") as file:\n    print(file.read())"
+out = "Hi"
+bad = { en = "The mode `\"w\"` empties an existing file at once.", de = "Der Modus `\"w\"` leert eine vorhandene Datei sofort." }
+[[word]]
+term = "Path"
+find = "pathlib folder ordner pfad pfade"
+lesson = "archive/paths"
+en = "The place of a file or folder. `/` joins the parts."
+de = "Der Ort einer Datei oder eines Ordners. `/` verbindet die Teile."
+code = "from pathlib import Path\nfile = Path(\"data\") / \"notes.txt\"\nprint(file.name, file.suffix)"
+out = "notes.txt .txt"
+bad = { en = "Joining paths with `+` and forgetting the separator.", de = "Pfade mit `+` zu verbinden und den Trenner zu vergessen." }
+[[word]]
+term = "JSON"
+find = "json"
+lesson = "archive/json"
+en = "Text that stores lists and dictionaries, so that every program can read them."
+de = "Text, der Listen und Dictionaries speichert, sodass jedes Programm sie lesen kann."
+code = "import json\ntext = json.dumps({\"age\": 9, \"ok\": True})\nprint(text)\nprint(json.loads(text)[\"age\"])"
+out = "{\"age\": 9, \"ok\": true}\n9"
+bad = { en = "Keys are always text there: `{1: 2}` comes back as `{\"1\": 2}`.", de = "Schlüssel sind dort immer Text: `{1: 2}` kommt als `{\"1\": 2}` zurück." }
+[[word]]
+term = "CSV"
+find = "csv table tabelle"
+lesson = "archive/csv"
+en = "A table as text: one line per row, the columns separated by commas."
+de = "Eine Tabelle als Text: eine Zeile pro Reihe, die Spalten durch Kommas getrennt."
+code = "import csv\nlines = [\"name,age\", \"Mia,9\"]\nfor row in csv.DictReader(lines):\n    print(row[\"name\"], row[\"age\"])"
+out = "Mia 9"
+bad = { en = "All values are text. Turn numbers into numbers yourself.", de = "Alle Werte sind Text. Zahlen musst du selbst umwandeln." }
+[[word]]
+term = "datetime"
+find = "date datum zeit time"
+lesson = "archive/dates"
+en = "The module for dates and times. You can calculate with them."
+de = "Das Modul für Datum und Uhrzeit. Man kann damit rechnen."
+code = "from datetime import date\nparty, today = date(2026, 6, 20), date(2026, 6, 13)\nprint((party - today).days)"
+out = "7"
+bad = { en = "Year, month, day: in exactly this order.", de = "Jahr, Monat, Tag: genau in dieser Reihenfolge." }
+[[word]]
+term = "pip"
+find = "package paket install installieren venv environment"
+lesson = "archive/packages"
+en = "Installs packages that others have written."
+de = "Installiert Pakete, die andere geschrieben haben."
+code = "command = \"python -m pip install requests\"  # for the terminal\nprint(command.split()[-1])"
+out = "requests"
+bad = { en = "It belongs into the terminal, not into your program.", de = "Es gehört ins Terminal, nicht in dein Programm." }
+
+# --- advanced ----------------------------------------------------------------------
+[[word]]
+term = "generator"
+find = "yield generators generatoren iterator next"
+lesson = "factory/generators"
+en = "A function with `yield`. It gives its values one by one, only when they are needed."
+de = "Eine Funktion mit `yield`. Sie gibt ihre Werte einzeln heraus, erst wenn sie gebraucht werden."
+code = "def count():\n    yield 1\n    yield 2\n\nnumbers = count()\nprint(list(numbers), list(numbers))"
+out = "[1, 2] []"
+bad = { en = "It can be used only once. The second time it is empty.", de = "Man kann ihn nur einmal benutzen. Beim zweiten Mal ist er leer." }
+[[word]]
+term = "regular expression"
+find = "regex re reguläre ausdrücke pattern muster"
+lesson = "factory/regex"
+en = "A pattern for finding text: `\\d` is a digit, `+` means one or more."
+de = "Ein Muster zum Suchen in Text: `\\d` ist eine Ziffer, `+` bedeutet eine oder mehr."
+code = "import re\nprint(re.findall(r\"\\d+\", \"3 cats, 12 dogs\"))"
+out = "['3', '12']"
+bad = { en = "Forgetting the `r` in front of the pattern.", de = "Das `r` vor dem Muster zu vergessen." }
+[[word]]
+term = "closure"
+find = "nonlocal inner function innere funktion"
+lesson = "guild/closures"
+en = "An inner function that remembers the variables of the outer one."
+de = "Eine innere Funktion, die sich die Variablen der äußeren merkt."
+code = "def adder(n):\n    def add(x):\n        return x + n\n    return add\n\nplus_two = adder(2)\nprint(plus_two(5))"
+out = "7"
+bad = { en = "To change the outer variable, you need `nonlocal`.", de = "Um die äußere Variable zu ändern, brauchst du `nonlocal`." }
+[[word]]
+term = "decorator"
+find = "@ dekorator decorators"
+lesson = "guild/decorators"
+en = "Wraps a function in another one. `@name` stands in the line above `def`."
+de = "Packt eine Funktion in eine andere ein. `@name` steht in der Zeile über `def`."
+code = "def loud(function):\n    def wrapper():\n        return function().upper()\n    return wrapper\n\n@loud\ndef hello():\n    return \"hi\"\n\nprint(hello())"
+out = "HI"
+bad = { en = "The wrapper has to return the result of the function.", de = "Die Hülle muss das Ergebnis der Funktion zurückgeben." }
+[[word]]
+term = "Big-O"
+find = "speed laufzeit performance"
+lesson = "racetrack/bigo"
+en = "Says how the work grows when there is more data: O(n) means twice the data, twice the work."
+de = "Sagt, wie die Arbeit mit der Datenmenge wächst: O(n) heißt doppelte Daten, doppelte Arbeit."
+code = "steps = 0\nfor a in range(10):\n    for b in range(10):\n        steps += 1\nprint(steps)"
+out = "100"
+bad = { en = "Two loops inside each other are O(n²).", de = "Zwei Schleifen ineinander sind O(n²)." }
+[[word]]
+term = "token"
+find = "lexer"
+lesson = "press/token"
+en = "The smallest piece of a program with a meaning: a name, a number, a sign."
+de = "Das kleinste Stück eines Programms mit Bedeutung: ein Name, eine Zahl, ein Zeichen."
+code = "import re\nprint(re.findall(r\"\\d+|\\w+|\\S\", \"x1 = 42+y\"))"
+out = "['x1', '=', '42', '+', 'y']"
+bad = { en = "`42` is one token, not two.", de = "`42` ist ein Token, nicht zwei." }
+[[word]]
+term = "syntax tree"
+find = "ast parser baum"
+lesson = "clocktower/tree"
+en = "A calculation or program as a tree. What is done first stands lower down."
+de = "Eine Rechnung oder ein Programm als Baum. Was zuerst dran ist, steht weiter unten."
+code = "import ast\ntree = ast.parse(\"2 + 3 * 4\", mode=\"eval\").body\nprint(type(tree.op).__name__, type(tree.right.op).__name__)"
+out = "Add Mult"
+bad = { en = "The root is the operation that is done last.", de = "Die Wurzel ist die Operation, die zuletzt dran ist." }
+[[word]]
+term = "thread"
+find = "threads lock parallel"
+lesson = "station/threads"
+en = "A second path through the same program. Good for waiting, for example for the internet."
+de = "Ein zweiter Weg durch dasselbe Programm. Gut zum Warten, zum Beispiel auf das Internet."
+code = "from threading import Thread\nfound = []\nworker = Thread(target=found.append, args=(1,))\nworker.start()\nworker.join()\nprint(found)"
+out = "[1]"
+bad = { en = "Two threads that change the same value need a `Lock`.", de = "Zwei Threads, die denselben Wert ändern, brauchen ein `Lock`." }
+[[word]]
+term = "async / await"
+find = "asyncio async await"
+lesson = "station/asyncio"
+en = "Many tasks take turns: while one is waiting, another one goes on."
+de = "Viele Aufgaben wechseln sich ab: Während eine wartet, macht eine andere weiter."
+code = "import asyncio\n\nasync def work(n):\n    await asyncio.sleep(0)\n    return n * 2\n\nprint(asyncio.run(work(4)))"
+out = "8"
+bad = { en = "Without `await`, the function does not even start.", de = "Ohne `await` startet die Funktion gar nicht erst." }
+
+# --- real projects -----------------------------------------------------------------
+[[word]]
+term = "exit code"
+find = "sys.exit stderr"
+lesson = "townhall/exit"
+en = "The number a program ends with: 0 means everything went well."
+de = "Die Zahl, mit der ein Programm endet: 0 heißt, alles ging gut."
+code = "import sys\ntry:\n    sys.exit(2)\nexcept SystemExit as end:\n    print(end.code)"
+out = "2"
+bad = { en = "Ending with 0 although something went wrong.", de = "Mit 0 zu enden, obwohl etwas schiefging." }
+[[word]]
+term = "logging"
+find = "log protokoll"
+lesson = "townhall/logging"
+en = "Messages with a level, from `DEBUG` to `ERROR`. You can switch off the less important ones."
+de = "Meldungen mit einer Stufe, von `DEBUG` bis `ERROR`. Unwichtigere kannst du abschalten."
+code = "import logging\nprint(logging.DEBUG < logging.WARNING < logging.ERROR)"
+out = "True"
+bad = { en = "Without a setting, you only see `WARNING` and above.", de = "Ohne Einstellung siehst du nur `WARNING` und höher." }
+[[word]]
+term = "git"
+find = "commit branch version"
+lesson = "townhall/git"
+en = "Remembers every state of your project. A commit is a saved state with a message."
+de = "Merkt sich jeden Stand deines Projekts. Ein Commit ist ein gespeicherter Stand mit einer Nachricht."
+code = "steps = [\"git add main.py\", 'git commit -m \"Add menu\"']  # for the terminal\nprint(len(steps))"
+out = "2"
+bad = { en = "Passwords in a commit stay in the history, even after deleting them.", de = "Passwörter in einem Commit bleiben im Verlauf, auch nach dem Löschen." }
+[[word]]
+term = "SQL"
+find = "database datenbank select sqlite where join"
+lesson = "warehouse/select"
+en = "The language for asking a database: which columns, from which table, under which condition."
+de = "Die Sprache für Fragen an eine Datenbank: welche Spalten, aus welcher Tabelle, unter welcher Bedingung."
+code = "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE toys (name, price)\")\ndb.execute(\"INSERT INTO toys VALUES (?, ?)\", (\"car\", 5))\nprint(db.execute(\"SELECT name FROM toys WHERE price < 9\").fetchall())"
+out = "[('car',)]"
+bad = { en = "Never build a query with an f-string. Use `?`.", de = "Baue eine Abfrage nie mit einem f-String. Nimm `?`." }
+[[word]]
+term = "HTTP"
+find = "api request status internet web url"
+lesson = "telegraph/http"
+en = "The language of the web: you send a request, the server sends an answer with a status code."
+de = "Die Sprache des Webs: Du schickst eine Anfrage, der Server eine Antwort mit einem Statuscode."
+code = "from http import HTTPStatus\nprint(HTTPStatus(200).phrase, HTTPStatus(404).phrase)"
+out = "OK Not Found"
+bad = { en = "Not checking the status code before using the answer.", de = "Die Antwort zu benutzen, ohne den Statuscode zu prüfen." }
+[[word]]
+term = "game loop"
+find = "spielschleife frame fps dt delta"
+lesson = "shipyard/loop"
+en = "Events, update, draw: a game does this about 60 times a second."
+de = "Ereignisse, Bewegen, Zeichnen: Ein Spiel macht das etwa 60-mal pro Sekunde."
+code = "x, speed, dt = 0, 100, 0.5\nfor frame in range(3):\n    x += speed * dt\nprint(x)"
+out = "150.0"
+bad = { en = "Moving without `dt`: then fast computers play faster.", de = "Ohne `dt` zu bewegen: Dann läuft das Spiel auf schnellen Computern schneller." }
+
+# --- the most common errors ----------------------------------------------------------
+[[word]]
+term = "SyntaxError"
+lesson = "workshop/debug"
+en = "Python does not understand the line. Often a bracket, a quote or a colon is missing."
+de = "Python versteht die Zeile nicht. Oft fehlt eine Klammer, ein Anführungszeichen oder ein Doppelpunkt."
+code = "try:\n    compile(\"if x\", \"main.py\", \"exec\")\nexcept SyntaxError as error:\n    print(error.msg)"
+out = "expected ':'"
+bad = { en = "Searching only in the reported line. The mistake can be in the line above.", de = "Nur in der gemeldeten Zeile zu suchen. Der Fehler kann eine Zeile darüber stehen." }
+[[word]]
+term = "IndentationError"
+find = "indentation einrückung tab spaces"
+lesson = "workshop/if"
+en = "The indentation is wrong. After a colon, the next line is 4 spaces further in."
+de = "Die Einrückung stimmt nicht. Nach einem Doppelpunkt steht die nächste Zeile 4 Leerzeichen weiter innen."
+code = "try:\n    compile(\"if 1:\\nprint(2)\", \"main.py\", \"exec\")\nexcept IndentationError:\n    print(\"line 2 must be indented\")"
+out = "line 2 must be indented"
+bad = { en = "Mixing tabs and spaces.", de = "Tabs und Leerzeichen zu mischen." }
+[[word]]
+term = "NameError"
+lesson = "school/variables"
+en = "Python does not know this name. Is it spelled correctly, and was it made before?"
+de = "Python kennt diesen Namen nicht. Ist er richtig geschrieben, und gab es ihn schon vorher?"
+code = "try:\n    print(nmae)\nexcept NameError as error:\n    print(error)"
+out = "name 'nmae' is not defined"
+bad = { en = "Capitals matter: `Name` and `name` are different.", de = "Großbuchstaben zählen: `Name` und `name` sind verschieden." }
+[[word]]
+term = "TypeError"
+lesson = "school/types"
+en = "This does not work with this type, for example text plus a number."
+de = "Das geht mit diesem Typ nicht, zum Beispiel Text plus Zahl."
+code = "try:\n    print(\"Age: \" + 9)\nexcept TypeError:\n    print(\"Age: \" + str(9))"
+out = "Age: 9"
+bad = { en = "Also comes when a call has too many or too few arguments.", de = "Kommt auch, wenn ein Aufruf zu viele oder zu wenige Argumente hat." }
+[[word]]
+term = "ValueError"
+lesson = "bank/validate"
+en = "The type is right, but the value does not fit, such as `int(\"abc\")`."
+de = "Der Typ stimmt, aber der Wert passt nicht, etwa `int(\"abc\")`."
+code = "try:\n    int(\"3.5\")\nexcept ValueError:\n    print(int(float(\"3.5\")))"
+out = "3"
+bad = { en = "`int(\"3.5\")` fails too: there is a dot in the text.", de = "Auch `int(\"3.5\")` geht nicht: Im Text steht ein Punkt." }
+[[word]]
+term = "IndexError"
+lesson = "market/lists"
+en = "The list has no element at this place."
+de = "Die Liste hat an dieser Stelle kein Element."
+code = "row = [5, 6]\ntry:\n    print(row[2])\nexcept IndexError:\n    print(\"last place:\", len(row) - 1)"
+out = "last place: 1"
+bad = { en = "Slices never raise it: `row[2:9]` is simply empty.", de = "Slices lösen ihn nie aus: `row[2:9]` ist einfach leer." }
+[[word]]
+term = "KeyError"
+lesson = "post/dicts"
+en = "The dictionary does not have this key."
+de = "Das Dictionary hat diesen Schlüssel nicht."
+code = "ages = {\"Mia\": 9}\ntry:\n    print(ages[\"mia\"])\nexcept KeyError as error:\n    print(\"missing:\", error)"
+out = "missing: 'mia'"
+bad = { en = "Capitals count: `\"mia\"` is not `\"Mia\"`.", de = "Großbuchstaben zählen: `\"mia\"` ist nicht `\"Mia\"`." }
+[[word]]
+term = "AttributeError"
+lesson = "cafe/methods"
+en = "The object does not have this attribute or method."
+de = "Das Objekt hat dieses Attribut oder diese Methode nicht."
+code = "try:\n    (1, 2).append(3)\nexcept AttributeError as error:\n    print(error)"
+out = "'tuple' object has no attribute 'append'"
+bad = { en = "With `NoneType` in the message, a function has returned nothing.", de = "Steht `NoneType` in der Meldung, hat eine Funktion nichts zurückgegeben." }
+[[word]]
+term = "ZeroDivisionError"
+lesson = "gym/division"
+en = "Somebody divided by 0. Test the number before you divide."
+de = "Jemand hat durch 0 geteilt. Prüfe die Zahl vor dem Teilen."
+code = "numbers = []\nif numbers:\n    print(sum(numbers) / len(numbers))\nelse:\n    print(\"no numbers\")"
+out = "no numbers"
+bad = { en = "The average of an empty list is the classic case.", de = "Der Durchschnitt einer leeren Liste ist der Klassiker." }
+[[word]]
+term = "FileNotFoundError"
+lesson = "archive/files"
+en = "There is no file at this place. Python searches in the folder it was started from."
+de = "An diesem Ort gibt es keine Datei. Python sucht in dem Ordner, aus dem es gestartet wurde."
+code = "from pathlib import Path\nprint(Path(\"nothing.txt\").exists())"
+out = "False"
+bad = { en = "Windows hides file endings: the file may be called `a.txt.txt`.", de = "Windows versteckt Dateiendungen: Die Datei heißt vielleicht `a.txt.txt`." }
+[[word]]
+term = "RecursionError"
+lesson = "observatory/recursion"
+en = "A function called itself too often. Usually the end case is missing."
+de = "Eine Funktion hat sich zu oft selbst aufgerufen. Meistens fehlt der Endfall."
+code = "def down(n):\n    return down(n - 1)\n\ntry:\n    down(3)\nexcept RecursionError:\n    print(\"no end case\")"
+out = "no end case"
+bad = { en = "Raising the limit does not solve the problem.", de = "Die Grenze zu erhöhen löst das Problem nicht." }
+[[word]]
+term = "UnboundLocalError"
+lesson = "observatory/scope"
+en = "A function uses its own variable before it has a value."
+de = "Eine Funktion benutzt ihre eigene Variable, bevor sie einen Wert hat."
+code = "count = 0\n\ndef add():\n    count += 1\n\ntry:\n    add()\nexcept UnboundLocalError:\n    print(\"give count to the function\")"
+out = "give count to the function"
+bad = { en = "An assignment anywhere in the function makes the name local.", de = "Eine Zuweisung irgendwo in der Funktion macht den Namen lokal." }

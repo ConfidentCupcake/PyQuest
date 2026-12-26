@@ -1,0 +1,184 @@
+[[q]]
+kind = "prints"
+code = "class A:\n    def __len__(self):\n        return 3\n\nprint(len(A()))"
+answer = "3"
+why = { en = "len(a) calls a.__len__().", de = "len(a) ruft a.__len__() auf." }
+[[q]]
+kind = "prints"
+code = "class A:\n    pass\n\nprint(A() == A())"
+answer = "False"
+why = { en = "Without __eq__, only the same object is equal.", de = "Ohne __eq__ ist nur dasselbe Objekt gleich." }
+[[q]]
+kind = "prints"
+code = "class A:\n    def __contains__(self, x):\n        return x > 5\n\nprint(9 in A(), 2 in A())"
+answer = "True False"
+level = 2
+why = { en = "in calls __contains__.", de = "in ruft __contains__ auf." }
+[[q]]
+kind = "prints"
+code = "class A:\n    def __iter__(self):\n        yield 1\n        yield 2\n\nprint(sum(A()))"
+answer = "3"
+level = 2
+why = { en = "sum walks through the object with __iter__.", de = "sum durchläuft das Objekt mit __iter__." }
+[[q]]
+kind = "prints"
+code = "class A:\n    @property\n    def x(self):\n        return 7\n\nprint(A().x)"
+answer = "7"
+why = { en = "A property is read without brackets.", de = "Eine Property liest man ohne Klammern." }
+[[q]]
+kind = "prints"
+code = "class A:\n    def __init__(self, n):\n        self.n = n\n\n    @classmethod\n    def big(cls):\n        return cls(100)\n\nprint(A.big().n)"
+answer = "100"
+level = 3
+why = { en = "cls is the class A.", de = "cls ist die Klasse A." }
+[[q]]
+kind = "prints"
+code = "class A:\n    def __bool__(self):\n        return False\n\nprint(\"yes\" if A() else \"no\")"
+answer = "no"
+level = 2
+why = { en = "__bool__ decides what counts as true.", de = "__bool__ entscheidet, was als wahr gilt." }
+[[q]]
+kind = "error"
+code = "class A:\n    pass\n\nA() + A()"
+answer = "TypeError"
+why = { en = "A has no __add__.", de = "A hat kein __add__." }
+[[q]]
+kind = "error"
+code = "class A:\n    def __eq__(self, other):\n        return True\n\n{A()}"
+answer = "TypeError"
+why = { en = "With __eq__ but without __hash__, the object is unhashable.", de = "Mit __eq__, aber ohne __hash__ ist das Objekt nicht hashbar." }
+[[q]]
+kind = "error"
+code = "class A:\n    @property\n    def x(self):\n        return 1\n\nA().x = 2"
+answer = "AttributeError"
+why = { en = "Without a setter, a property can only be read.", de = "Ohne Setter kann man eine Property nur lesen." }
+[[q]]
+kind = "text"
+ask = { en = "Which method makes `<` work?", de = "Welche Methode macht `<` möglich?" }
+answer = "__lt__"
+accept = ["lt"]
+level = 2
+why = { en = "lt means less than.", de = "lt steht für less than, kleiner als." }
+[[q]]
+kind = "text"
+ask = { en = "What should `__add__` return for a type it does not know?", de = "Was soll `__add__` bei einem unbekannten Typ zurückgeben?" }
+answer = "NotImplemented"
+level = 2
+why = { en = "Python then raises the TypeError.", de = "Den TypeError löst dann Python aus." }
+[[q]]
+kind = "text"
+ask = { en = "What is the first parameter of a class method usually called?", de = "Wie heißt der erste Parameter einer Klassenmethode üblicherweise?" }
+answer = "cls"
+level = 2
+why = { en = "It is the class, not an object.", de = "Es ist die Klasse, kein Objekt." }
+[[q]]
+kind = "prints"
+code = "class V:\n    def __init__(self, x):\n        self.x = x\n    def __add__(self, other):\n        return V(self.x + other.x)\n\nprint((V(1) + V(2)).x)"
+answer = "3"
+level = 2
+why = { en = "__add__ makes a new object.", de = "__add__ macht ein neues Objekt." }
+[[q]]
+kind = "prints"
+code = "class A:\n    def __eq__(self, other):\n        return True\n\nprint(A() == 5, A() != 5)"
+answer = "True False"
+level = 3
+why = { en = "!= is simply the opposite of __eq__.", de = "!= ist einfach das Gegenteil von __eq__." }
+[[q]]
+kind = "prints"
+code = "class Box:\n    def __getitem__(self, key):\n        return key * 2\n\nprint(Box()[4])"
+answer = "8"
+level = 2
+why = { en = "Square brackets call __getitem__.", de = "Eckige Klammern rufen __getitem__ auf." }
+[[q]]
+kind = "prints"
+code = "class A:\n    def __call__(self, n):\n        return n + 1\n\nprint(A()(5))"
+answer = "6"
+level = 3
+why = { en = "__call__ makes an object callable.", de = "__call__ macht ein Objekt aufrufbar." }
+[[q]]
+kind = "prints"
+code = "class A:\n    def __len__(self):\n        return 0\n\nprint(bool(A()))"
+answer = "False"
+level = 3
+why = { en = "Without __bool__, the length decides, and 0 is false.", de = "Ohne __bool__ entscheidet die Länge, und 0 ist falsch." }
+[[q]]
+kind = "prints"
+code = "class C:\n    def __init__(self, r):\n        self.r = r\n    @property\n    def d(self):\n        return self.r * 2\n\nc = C(2)\nc.r = 5\nprint(c.d)"
+answer = "10"
+level = 2
+why = { en = "A property is worked out anew every time.", de = "Eine Property wird jedes Mal neu berechnet." }
+[[q]]
+kind = "prints"
+code = "class A:\n    @staticmethod\n    def f(x):\n        return x * 3\n\nprint(A.f(2))"
+answer = "6"
+level = 2
+why = { en = "A static method gets no self.", de = "Eine statische Methode bekommt kein self." }
+[[q]]
+kind = "prints"
+code = "class A:\n    count = 0\n    def __init__(self):\n        A.count += 1\n\nA()\nA()\nprint(A.count)"
+answer = "2"
+level = 2
+why = { en = "The counter belongs to the class.", de = "Der Zähler gehört zur Klasse." }
+[[q]]
+kind = "prints"
+code = "class N:\n    def __init__(self, n):\n        self.n = n\n    def __lt__(self, other):\n        return self.n < other.n\n\nprint(min(N(3), N(1), key=lambda x: x.n).n)"
+answer = "1"
+level = 2
+why = { en = "The smallest n wins.", de = "Das kleinste n gewinnt." }
+[[q]]
+kind = "prints"
+code = "class N:\n    def __init__(self, n):\n        self.n = n\n    def __lt__(self, other):\n        return self.n > other.n\n\nprint(sorted([N(1), N(3)])[0].n)"
+answer = "3"
+level = 3
+why = { en = "This < is turned around, so 3 comes first.", de = "Dieses < ist umgedreht, also kommt die 3 zuerst." }
+[[q]]
+kind = "prints"
+code = "class A:\n    def __radd__(self, other):\n        return other + 10\n\nprint(sum([A(), A()][:1]))"
+answer = "10"
+level = 3
+why = { en = "sum starts with 0 + A(), and __radd__ answers.", de = "sum beginnt mit 0 + A(), und __radd__ antwortet." }
+[[q]]
+kind = "prints"
+code = "class Row:\n    def __iter__(self):\n        return iter([1, 2])\n\na, b = Row()\nprint(b)"
+answer = "2"
+level = 3
+why = { en = "Unpacking uses __iter__ as well.", de = "Auch das Auspacken benutzt __iter__." }
+[[q]]
+kind = "prints"
+code = "from abc import ABC, abstractmethod\nclass Toy(ABC):\n    @abstractmethod\n    def play(self): ...\nclass Car(Toy):\n    def play(self):\n        return \"brumm\"\nprint(Car().play())"
+answer = "brumm"
+level = 2
+why = { en = "Car fills in the missing method.", de = "Car füllt die fehlende Methode aus." }
+[[q]]
+kind = "prints"
+code = "class A:\n    def __str__(self):\n        return \"s\"\n    def __repr__(self):\n        return \"r\"\n\nprint(A(), [A()])"
+answer = "s [r]"
+level = 3
+why = { en = "print uses __str__, a list uses __repr__.", de = "print nimmt __str__, eine Liste nimmt __repr__." }
+[[q]]
+kind = "error"
+code = "from abc import ABC, abstractmethod\n\nclass Toy(ABC):\n    @abstractmethod\n    def play(self): ...\n\nToy()"
+answer = "TypeError"
+level = 2
+why = { en = "A class with an open method cannot make objects.", de = "Eine Klasse mit offener Methode kann keine Objekte bauen." }
+[[q]]
+kind = "error"
+code = "class A:\n    pass\n\nlen(A())"
+answer = "TypeError"
+why = { en = "len needs __len__.", de = "len braucht __len__." }
+[[q]]
+kind = "error"
+code = "class A:\n    pass\n\nsorted([A(), A()])"
+answer = "TypeError"
+level = 2
+why = { en = "Without __lt__, there is no order.", de = "Ohne __lt__ gibt es keine Reihenfolge." }
+[[q]]
+kind = "text"
+ask = { en = "Which method makes `len(x)` work?", de = "Welche Methode macht `len(x)` möglich?" }
+answer = "__len__"
+why = { en = "Two underscores on each side.", de = "Zwei Unterstriche auf jeder Seite." }
+[[q]]
+kind = "text"
+ask = { en = "Which method makes `for item in x` work?", de = "Welche Methode macht `for item in x` möglich?" }
+answer = "__iter__"
+why = { en = "It gives back an iterator.", de = "Sie gibt einen Iterator zurück." }

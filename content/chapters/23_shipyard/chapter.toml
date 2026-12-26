@@ -1,0 +1,16 @@
+id = "shipyard"
+order = 23
+map = "harbour"
+title = { en = "Shipyard: your own game", de = "Werft: dein eigenes Spiel" }
+icon = "battle:139"
+backdrop = "harbour"
+boss = "SquidGreen"
+npc = "Samurai"
+greeting = { en = "Every ship here began as a sketch. Now it is your turn: a game with your name on the bow. It gets its own berth in the harbour!", de = "Jedes Schiff hier begann als Skizze. Jetzt bist du dran: ein Spiel mit deinem Namen am Bug. Es bekommt einen eigenen Liegeplatz im Hafen!" }
+after = "townhall"
+projects = ["own_game", "snake"]
+rules = [
+  { en = "Every frame: events, update, draw.", de = "In jedem Bild: Ereignisse, Aktualisieren, Zeichnen." },
+  { en = "Movement is speed times `dt`, so it is the same on every computer.", de = "Bewegung ist Geschwindigkeit mal `dt`, dann ist sie auf jedem Computer gleich." },
+  { en = "Build the smallest version that is fun, then add one thing at a time.", de = "Bau die kleinste Version, die Spaß macht, und ergänze dann eins nach dem anderen." },
+]

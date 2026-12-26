@@ -1,0 +1,15 @@
+id = "library"
+order = 6
+map = "town"
+title = { en = "Library: functions", de = "Bibliothek: Funktionen" }
+icon = "Scroll"
+backdrop = "library"
+boss = "TenguBlue"
+npc = "OldMan"
+greeting = { en = "Quiet, please. A good program is like a good book: chapters with clear names. We call those chapters functions.", de = "Leise, bitte. Ein gutes Programm ist wie ein gutes Buch: Kapitel mit klaren Namen. Diese Kapitel heißen Funktionen." }
+projects = ["hangman", "calendar"]
+rules = [
+  { en = "`def` only defines a function. It runs when you **call** it with brackets.", de = "`def` legt eine Funktion nur an. Sie läuft erst, wenn du sie mit Klammern **aufrufst**." },
+  { en = "`return` hands back a value, `print` only shows it.", de = "`return` gibt einen Wert zurück, `print` zeigt ihn nur." },
+  { en = "Names say what something is, comments say why.", de = "Namen sagen, was etwas ist, Kommentare sagen, warum." },
+]

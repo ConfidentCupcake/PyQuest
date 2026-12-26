@@ -1,0 +1,22 @@
+title = { en = "Taking addresses apart", de = "Adressen zerlegen" }
+optional = true
+
+[task]
+en = """Work with web addresses, without asking a server. Write:
+
+- `parts(url)`: a dictionary with `host`, `path` and `query` (again a dictionary, with the first value of each name)
+- `with_page(url, page)`: the same address, with `page` in the query set to this number. Everything else stays
+- `is_safe(url)`: True only for `https`"""
+de = """Arbeite mit Webadressen, ohne einen Server zu fragen. Schreib:
+
+- `parts(url)`: ein Dictionary mit `host`, `path` und `query` (wieder ein Dictionary, mit dem ersten Wert jedes Namens)
+- `with_page(url, page)`: dieselbe Adresse, bei der `page` in der Abfrage diese Nummer hat. Alles andere bleibt
+- `is_safe(url)`: nur bei `https` True"""
+
+[[hints]]
+en = "Look at `urlsplit`, `parse_qs`, `urlencode` and `urlunsplit` in `urllib.parse`."
+de = "Sieh dir `urlsplit`, `parse_qs`, `urlencode` und `urlunsplit` in `urllib.parse` an."
+
+[[hints]]
+en = "`parse_qs` gives a list for every name, because a name may appear twice."
+de = "`parse_qs` liefert zu jedem Namen eine Liste, weil ein Name zweimal vorkommen darf."

@@ -1,0 +1,82 @@
+// Who may read and write what in the high score database of PyQuest.
+// Copy this file into the Firebase console: Firestore Database -> Rules -> Publish.
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isMe(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    function goodName(name) {
+      return name is string && name.size() >= 2 && name.size() <= 24;
+    }
+
+    // Every player name belongs to one account. The id is the name in small letters.
+    match /names/{key} {
+      allow get: if signedIn();
+      allow create: if mine() && isMe(request.resource.data.uid);
+      allow update: if mine() && isMe(request.resource.data.uid) && isMe(resource.data.uid);
+      allow delete: if signedIn() && isMe(resource.data.uid);
+
+      function mine() {
+        let new = request.resource.data;
+        // Outside of ASCII, small letters are only checked by the game itself.
+        return new.keys().hasOnly(['uid', 'name']) && goodName(new.name)
+          && (new.name.lower() == key || !new.name.matches('[ -~]*'));
+      }
+    }
+
+    // The best rounds of an account. Nobody else can read them.
+    match /players/{uid} {
+      allow get, delete: if isMe(uid);
+      allow create, update: if isMe(uid) && goodProfile();
+
+      function goodProfile() {
+        let new = request.resource.data;
+        return new.keys().hasOnly(['name', 'key', 'scores'])
+          && goodName(new.name)
+          && new.scores is string && new.scores.size() < 200000
+          && ownsName(new.key, new.name);
+      }
+      function ownsName(key, name) {
+        let owner = getAfter(/databases/$(database)/documents/names/$(key)).data;
+        return owner.uid == uid && owner.name == name;
+      }
+    }
+
+    // The lists that every player with an account can see.
+    match /boards/{board}/entries/{uid} {
+      allow get: if signedIn();
+      allow list: if signedIn() && request.query.limit <= 50;
+      allow create: if isMe(uid) && goodEntry();
+      allow update: if isMe(uid) && goodEntry() && request.resource.data.points >= resource.data.points;
+      allow delete: if isMe(uid);
+
+      function goodEntry() {
+        let new = request.resource.data;
+        return new.keys().hasOnly(['name', 'points', 'info', 'day'])
+          && new.points is number && new.points > 0 && new.points <= most()
+          && new.info is map && new.info.size() <= 8
+          && new.day is string && new.day.size() <= 10
+          && new.name == getAfter(/databases/$(database)/documents/players/$(uid)).data.name;
+      }
+      // The highest value that is possible on a board. 0: there is no such board.
+      function most() {
+        return board.matches('typing:(en|de|python)([+]punctuation)?([+]numbers)?:(time:(15|30|60|120)|words:(10|25|50|100))') ? 350
+          : board.matches('arcade:drill:(10|20|30)') ? int(board.split(':')[2]) * 100
+          : board == 'arcade:drill:0' ? 100000
+          : board.matches('arcade:[a-z]+') ? 1000
+          : board.matches('daily:[0-9]{4}-[0-9]{2}-[0-9]{2}:(beginner|expert)') ? 1000
+          : board.matches('golf:[a-z_]+') ? 1000
+          : board.matches('chapter:[a-z_]+') ? 30000
+          : board == 'course:points' ? 500000
+          : board == 'course:xp' ? 100000
+          : 0;
+      }
+    }
+  }
+}

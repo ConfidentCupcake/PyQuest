@@ -1,0 +1,15 @@
+id = "bank"
+order = 5
+map = "town"
+title = { en = "Bank vault: loops", de = "Tresorraum: Schleifen" }
+icon = "GoldKey"
+backdrop = "dungeon"
+boss = "GiantRacoonGold"
+npc = "Noble"
+greeting = { en = "The vault only opens for people who can repeat things without getting tired. Loops do that for you. Two floors, take your time!", de = "Der Tresor öffnet sich nur für Leute, die Dinge wiederholen können, ohne müde zu werden. Das machen Schleifen für dich. Zwei Stockwerke, lass dir Zeit!" }
+projects = ["password", "fizzbuzz"]
+rules = [
+  { en = "`range(3)` gives 0, 1, 2. The stop is never included.", de = "`range(3)` liefert 0, 1, 2. Der Stopp ist nie dabei." },
+  { en = "`break` leaves the loop, `continue` jumps to the next round.", de = "`break` verlässt die Schleife, `continue` springt zur nächsten Runde." },
+  { en = "`sort()` changes the list and returns `None`; `sorted()` returns a new list.", de = "`sort()` ändert die Liste und liefert `None`; `sorted()` liefert eine neue Liste." },
+]

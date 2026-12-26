@@ -1,0 +1,22 @@
+title = { en = "FizzBuzz", de = "FizzBuzz" }
+optional = true
+
+[task]
+en = """A famous exercise from job interviews. The program asks for a number and counts from 1 up to it, one number per line. But:
+
+- for multiples of 3 it prints `Fizz` instead
+- for multiples of 5 it prints `Buzz`
+- for multiples of both it prints `FizzBuzz`"""
+de = """Eine berühmte Aufgabe aus Vorstellungsgesprächen. Das Programm fragt nach einer Zahl und zählt von 1 bis dorthin, eine Zahl pro Zeile. Aber:
+
+- bei Vielfachen von 3 kommt stattdessen `Fizz`
+- bei Vielfachen von 5 kommt `Buzz`
+- bei Vielfachen von beiden kommt `FizzBuzz`"""
+
+[[hints]]
+en = "A multiple of 3 leaves no rest: `n % 3 == 0`."
+de = "Ein Vielfaches von 3 lässt keinen Rest: `n % 3 == 0`."
+
+[[hints]]
+en = "Check the special case with both first."
+de = "Prüfe den Sonderfall mit beiden zuerst."

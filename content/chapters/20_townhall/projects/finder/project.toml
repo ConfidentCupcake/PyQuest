@@ -1,0 +1,22 @@
+title = { en = "Search in files", de = "In Dateien suchen" }
+optional = true
+
+[task]
+en = """Write a small command: `python find.py WORD FILE` prints every line that contains the word, with its number, as `3: the text`.
+
+- `-i` or `--ignore-case` ignores capital letters
+- `--count` prints only how many lines there are
+- if nothing is found, the program ends with the exit code 1, otherwise with 0"""
+de = """Schreib einen kleinen Befehl: `python find.py WORD FILE` gibt jede Zeile aus, die das Wort enthält, mit ihrer Nummer, als `3: the text`.
+
+- `-i` oder `--ignore-case` achtet nicht auf Großschreibung
+- `--count` gibt nur aus, wie viele Zeilen es sind
+- wird nichts gefunden, endet das Programm mit dem Exit-Code 1, sonst mit 0"""
+
+[[hints]]
+en = "`action=\"store_true\"` makes a switch of an option."
+de = "`action=\"store_true\"` macht aus einer Option einen Schalter."
+
+[[hints]]
+en = "`sys.exit(1)` sets the exit code."
+de = "`sys.exit(1)` setzt den Exit-Code."

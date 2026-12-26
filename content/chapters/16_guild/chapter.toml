@@ -1,0 +1,15 @@
+id = "guild"
+order = 16
+map = "harbour"
+title = { en = "Guild hall: functions as values", de = "Zunfthaus: Funktionen als Werte" }
+icon = "GoldCup"
+backdrop = "library"
+boss = "TenguRed"
+npc = "Knight"
+greeting = { en = "Welcome to the Harbour! In our guild we improve tools without taking them apart. We call that a decorator.", de = "Willkommen im Hafen! In unserer Zunft verbessern wir Werkzeuge, ohne sie zu zerlegen. Das nennen wir Dekorator." }
+projects = ["tools", "remember"]
+rules = [
+  { en = "`f` is the function, `f()` is its result.", de = "`f` ist die Funktion, `f()` ihr Ergebnis." },
+  { en = "`@deco` above `def f` means `f = deco(f)`.", de = "`@deco` über `def f` bedeutet `f = deco(f)`." },
+  { en = "`*args` collects positional arguments in a tuple, `**kwargs` named ones in a dictionary.", de = "`*args` sammelt Positionsargumente in einem Tupel, `**kwargs` benannte in einem Dictionary." },
+]

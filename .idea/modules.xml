@@ -2,7 +2,9 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/PyQuest_GitHub.iml" filepath="$PROJECT_DIR$/.idea/PyQuest_GitHub.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/PyQuest.iml" filepath="$PROJECT_DIR$/.idea/PyQuest.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/my-project.iml" filepath="$PROJECT_DIR$/.idea/my-project.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/wordcount.iml" filepath="$PROJECT_DIR$/.idea/wordcount.iml" />
     </modules>
   </component>
 </project>

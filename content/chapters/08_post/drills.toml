@@ -1,0 +1,215 @@
+[[q]]
+kind = "value"
+code = "{\"a\": 1, \"b\": 2}[\"b\"]"
+answer = "2"
+why = { en = "The key b leads to the value 2.", de = "Der Schlüssel b führt zum Wert 2." }
+[[q]]
+kind = "value"
+code = "{\"a\": 1}.get(\"z\", 7)"
+answer = "7"
+why = { en = "z is missing, so get returns the default.", de = "z fehlt, also liefert get den Standardwert." }
+[[q]]
+kind = "value"
+code = "len({3, 3, 5, 3})"
+answer = "2"
+why = { en = "A set keeps every value once.", de = "Eine Menge behält jeden Wert einmal." }
+[[q]]
+kind = "value"
+code = "{1, 2, 3} & {2, 3, 4}"
+answer = "{2, 3}"
+level = 2
+why = { en = "& takes what is in both.", de = "& nimmt, was in beiden steckt." }
+[[q]]
+kind = "value"
+code = "{1, 2, 3} - {2}"
+answer = "{1, 3}"
+why = { en = "- takes what is only in the first.", de = "- nimmt, was nur in der ersten steckt." }
+[[q]]
+kind = "value"
+code = "1 in {\"a\": 1}"
+answer = "False"
+why = { en = "in looks at the keys, not at the values.", de = "in schaut auf die Schlüssel, nicht auf die Werte." }
+[[q]]
+kind = "value"
+code = "[n * n for n in range(4) if n > 1]"
+answer = "[4, 9]"
+level = 2
+why = { en = "Only 2 and 3 pass the condition.", de = "Nur 2 und 3 erfüllen die Bedingung." }
+[[q]]
+kind = "value"
+code = "[[1, 2], [3, 4]][1][0]"
+answer = "3"
+level = 2
+why = { en = "First the second list, then its first element.", de = "Erst die zweite Liste, dann ihr erstes Element." }
+[[q]]
+kind = "type"
+code = "{}"
+answer = "dict"
+why = { en = "Empty curly brackets are a dictionary. The empty set is set().", de = "Leere geschweifte Klammern sind ein Dictionary. Die leere Menge ist set()." }
+[[q]]
+kind = "type"
+code = "(1, 2)"
+answer = "tuple"
+why = { en = "Round brackets with a comma make a tuple.", de = "Runde Klammern mit Komma ergeben ein Tupel." }
+[[q]]
+kind = "prints"
+code = "a = [1]\nb = a\nb.append(2)\nprint(len(a))"
+answer = "2"
+level = 2
+why = { en = "a and b are two names for one list.", de = "a und b sind zwei Namen für eine Liste." }
+[[q]]
+kind = "prints"
+code = "a = [1]\nb = a.copy()\nb.append(2)\nprint(len(a))"
+answer = "1"
+level = 3
+why = { en = "copy() makes a second list.", de = "copy() macht eine zweite Liste." }
+[[q]]
+kind = "prints"
+code = "a = [1]\nb = a\nb = [5]\nprint(a)"
+answer = "[1]"
+level = 2
+why = { en = "b = [5] hangs the name b on a new list. a is not touched.", de = "b = [5] hängt den Namen b an eine neue Liste. a bleibt unberührt." }
+[[q]]
+kind = "prints"
+code = "d = {\"x\": 1}\nfor key, value in d.items():\n    print(key, value + 1)"
+answer = "x 2"
+level = 3
+why = { en = "items() gives key and value together.", de = "items() liefert Schlüssel und Wert zusammen." }
+[[q]]
+kind = "error"
+code = "ages = {\"Ann\": 12}\nprint(ages[\"Ben\"])"
+answer = "KeyError"
+level = 2
+why = { en = "The key is missing. get() would return None.", de = "Der Schlüssel fehlt. get() würde None liefern." }
+[[q]]
+kind = "error"
+code = "d = {[1, 2]: \"x\"}"
+answer = "TypeError"
+why = { en = "A list can change, so it cannot be a key.", de = "Eine Liste kann sich ändern, also taugt sie nicht als Schlüssel." }
+[[q]]
+kind = "value"
+code = "len({\"a\": 1, \"b\": 2})"
+answer = "2"
+why = { en = "It counts the pairs.", de = "Gezählt werden die Paare." }
+[[q]]
+kind = "value"
+code = "list({\"a\": 1, \"b\": 2})"
+answer = "['a', 'b']"
+level = 2
+why = { en = "A dictionary gives you its keys.", de = "Ein Dictionary gibt dir seine Schlüssel." }
+[[q]]
+kind = "value"
+code = "sum({\"a\": 1, \"b\": 2}.values())"
+answer = "3"
+level = 2
+why = { en = "1 + 2", de = "1 + 2" }
+[[q]]
+kind = "value"
+code = "\"a\" in {\"a\": 1}"
+answer = "True"
+why = { en = "in looks at the keys.", de = "in schaut auf die Schlüssel." }
+[[q]]
+kind = "value"
+code = "{1, 2} | {2, 3}"
+answer = "{1, 2, 3}"
+level = 2
+why = { en = "| takes everything that is in one of them.", de = "| nimmt alles, was in einer von beiden steht." }
+[[q]]
+kind = "value"
+code = "{1, 2} <= {1, 2, 3}"
+answer = "True"
+level = 3
+why = { en = "All elements of the first are in the second.", de = "Alle Elemente der ersten stecken in der zweiten." }
+[[q]]
+kind = "value"
+code = "[len(w) for w in [\"a\", \"bcd\"]]"
+answer = "[1, 3]"
+level = 2
+why = { en = "One number for every word.", de = "Eine Zahl für jedes Wort." }
+[[q]]
+kind = "value"
+code = "[x for x in \"a1b2\" if x.isdigit()]"
+answer = "['1', '2']"
+level = 2
+why = { en = "Only the digits pass.", de = "Nur die Ziffern kommen durch." }
+[[q]]
+kind = "value"
+code = "{\"a\": {\"b\": 5}}[\"a\"][\"b\"]"
+answer = "5"
+level = 2
+why = { en = "One key after the other.", de = "Ein Schlüssel nach dem anderen." }
+[[q]]
+kind = "value"
+code = "(1, 2, 3)[-1]"
+answer = "3"
+why = { en = "Tuples have places like lists.", de = "Tupel haben Plätze wie Listen." }
+[[q]]
+kind = "value"
+code = "(1, 2) + (3,)"
+answer = "(1, 2, 3)"
+level = 2
+why = { en = "+ makes a new, longer tuple.", de = "+ macht ein neues, längeres Tupel." }
+[[q]]
+kind = "value"
+code = "(1, 5) < (2, 0)"
+answer = "True"
+level = 3
+why = { en = "The first difference decides: 1 < 2.", de = "Der erste Unterschied entscheidet: 1 < 2." }
+[[q]]
+kind = "type"
+code = "(5)"
+answer = "int"
+level = 3
+why = { en = "Without a comma, these are only brackets.", de = "Ohne Komma sind das nur Klammern." }
+[[q]]
+kind = "type"
+code = "{1, 2}"
+answer = "set"
+why = { en = "Curly brackets without a colon make a set.", de = "Geschweifte Klammern ohne Doppelpunkt ergeben eine Menge." }
+[[q]]
+kind = "prints"
+code = "d = {\"a\": 1}\nd[\"a\"] += 1\nd[\"b\"] = 5\nprint(d)"
+answer = "{'a': 2, 'b': 5}"
+why = { en = "a is changed, b is new.", de = "a wird geändert, b kommt dazu." }
+[[q]]
+kind = "prints"
+code = "d = {\"a\": 1, \"b\": 2}\nx = d.pop(\"a\")\nprint(x, len(d))"
+answer = "1 1"
+level = 2
+why = { en = "pop takes the pair out and gives the value.", de = "pop nimmt das Paar heraus und gibt den Wert zurück." }
+[[q]]
+kind = "prints"
+code = "count = {}\nfor c in \"aab\":\n    count[c] = count.get(c, 0) + 1\nprint(count)"
+answer = "{'a': 2, 'b': 1}"
+level = 3
+why = { en = "get starts at 0 for new letters.", de = "get beginnt bei neuen Buchstaben mit 0." }
+[[q]]
+kind = "prints"
+code = "a = [[0] * 2] * 2\na[0][0] = 1\nprint(a)"
+answer = "[[1, 0], [1, 0]]"
+level = 3
+why = { en = "Both rows are the same list.", de = "Beide Zeilen sind dieselbe Liste." }
+[[q]]
+kind = "prints"
+code = "a = {\"x\": [1]}\nb = a.copy()\nb[\"x\"].append(2)\nprint(a)"
+answer = "{'x': [1, 2]}"
+level = 3
+why = { en = "copy() copies only the outer dictionary.", de = "copy() kopiert nur das äußere Dictionary." }
+[[q]]
+kind = "prints"
+code = "d = {\"b\": 1, \"a\": 2}\nfor key in sorted(d):\n    print(key, end=\"\")"
+answer = "ab"
+level = 2
+why = { en = "sorted puts the keys in order.", de = "sorted bringt die Schlüssel in Reihenfolge." }
+[[q]]
+kind = "error"
+code = "d = {\"a\": 1}\ndel d[\"b\"]"
+answer = "KeyError"
+level = 2
+why = { en = "What is not there cannot be deleted.", de = "Was nicht da ist, lässt sich nicht löschen." }
+[[q]]
+kind = "error"
+code = "{1, 2}[0]"
+answer = "TypeError"
+level = 2
+why = { en = "Sets have no places.", de = "Mengen haben keine Plätze." }

@@ -1,0 +1,31 @@
+title = { en = "Prime number checker", de = "Primzahlprüfer" }
+files = ["test_primes.py", "primes.py"]
+[task]
+en = """A prime number is greater than 1 and divisible only by 1 and itself: 2, 3, 5, 7, 11 …
+
+There are two files (**F2** switches). **Write the tests first!**
+
+- `test_primes.py`: at least three test functions with `assert`. They have to catch wrong versions of `is_prime`.
+- `primes.py`: `is_prime(n)` returns `True` or `False`.
+- `primes.py`: `primes_up_to(limit)` returns the list of all primes from 2 to limit (included).
+
+`is_prime` must also be fast: testing `1_000_003` may not take longer than a moment.
+
+In a terminal, `python -m pytest` runs your tests too."""
+de = """Eine Primzahl ist größer als 1 und nur durch 1 und sich selbst teilbar: 2, 3, 5, 7, 11 …
+
+Es gibt zwei Dateien (**F2** wechselt). **Schreib zuerst die Tests!**
+
+- `test_primes.py`: mindestens drei Testfunktionen mit `assert`. Sie müssen falsche Versionen von `is_prime` fangen.
+- `primes.py`: `is_prime(n)` gibt `True` oder `False` zurück.
+- `primes.py`: `primes_up_to(limit)` gibt die Liste aller Primzahlen von 2 bis limit (eingeschlossen) zurück.
+
+`is_prime` muss auch schnell sein: Die Prüfung von `1_000_003` darf nur einen Augenblick dauern.
+
+In einem Terminal führt auch `python -m pytest` deine Tests aus."""
+[[hints]]
+en = "Which numbers are easy to get wrong? 0, 1, 2, and squares such as 9 and 25."
+de = "Welche Zahlen gehen leicht schief? 0, 1, 2 und Quadratzahlen wie 9 und 25."
+[[hints]]
+en = "If n has a divisor, then it also has one with `divisor * divisor <= n`. You can stop there."
+de = "Hat n einen Teiler, dann auch einen mit `divisor * divisor <= n`. Dort darfst du aufhören."

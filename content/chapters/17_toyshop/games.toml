@@ -1,0 +1,148 @@
+[[trace]]
+code = "class Toy:\n    def __init__(self, price):\n        self.price = price\n    def __add__(self, other):\n        return Toy(self.price + other.price)\n    def __eq__(self, other):\n        return self.price == other.price\n\ncar, ball = Toy(5), Toy(3)\ntotal = (car + ball + ball).price\nsame = Toy(3) == ball\nidentical = Toy(3) is ball\nprint(total, same, identical)"
+rules = [
+  { en = "`==` asks `__eq__`, `is` asks for the same object.", de = "`==` fragt `__eq__`, `is` fragt nach demselben Objekt." },
+  { en = "`a + b + c` is `(a + b) + c`.", de = "`a + b + c` ist `(a + b) + c`." },
+]
+[[lines]]
+code = "class Box:\n    def __init__(self):\n        self.toys = [\"car\", \"ball\"]\n    def __iter__(self):\n        for toy in self.toys:\n            yield toy\nfor toy in Box():\n    print(toy)"
+output = "car\nball"
+rules = [
+  { en = "The loop inside the class yields, the loop outside prints.", de = "Die Schleife in der Klasse liefert mit yield, die Schleife außerhalb gibt aus." },
+]
+[[trap]]
+module = "vectors"
+task = { en = "`Vector(x, y)` can be added and compared, and equal vectors count once in a set. Adding something else raises `TypeError`. The originals are never changed.", de = "`Vector(x, y)` lässt sich addieren und vergleichen, und gleiche Vektoren zählen in einer Menge einmal. Etwas anderes zu addieren löst `TypeError` aus. Die Originale ändern sich nie." }
+starter = "from vectors import Vector\n\n\ndef test_add():\n    assert Vector(1, 2) + Vector(3, 4) == Vector(4, 6)\n"
+solution = "from vectors import Vector\n\n\ndef test_add():\n    a = Vector(1, 2)\n    assert a + Vector(3, 4) == Vector(4, 6)\n    assert a == Vector(1, 2)\n\n\ndef test_not_equal():\n    assert Vector(1, 2) != Vector(1, 5)\n    assert Vector(1, 2) != Vector(2, 2)\n\n\ndef test_set():\n    assert len({Vector(1, 2), Vector(1, 2)}) == 1\n\n\ndef test_type():\n    try:\n        Vector(1, 2) + 5\n    except TypeError:\n        return\n    assert False\n"
+right = "class Vector:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n    def __add__(self, other):\n        if not isinstance(other, Vector):\n            return NotImplemented\n        return Vector(self.x + other.x, self.y + other.y)\n    def __eq__(self, other):\n        return isinstance(other, Vector) and (self.x, self.y) == (other.x, other.y)\n    def __hash__(self):\n        return hash((self.x, self.y))"
+copies = [
+  { code = "class Vector:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n    def __add__(self, other):\n        if not isinstance(other, Vector):\n            return NotImplemented\n        self.x += other.x\n        self.y += other.y\n        return self\n    def __eq__(self, other):\n        return isinstance(other, Vector) and (self.x, self.y) == (other.x, other.y)\n    def __hash__(self):\n        return hash((self.x, self.y))", hint = { en = "whether the original stays the same after adding", de = "ob das Original nach dem Addieren gleich bleibt" } },
+  { code = "class Vector:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n    def __add__(self, other):\n        if not isinstance(other, Vector):\n            return NotImplemented\n        return Vector(self.x + other.x, self.y + other.y)\n    def __eq__(self, other):\n        return isinstance(other, Vector) and self.x == other.x\n    def __hash__(self):\n        return hash(self.x)", hint = { en = "vectors that differ only in y", de = "Vektoren, die sich nur in y unterscheiden" } },
+  { code = "class Vector:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n    def __add__(self, other):\n        if not isinstance(other, Vector):\n            return NotImplemented\n        return Vector(self.x + other.x, self.y + other.y)\n    def __eq__(self, other):\n        return isinstance(other, Vector) and (self.x, self.y) == (other.x, other.y)\n    def __hash__(self):\n        return id(self)", hint = { en = "equal vectors in a set", de = "gleiche Vektoren in einer Menge" } },
+  { code = "class Vector:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n    def __add__(self, other):\n        if not isinstance(other, Vector):\n            return Vector(self.x + other, self.y + other)\n        return Vector(self.x + other.x, self.y + other.y)\n    def __eq__(self, other):\n        return isinstance(other, Vector) and (self.x, self.y) == (other.x, other.y)\n    def __hash__(self):\n        return hash((self.x, self.y))", hint = { en = "adding a plain number", de = "eine einfache Zahl addieren" } },
+]
+rules = [
+  { en = "Every promise in the description needs a test.", de = "Jedes Versprechen in der Beschreibung braucht einen Test." },
+]
+[[bug]]
+title = { en = "Twins in the set", de = "Zwillinge in der Menge" }
+task = { en = "Two equal marbles should count once, so the program should print `1`. It crashes with `TypeError: unhashable type`.", de = "Zwei gleiche Murmeln sollen einmal zählen, das Programm soll also `1` ausgeben. Es stürzt mit `TypeError: unhashable type` ab." }
+hint = { en = "A set needs a hash. Build it from the value that `__eq__` compares.", de = "Eine Menge braucht einen Hash. Bau ihn aus dem Wert, den `__eq__` vergleicht." }
+code = "class Marble:\n    def __init__(self, color):\n        self.color = color\n\n    def __eq__(self, other):\n        return self.color == other.color\n\n\nprint(len({Marble(\"red\"), Marble(\"red\")}))\n"
+fixed = "class Marble:\n    def __init__(self, color):\n        self.color = color\n\n    def __eq__(self, other):\n        return self.color == other.color\n\n    def __hash__(self):\n        return hash(self.color)\n\n\nprint(len({Marble(\"red\"), Marble(\"red\")}))\n"
+expect = "1"
+
+# --- Error Trainer ---
+[[errors]]
+code = "class Coin:\n    def __init__(self, value):\n        self.value = value\n\nprint(Coin(1) + Coin(2))"
+fixes = [
+  "print(Coin(1).value + Coin(2).value)",
+  "print(Coin(1 + 2))",
+  "print(Coin(1) + 2)",
+]
+output = "3"
+why = { en = "The class has no `__add__`. Without it, Python does not know what `+` means here.", de = "Die Klasse hat kein `__add__`. Ohne das weiß Python nicht, was `+` hier bedeutet." }
+[[errors]]
+code = "class Box:\n    @property\n    def size(self):\n        return 4\n\nprint(Box().size())"
+fixes = [
+  "print(Box().size)",
+  "print(Box.size())",
+  "print(Box().size[0])",
+]
+output = "4"
+why = { en = "A property is used without brackets. Here Python tries to call the 4.", de = "Eine Property benutzt man ohne Klammern. Hier versucht Python, die 4 aufzurufen." }
+[[errors]]
+code = "class Bag:\n    def __init__(self):\n        self.items = [1, 2]\n\nprint(len(Bag()))"
+fixes = [
+  "print(len(Bag().items))",
+  "print(Bag().len)",
+  "print(len(Bag))",
+]
+output = "2"
+why = { en = "`len` needs a `__len__` in the class, or a list.", de = "`len` braucht ein `__len__` in der Klasse oder eine Liste." }
+
+# --- repair ---
+[[repair]]
+rules = [
+  { en = "Python calls special methods by itself: `len(box)` becomes `box.__len__()`.", de = "Python ruft Spezialmethoden selbst auf: Aus `len(box)` wird `box.__len__()`." },
+  { en = "Look at the last line: what is done with the toy?", de = "Sieh dir die letzte Zeile an: Was wird mit dem Spielzeug gemacht?" },
+]
+toys = [
+  { code = "class Box:\n    def __init__(self):\n        self.toys = [\"car\", \"ball\"]\n\n@@\n\nprint(len(Box()))", fix = "    def __len__(self):\n        return len(self.toys)", others = ["    def __iter__(self):", "    def __size__(self):", "    def __bool__(self):"], wanted = "2", why = { en = "`len()` asks `__len__`.", de = "`len()` fragt `__len__`." } },
+  { code = "class Doll:\n    def __init__(self, name):\n        self.name = name\n\n@@\n\nprint(Doll(\"Mia\"))", fix = "    def __str__(self):\n        return self.name", others = ["    def __name__(self):", "    def __call__(self):", "    def __print__(self):"], wanted = "Mia", why = { en = "`print` needs a text and asks `__str__`.", de = "`print` braucht einen Text und fragt `__str__`." } },
+  { code = "class Coin:\n    def __init__(self, value):\n        self.value = value\n\n@@\n\nprint(Coin(2) == Coin(2))", fix = "    def __eq__(self, other):\n        return self.value == other.value", others = ["    def __same__(self, other):", "    def __lt__(self, other):", "    def __hash__(self):"], wanted = "True", why = { en = "`==` calls `__eq__`. Without it, only the very same object is equal.", de = "`==` ruft `__eq__` auf. Ohne sie ist nur dasselbe Objekt gleich." } },
+]
+
+[[repair]]
+toys = [
+  { code = "class Shelf:\n    def __init__(self):\n        self.toys = [\"car\", \"ball\"]\n\n@@\n\nprint(Shelf()[1])", fix = "    def __getitem__(self, place):\n        return self.toys[place]", others = ["    def __contains__(self, place):", "    def __index__(self):", "    def __get__(self, place):"], wanted = "ball", why = { en = "Square brackets call `__getitem__`.", de = "Eckige Klammern rufen `__getitem__` auf." } },
+  { code = "class Chest:\n    def __init__(self):\n        self.toys = {\"car\", \"ball\"}\n\n@@\n\nprint(\"car\" in Chest())", fix = "    def __contains__(self, toy):\n        return toy in self.toys", others = ["    def __in__(self, toy):", "    def __getitem__(self, toy):", "    def __eq__(self, toy):"], wanted = "True", why = { en = "`in` asks `__contains__`.", de = "`in` fragt `__contains__`." } },
+  { code = "class Money:\n    def __init__(self, euro):\n        self.euro = euro\n\n@@\n\nprint((Money(2) + Money(3)).euro)", fix = "    def __add__(self, other):\n        return Money(self.euro + other.euro)", others = ["    def __sum__(self, other):", "    def __plus__(self, other):", "    def __iadd__(self, other):"], wanted = "5", why = { en = "`+` calls `__add__` of the left object.", de = "`+` ruft `__add__` des linken Objekts auf." } },
+]
+
+[[repair]]
+toys = [
+  { code = "class Robot:\n    def __init__(self, steps):\n        self.steps = steps\n\n@@\n\nrobots = [Robot(7), Robot(3)]\nprint(min(robots).steps)", fix = "    def __lt__(self, other):\n        return self.steps < other.steps", others = ["    def __min__(self, other):", "    def __eq__(self, other):", "    def __len__(self):"], wanted = "3", why = { en = "`min` and `sorted` compare with `<`, so they call `__lt__`.", de = "`min` und `sorted` vergleichen mit `<`, also mit `__lt__`." } },
+  { code = "class Parrot:\n    def __init__(self, word):\n        self.word = word\n\n@@\n\nprint(Parrot(\"hi\")())", fix = "    def __call__(self):\n        return self.word * 2", others = ["    def __init__(self):", "    def __str__(self):", "    def __run__(self):"], wanted = "hihi", why = { en = "Brackets behind an object call `__call__`.", de = "Klammern hinter einem Objekt rufen `__call__` auf." } },
+  { code = "class Bag:\n    def __init__(self):\n        self.toys = [\"car\", \"ball\"]\n\n@@\n\nfor toy in Bag():\n    print(toy, end=\" \")", fix = "    def __iter__(self):\n        return iter(self.toys)", others = ["    def __for__(self):", "    def __next__(self):", "    def __len__(self):"], wanted = "car ball", why = { en = "`for` asks for an iterator with `__iter__`.", de = "`for` verlangt mit `__iter__` einen Iterator." } },
+]
+
+# --- trace ---
+[[trace]]
+code = "class Bag:\n    def __init__(self, *toys):\n        self.toys = list(toys)\n    def __len__(self):\n        return len(self.toys)\n    def __contains__(self, toy):\n        return toy in self.toys\n\nbag = Bag(\"car\", \"ball\")\nsize = len(bag)\nhas = \"ball\" in bag\nempty = not Bag()\nprint(size, has, empty)"
+
+[[trace]]
+code = "class Square:\n    def __init__(self, side):\n        self.side = side\n    @property\n    def area(self):\n        return self.side ** 2\n\nshape = Square(3)\nfirst = shape.area\nshape.side = 5\nsecond = shape.area\nprint(first, second)"
+
+# --- lines ---
+[[lines]]
+code = "class Card:\n    def __init__(self, value):\n        self.value = value\n    def __lt__(self, other):\n        return self.value < other.value\n    def __repr__(self):\n        return f\"<{self.value}>\"\nprint(sorted([Card(8), Card(3)]))"
+output = "[<3>, <8>]"
+
+[[lines]]
+code = "class Doll:\n    def __init__(self, name):\n        self.name = name\n    @classmethod\n    def twin(cls, other):\n        return cls(other.name + \" 2\")\nprint(Doll.twin(Doll(\"Mia\")).name)"
+output = "Mia 2"
+
+# --- trap ---
+[[trap]]
+module = "coins"
+task = { en = "`Coin(value)` can be compared: `==` with the same value, and `<`. Two equal coins are only one in a set. Compared with something else, `==` gives False.", de = "`Coin(value)` lässt sich vergleichen: `==` bei gleichem Wert und `<`. Zwei gleiche Münzen sind in einer Menge nur eine. Mit etwas anderem verglichen ergibt `==` False." }
+starter = "from coins import Coin\n\n\ndef test_simple():\n    assert Coin(2) == Coin(2)\n"
+solution = "from coins import Coin\n\n\ndef test_all():\n    assert Coin(2) != Coin(1)\n    assert Coin(1) < Coin(2)\n    assert not Coin(2) < Coin(2)\n    assert len({Coin(2), Coin(2)}) == 1\n    assert Coin(2) != \"2\"\n"
+right = "class Coin:\n    def __init__(self, value):\n        self.value = value\n\n    def __eq__(self, other):\n        return isinstance(other, Coin) and self.value == other.value\n\n    def __hash__(self):\n        return hash(self.value)\n\n    def __lt__(self, other):\n        return self.value < other.value"
+copies = [
+  { code = "class Coin:\n    def __init__(self, value):\n        self.value = value\n\n    def __eq__(self, other):\n        return isinstance(other, Coin)\n\n    def __hash__(self):\n        return 1\n\n    def __lt__(self, other):\n        return self.value < other.value", hint = { en = "two different coins", de = "zwei verschiedene Münzen" } },
+  { code = "class Coin:\n    def __init__(self, value):\n        self.value = value\n\n    def __eq__(self, other):\n        return isinstance(other, Coin) and self.value == other.value\n\n    def __hash__(self):\n        return id(self)\n\n    def __lt__(self, other):\n        return self.value < other.value", hint = { en = "a set of coins", de = "eine Menge aus Münzen" } },
+  { code = "class Coin:\n    def __init__(self, value):\n        self.value = value\n\n    def __eq__(self, other):\n        return isinstance(other, Coin) and self.value == other.value\n\n    def __hash__(self):\n        return hash(self.value)\n\n    def __lt__(self, other):\n        return self.value <= other.value", hint = { en = "`<` with two equal coins", de = "`<` bei zwei gleichen Münzen" } },
+  { code = "class Coin:\n    def __init__(self, value):\n        self.value = value\n\n    def __eq__(self, other):\n        return self.value == other.value\n\n    def __hash__(self):\n        return hash(self.value)\n\n    def __lt__(self, other):\n        return self.value < other.value", hint = { en = "a comparison with something that is not a coin", de = "ein Vergleich mit etwas, das keine Münze ist" } },
+]
+
+[[trap]]
+module = "shelves"
+task = { en = "A `Shelf()` holds toys: `add(toy)`, `len(shelf)`, `toy in shelf`, and a `for` loop that can run **twice**.", de = "Ein `Shelf()` enthält Spielzeug: `add(toy)`, `len(shelf)`, `toy in shelf` und eine `for`-Schleife, die auch **zweimal** läuft." }
+starter = "from shelves import Shelf\n\n\ndef test_simple():\n    shelf = Shelf()\n    shelf.add(\"car\")\n    assert len(shelf) == 1\n"
+solution = "from shelves import Shelf\n\n\ndef test_all():\n    shelf = Shelf()\n    assert len(shelf) == 0\n    shelf.add(\"car\")\n    shelf.add(\"ball\")\n    assert \"car\" in shelf\n    assert \"doll\" not in shelf\n    assert list(shelf) == list(shelf) == [\"car\", \"ball\"]\n    assert len(Shelf()) == 0\n"
+right = "class Shelf:\n    def __init__(self):\n        self.toys = []\n\n    def add(self, toy):\n        self.toys.append(toy)\n\n    def __len__(self):\n        return len(self.toys)\n\n    def __iter__(self):\n        return iter(self.toys)"
+copies = [
+  { code = "class Shelf:\n    toys = []\n\n    def add(self, toy):\n        self.toys.append(toy)\n\n    def __len__(self):\n        return len(self.toys)\n\n    def __iter__(self):\n        return iter(self.toys)", hint = { en = "a second shelf", de = "ein zweites Regal" } },
+  { code = "class Shelf:\n    def __init__(self):\n        self.toys = []\n        self.walk = iter(self.toys)\n\n    def add(self, toy):\n        self.toys.append(toy)\n\n    def __len__(self):\n        return len(self.toys)\n\n    def __contains__(self, toy):\n        return toy in self.toys\n\n    def __iter__(self):\n        return self.walk", hint = { en = "two loops one after the other", de = "zwei Schleifen nacheinander" } },
+  { code = "class Shelf:\n    def __init__(self):\n        self.toys = []\n\n    def add(self, toy):\n        self.toys.append(toy)\n\n    def __len__(self):\n        return len(self.toys)\n\n    def __contains__(self, toy):\n        return bool(self.toys)\n\n    def __iter__(self):\n        return iter(self.toys)", hint = { en = "something that is not on the shelf", de = "etwas, das nicht im Regal steht" } },
+]
+
+# --- bug ---
+[[bug]]
+title = { en = "The property with brackets", de = "Die Property mit Klammern" }
+task = { en = "The program should print `12`.", de = "Das Programm soll `12` ausgeben." }
+hint = { en = "How is a property read?", de = "Wie liest man eine Property?" }
+code = "class Box:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    @property\n    def area(self):\n        return self.width * self.height\n\n\nprint(Box(3, 4).area())\n"
+fixed = "class Box:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    @property\n    def area(self):\n        return self.width * self.height\n\n\nprint(Box(3, 4).area)\n"
+expect = "12"
+
+[[bug]]
+title = { en = "The toy that says nothing", de = "Das stumme Spielzeug" }
+task = { en = "The program should print `robot`.", de = "Das Programm soll `robot` ausgeben." }
+hint = { en = "What must `__str__` give back?", de = "Was muss `__str__` zurückgeben?" }
+code = "class Toy:\n    def __init__(self, name):\n        self.name = name\n\n    def __str__(self):\n        print(self.name)\n\n\nprint(Toy(\"robot\"))\n"
+fixed = "class Toy:\n    def __init__(self, name):\n        self.name = name\n\n    def __str__(self):\n        return self.name\n\n\nprint(Toy(\"robot\"))\n"
+expect = "robot"

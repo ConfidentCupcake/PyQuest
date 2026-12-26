@@ -1,0 +1,37 @@
+title = { en = "Search and sort race", de = "Such- und Sortierrennen" }
+show = "race"
+[task]
+en = """Write four algorithms in `algorithms.py`:
+
+- `linear_search(items, wanted)` returns the first index of the value, or `None`.
+- `binary_search(items, wanted)` does the same in a **sorted** list.
+- `selection_sort(items)` returns a new, sorted list.
+- `merge_sort(items)` does the same, with far fewer comparisons.
+
+The original lists stay unchanged. `sorted()`, `.sort()` and `.index()` are not allowed.
+
+The checks count every `<` and `==`. Binary search may use at most 25 comparisons for 1000 elements, merge sort at most 2500 for 256 elements. Selection sort cannot do that!
+
+When all checks pass, press **F7** and watch the race: every comparison costs the runner one step.
+
+**Extra:** `merge_sort` is **stable**: equal elements keep their order."""
+de = """Schreib vier Algorithmen in `algorithms.py`:
+
+- `linear_search(items, wanted)` gibt den ersten Index des Werts zurück oder `None`.
+- `binary_search(items, wanted)` macht dasselbe in einer **sortierten** Liste.
+- `selection_sort(items)` gibt eine neue, sortierte Liste zurück.
+- `merge_sort(items)` macht dasselbe, mit viel weniger Vergleichen.
+
+Die Originallisten bleiben unverändert. `sorted()`, `.sort()` und `.index()` sind nicht erlaubt.
+
+Die Prüfung zählt jedes `<` und `==`. Die binäre Suche darf bei 1000 Elementen höchstens 25 Vergleiche brauchen, Merge Sort bei 256 Elementen höchstens 2500. Selection Sort schafft das nicht!
+
+Wenn alles bestanden ist, drück **F7** und sieh dir das Rennen an: Jeder Vergleich kostet einen Schritt.
+
+**Extra:** `merge_sort` ist **stabil**: Gleiche Elemente behalten ihre Reihenfolge."""
+[[hints]]
+en = "`merge_sort`: a list with 0 or 1 elements is already sorted. Otherwise: `merge(merge_sort(items[:middle]), merge_sort(items[middle:]))`."
+de = "`merge_sort`: Eine Liste mit 0 oder 1 Elementen ist schon sortiert. Sonst: `merge(merge_sort(items[:middle]), merge_sort(items[middle:]))`."
+[[hints]]
+en = "For a stable sort, take from the right half only if its element is really **smaller**: `if right[b] < left[a]`."
+de = "Für eine stabile Sortierung nimm nur dann aus der rechten Hälfte, wenn ihr Element wirklich **kleiner** ist: `if right[b] < left[a]`."

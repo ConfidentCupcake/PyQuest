@@ -1,0 +1,32 @@
+title = { en = "Tickets for the fair", de = "Karten für das Volksfest" }
+map = "town"
+at = "gym"
+person = "OldMan2"
+after = ["gym", "workshop"]
+ask = { en = "I sell tickets, but I always get the price wrong!", de = "Ich verkaufe Karten, aber ich verrechne mich ständig!" }
+
+[task]
+en = """Ask for the **age**, then for the **number of rides**. Print the price as a number.
+
+- One ride costs 3 coins.
+- Under 6 years: everything is free.
+- Under 18 or from 65 on: half the price.
+- From 10 rides on, 5 coins are taken off **at the end**, but the price never goes below 0.
+
+For `30` and `4` print `12`. For `12` and `3` print `4.5`."""
+de = """Frag nach dem **Alter** und dann nach der **Zahl der Fahrten**. Gib den Preis als Zahl aus.
+
+- Eine Fahrt kostet 3 Münzen.
+- Unter 6 Jahren ist alles gratis.
+- Unter 18 oder ab 65: halber Preis.
+- Ab 10 Fahrten gibt es **am Ende** 5 Münzen Rabatt, aber der Preis wird nie kleiner als 0.
+
+Bei `30` und `4` kommt `12` heraus, bei `12` und `3` kommt `4.5` heraus."""
+
+[[hints]]
+en = "Work out the full price first. Then change it step by step."
+de = "Rechne zuerst den vollen Preis aus. Ändere ihn dann Schritt für Schritt."
+
+[[hints]]
+en = "`if age < 6: ... elif age < 18 or age >= 65: ...`"
+de = "`if age < 6: ... elif age < 18 or age >= 65: ...`"

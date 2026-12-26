@@ -1,0 +1,117 @@
+[[lines]]
+code = "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE goods (name TEXT)\")\nfor name in [\"tea\", \"rope\"]:\n    db.execute(\"INSERT INTO goods VALUES (?)\", (name,))\nfor row in db.execute(\"SELECT * FROM goods ORDER BY name\"):\n    print(row[0])"
+output = "rope\ntea"
+rules = [
+  { en = "Connect, create, fill, ask: in this order.", de = "Verbinden, anlegen, füllen, fragen: in dieser Reihenfolge." },
+]
+[[trace]]
+code = "movements = [(\"rope\", 40), (\"rope\", -15)]\nstock = {}\nfor name, amount in movements:\n    stock[name] = stock.get(name, 0) + amount\nempty = [n for n, amount in stock.items() if amount < 30]\nprint(stock[\"rope\"], empty)"
+rules = [
+  { en = "This is what `SUM` with `GROUP BY` does inside the database.", de = "Genau das macht `SUM` mit `GROUP BY` in der Datenbank." },
+]
+[[bug]]
+title = { en = "The dangerous search", de = "Die gefährliche Suche" }
+task = { en = "The text comes from a visitor. The program should find nothing and print `[]`, but it gives away the whole table.", de = "Der Text kommt von einem Besucher. Das Programm soll nichts finden und `[]` ausgeben, verrät aber die ganze Tabelle." }
+hint = { en = "Let the value travel separately, with a `?`.", de = "Lass den Wert getrennt reisen, mit einem `?`." }
+code = "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE goods (name TEXT)\")\ndb.execute(\"INSERT INTO goods VALUES ('gold'), ('silver')\")\n\ntyped = \"x' OR 'a' = 'a\"\nrows = db.execute(f\"SELECT name FROM goods WHERE name = '{typed}'\")\nprint(rows.fetchall())\n"
+fixed = "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE goods (name TEXT)\")\ndb.execute(\"INSERT INTO goods VALUES ('gold'), ('silver')\")\n\ntyped = \"x' OR 'a' = 'a\"\nrows = db.execute(\"SELECT name FROM goods WHERE name = ?\", (typed,))\nprint(rows.fetchall())\n"
+expect = "[]"
+
+# --- Error Trainer ---
+[[errors]]
+code = "import sqlite3\ndb = sqlite3.connect(\":memory:\")\nrows = db.execute(\"SELECT * FROM toys\")\nprint(len(list(rows)))"
+at = 2
+fixes = [
+  "db = sqlite3.connect(\":memory:\"); db.execute(\"CREATE TABLE toys (n)\")",
+  "db = sqlite3.connect()",
+  "db = sqlite3.connect(\"toys\")",
+]
+output = "0"
+why = { en = "The database in memory is empty at the start. First the table has to be created.", de = "Die Datenbank im Speicher ist am Anfang leer. Zuerst muss die Tabelle angelegt werden." }
+[[errors]]
+code = "import sqlite3\ndb = sqlite3.connect(\":memory:\")\nrow = db.execute(\"SELECT ? + 1\", 5).fetchone()\nprint(row[0])"
+fixes = [
+  "row = db.execute(\"SELECT ? + 1\", (5,)).fetchone()",
+  "row = db.execute(\"SELECT ? + 1\").fetchone()",
+  "row = db.execute(\"SELECT 5 +\", ()).fetchone()",
+]
+output = "6"
+why = { en = "The values for `?` always come as a tuple, even a single one.", de = "Die Werte für `?` kommen immer als Tupel, auch ein einzelner." }
+[[errors]]
+code = "import sqlite3\ndb = sqlite3.connect(\":memory:\")\nrow = db.execute(\"SELECT 1 WHERE 1 > 2\").fetchone()\nprint(row[0])"
+fixes = [
+  "print(row[0] if row else \"nothing\")",
+  "print(row(0))",
+  "print(row[\"0\"])",
+]
+output = "nothing"
+why = { en = "Without a hit, `fetchone` returns `None`.", de = "Ohne Treffer gibt `fetchone` `None` zurück." }
+
+# --- detective ---
+[[detective]]
+setup = "CREATE TABLE people (id INTEGER, name TEXT, job TEXT, age INTEGER);\nINSERT INTO people VALUES (1,'Ann','cook',34),(2,'Bob','sailor',51),(3,'Cy','guard',28),(4,'Dora','sailor',45),(5,'Eve','clerk',39);\nCREATE TABLE visits (person INTEGER, hour INTEGER, room TEXT);\nINSERT INTO visits VALUES (1,8,'kitchen'),(2,21,'cellar'),(3,22,'cellar'),(4,22,'hall'),(2,23,'vault'),(5,9,'hall');"
+tables = ["people", "  id, name, job, age", "visits", "  person, hour, room"]
+rules = [
+  { en = "The tables and their columns stand on the right.", de = "Rechts stehen die Tabellen und ihre Spalten." },
+  { en = "`SELECT * FROM people` only looks. It costs nothing.", de = "`SELECT * FROM people` sieht nur nach. Das kostet nichts." },
+  { en = "The columns must be the ones that were asked for.", de = "Es müssen genau die gefragten Spalten sein." },
+]
+clues = [
+  { ask = { en = "The crown is gone from the vault! Which **names** work as `sailor`?", de = "Die Krone ist aus dem Tresorraum verschwunden! Welche **Namen** (`name`) arbeiten als `sailor`?" }, solution = "SELECT name FROM people WHERE job = 'sailor'", story = { en = "Somebody saw a sailor. That leaves Bob and Dora.", de = "Jemand hat einen Seemann gesehen. Es bleiben Bob und Dora." } },
+  { ask = { en = "Which `person` and `hour` belong to visits to the `vault`?", de = "Welche `person` und welche `hour` gehören zu Besuchen im `vault`?" }, solution = "SELECT person, hour FROM visits WHERE room = 'vault'", story = { en = "Person 2 was there at 23 o'clock.", de = "Person 2 war um 23 Uhr dort." } },
+  { ask = { en = "How many visits were there after 20 o'clock?", de = "Wie viele Besuche gab es nach 20 Uhr?" }, solution = "SELECT COUNT(*) FROM visits WHERE hour > 20", story = { en = "Four visits in one night. A busy house.", de = "Vier Besuche in einer Nacht. Viel Betrieb." } },
+  { ask = { en = "Connect both tables: the `name` of everybody who was in the `vault`.", de = "Verbinde beide Tabellen: der `name` von allen, die im `vault` waren." }, solution = "SELECT name FROM people JOIN visits ON visits.person = people.id WHERE room = 'vault'", story = { en = "It was Bob! The crown lies under his bed.", de = "Es war Bob! Die Krone liegt unter seinem Bett." } },
+]
+
+[[detective]]
+setup = "CREATE TABLE ships (id INTEGER, name TEXT, tons INTEGER, flag TEXT);\nINSERT INTO ships VALUES (1,'Anna',90,'DK'),(2,'Bree',300,'NO'),(3,'Cora',120,'DK'),(4,'Dawn',700,'SE');\nCREATE TABLE crates (ship INTEGER, goods TEXT, kg INTEGER);\nINSERT INTO crates VALUES (1,'tea',40),(1,'silk',15),(2,'fish',800),(3,'tea',60),(3,'gold',2),(4,'wood',5000);"
+tables = ["ships", "  id, name, tons, flag", "crates", "  ship, goods, kg"]
+clues = [
+  { ask = { en = "Smugglers in the harbour! The `name` of all ships under the flag `DK`?", de = "Schmuggler im Hafen! Der `name` aller Schiffe unter der Flagge `DK`?" }, solution = "SELECT name FROM ships WHERE flag = 'DK'", story = { en = "Anna and Cora are the suspects.", de = "Anna und Cora sind verdächtig." } },
+  { ask = { en = "The `goods` that weigh less than 20 kg?", de = "Die `goods`, die weniger als 20 kg wiegen?" }, solution = "SELECT goods FROM crates WHERE kg < 20", story = { en = "Silk and gold. Small and expensive.", de = "Seide und Gold. Klein und teuer." } },
+  { ask = { en = "The total weight for each `ship` in `crates`: `ship` and the sum.", de = "Das Gesamtgewicht je `ship` in `crates`: `ship` und die Summe." }, solution = "SELECT ship, SUM(kg) FROM crates GROUP BY ship", story = { en = "Ship 3 carries only 62 kg, but it lies deep in the water.", de = "Schiff 3 trägt nur 62 kg, liegt aber tief im Wasser." } },
+  { ask = { en = "On which ship (`name`) is the `gold`?", de = "Auf welchem Schiff (`name`) ist `gold`?" }, solution = "SELECT name FROM ships JOIN crates ON crates.ship = ships.id WHERE goods = 'gold'", story = { en = "The Cora! The harbour police go on board.", de = "Die Cora! Die Hafenpolizei geht an Bord." } },
+]
+
+[[detective]]
+setup = "CREATE TABLE books (id INTEGER, title TEXT, year INTEGER, shelf TEXT);\nINSERT INTO books VALUES (1,'Tides',1901,'A'),(2,'Knots',1955,'B'),(3,'Storms',1901,'B'),(4,'Stars',1988,'A');\nCREATE TABLE loans (book INTEGER, reader TEXT, days INTEGER);\nINSERT INTO loans VALUES (1,'Ann',3),(2,'Bob',40),(3,'Bob',12),(4,'Cy',5),(2,'Cy',7);"
+tables = ["books", "  id, title, year, shelf", "loans", "  book, reader, days"]
+clues = [
+  { ask = { en = "A page is torn from an old book. The `title` of all books from 1901?", de = "Aus einem alten Buch fehlt eine Seite. Der `title` aller Bücher von 1901?" }, solution = "SELECT title FROM books WHERE year = 1901", story = { en = "Tides or Storms, one of the two.", de = "Tides oder Storms, eins von beiden." } },
+  { ask = { en = "Every `title`, sorted by `year`, the newest first.", de = "Jeder `title`, sortiert nach `year`, das neueste zuerst." }, solution = "SELECT title FROM books ORDER BY year DESC", story = { en = "The old ones stand at the end of the list.", de = "Die alten stehen am Ende der Liste." } },
+  { ask = { en = "The `reader` and `days` of the longest loan.", de = "`reader` und `days` der längsten Ausleihe." }, solution = "SELECT reader, days FROM loans ORDER BY days DESC LIMIT 1", story = { en = "Bob keeps books for a long time.", de = "Bob behält Bücher lange." } },
+  { ask = { en = "Who (`reader`) had the book `Storms`?", de = "Wer (`reader`) hatte das Buch `Storms`?" }, solution = "SELECT reader FROM loans JOIN books ON books.id = loans.book WHERE title = 'Storms'", story = { en = "Bob again. The page was his bookmark.", de = "Wieder Bob. Die Seite war sein Lesezeichen." } },
+]
+
+# --- trace ---
+[[trace]]
+code = "rows = [(\"tea\", 3), (\"salt\", 9)]\ntotals = {}\nfor name, amount in rows:\n    totals[name] = totals.get(name, 0) + amount\nbest = max(totals, key=totals.get)\nprint(best)"
+
+[[trace]]
+code = "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE goods (n INTEGER)\")\ndb.execute(\"INSERT INTO goods VALUES (4), (9)\")\nrow = db.execute(\"SELECT MAX(n), COUNT(*) FROM goods\").fetchone()\nbiggest, count = row\nprint(biggest - count)"
+
+# --- lines ---
+[[lines]]
+code = "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE goods (name TEXT, kg INTEGER)\")\ndb.execute(\"INSERT INTO goods VALUES ('tea', 5)\")\ndb.execute(\"UPDATE goods SET kg = kg + 2\")\nprint(db.execute(\"SELECT * FROM goods\").fetchall())"
+output = "[('tea', 7)]"
+
+[[lines]]
+code = "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE goods (name TEXT)\")\nname = \"tea\"\ndb.execute(\"INSERT INTO goods VALUES (?)\", (name,))\nfor row in db.execute(\"SELECT name FROM goods\"):\n    print(row[0])"
+output = "tea"
+
+# --- bug ---
+[[bug]]
+title = { en = "Everything is empty", de = "Alles ist leer" }
+task = { en = "Only tea should be sold out. The program should print `[('tea', 0), ('salt', 9)]`.", de = "Nur Tee soll ausverkauft sein. Das Programm soll `[('tea', 0), ('salt', 9)]` ausgeben." }
+hint = { en = "Which rows does an `UPDATE` without `WHERE` change?", de = "Welche Zeilen ändert ein `UPDATE` ohne `WHERE`?" }
+code = "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE goods (name TEXT, kg INTEGER)\")\ndb.execute(\"INSERT INTO goods VALUES ('tea', 5), ('salt', 9)\")\ndb.execute(\"UPDATE goods SET kg = 0\")\nprint(db.execute(\"SELECT * FROM goods\").fetchall())\n"
+fixed = "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE goods (name TEXT, kg INTEGER)\")\ndb.execute(\"INSERT INTO goods VALUES ('tea', 5), ('salt', 9)\")\ndb.execute(\"UPDATE goods SET kg = 0 WHERE name = 'tea'\")\nprint(db.execute(\"SELECT * FROM goods\").fetchall())\n"
+expect = "[('tea', 0), ('salt', 9)]"
+
+[[bug]]
+title = { en = "The missing comma", de = "Das fehlende Komma" }
+task = { en = "The value has to be given as a tuple. The program should print `1`.", de = "Der Wert muss als Tupel übergeben werden. Das Programm soll `1` ausgeben." }
+hint = { en = "How does a tuple with one value look?", de = "Wie sieht ein Tupel mit einem Wert aus?" }
+code = "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE goods (name TEXT)\")\ndb.execute(\"INSERT INTO goods VALUES (?)\", (\"rope\"))\nprint(db.execute(\"SELECT COUNT(*) FROM goods\").fetchone()[0])\n"
+fixed = "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE goods (name TEXT)\")\ndb.execute(\"INSERT INTO goods VALUES (?)\", (\"rope\",))\nprint(db.execute(\"SELECT COUNT(*) FROM goods\").fetchone()[0])\n"
+expect = "1"

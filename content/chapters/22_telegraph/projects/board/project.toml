@@ -1,0 +1,30 @@
+title = { en = "Departure board", de = "Abfahrtstafel" }
+[task]
+en = """The ferry company has an API. Build the board for the pier, in `board.py`. The folder contains `ferry_server.py`, a small server for your own computer, so you need no internet.
+
+Its answer is a list such as `[{"time": "08:15", "to": "Gull Island", "gate": 2, "delay": 0}]`.
+
+- `fetch(url, timeout=1)` returns this list. Every problem (no connection, too slow, status 404 or 500, broken or incomplete data) becomes your own `BoardError` with a clear message.
+- `table(departures)` returns a text with one line per ferry, sorted by time: time, destination and gate, and `+5` for a delay of 5 minutes. No delay, no plus sign.
+- `board(url)` returns the table, or a message if something went wrong. It **never** raises an error.
+
+**Extra:** `fetch_with_retry(url, tries=3, wait=0.1)` tries again after a problem and waits longer every time. After the last attempt it raises `BoardError`.
+
+**Bonus:** write the same for a real public API. Read its rules first."""
+de = """Die Fährgesellschaft hat eine API. Bau in `board.py` die Tafel für den Pier. Im Ordner liegt `ferry_server.py`, ein kleiner Server für deinen eigenen Computer, du brauchst also kein Internet.
+
+Seine Antwort ist eine Liste wie `[{"time": "08:15", "to": "Gull Island", "gate": 2, "delay": 0}]`.
+
+- `fetch(url, timeout=1)` gibt diese Liste zurück. Jedes Problem (keine Verbindung, zu langsam, Status 404 oder 500, kaputte oder unvollständige Daten) wird zu deinem eigenen `BoardError` mit klarer Meldung.
+- `table(departures)` gibt einen Text mit einer Zeile pro Fähre zurück, nach Zeit sortiert: Zeit, Ziel und Gate, und `+5` bei 5 Minuten Verspätung. Ohne Verspätung kein Pluszeichen.
+- `board(url)` gibt die Tabelle zurück oder eine Meldung, wenn etwas schiefging. Die Funktion löst **nie** einen Fehler aus.
+
+**Extra:** `fetch_with_retry(url, tries=3, wait=0.1)` versucht es nach einem Problem noch einmal und wartet jedes Mal länger. Nach dem letzten Versuch löst es `BoardError` aus.
+
+**Bonus:** Schreib dasselbe für eine echte öffentliche API. Lies vorher ihre Regeln."""
+[[hints]]
+en = "`HTTPError`, `URLError` and `TimeoutError` are all kinds of `OSError`. Broken JSON is a `ValueError`."
+de = "`HTTPError`, `URLError` und `TimeoutError` sind alle eine Art `OSError`. Kaputtes JSON ist ein `ValueError`."
+[[hints]]
+en = "Check the data right after loading: is it a list, and does every entry have all four keys?"
+de = "Prüfe die Daten gleich nach dem Laden: Ist es eine Liste, und hat jeder Eintrag alle vier Schlüssel?"

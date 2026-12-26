@@ -1,0 +1,195 @@
+[[q]]
+kind = "value"
+code = "10 - 4 - 3"
+answer = "3"
+why = { en = "From left to right: (10 - 4) - 3.", de = "Von links nach rechts: (10 - 4) - 3." }
+[[q]]
+kind = "value"
+code = "24 / 4 / 2"
+answer = "3.0"
+why = { en = "(24 / 4) / 2, and / gives a float.", de = "(24 / 4) / 2, und / ergibt einen float." }
+[[q]]
+kind = "value"
+code = "import ast\nast.literal_eval(\"[1, (2, 3)]\")"
+answer = "[1, (2, 3)]"
+why = { en = "literal_eval reads values, but runs no code.", de = "literal_eval liest Werte, führt aber keinen Code aus." }
+[[q]]
+kind = "error"
+code = "import ast\nast.literal_eval(\"print(1)\")"
+answer = "ValueError"
+why = { en = "A call is not a value, so it is refused.", de = "Ein Aufruf ist kein Wert, also wird er abgelehnt." }
+[[q]]
+kind = "error"
+code = "eval(\"2 +\")"
+answer = "SyntaxError"
+why = { en = "Python's own parser misses the right side.", de = "Pythons eigenem Parser fehlt die rechte Seite." }
+[[q]]
+kind = "prints"
+code = "tokens = [\"2\", \"+\", \"3\"]\nprint(tokens[0], tokens.pop(0), tokens[0])"
+answer = "2 2 +"
+level = 2
+why = { en = "Looking changes nothing, pop uses the token up.", de = "Anschauen ändert nichts, pop verbraucht das Token." }
+[[q]]
+kind = "prints"
+code = "point = (0, 5)\nmatch point:\n    case (0, y):\n        print(\"y\", y)\n    case _:\n        print(\"other\")"
+answer = "y 5"
+level = 2
+why = { en = "The pattern fits and puts 5 into y.", de = "Das Muster passt und legt 5 in y ab." }
+[[q]]
+kind = "prints"
+code = "def f(t):\n    if isinstance(t, int):\n        return t\n    a, op, b = t\n    return f(a) + f(b) if op == \"+\" else f(a) * f(b)\n\nprint(f((2, \"*\", (3, \"+\", 4))))"
+answer = "14"
+level = 3
+why = { en = "The inner node gives 7, then 2 * 7.", de = "Der innere Knoten ergibt 7, dann 2 * 7." }
+[[q]]
+kind = "text"
+ask = { en = "In the tree of `2 + 3 * 4`, which operator is at the top (the root)?", de = "Welcher Operator steht im Baum von `2 + 3 * 4` ganz oben (die Wurzel)?" }
+answer = "+"
+why = { en = "It is calculated last.", de = "Er wird zuletzt gerechnet." }
+[[q]]
+kind = "text"
+ask = { en = "In the tree of `(2 + 3) * 4`, which operator is at the top?", de = "Welcher Operator steht im Baum von `(2 + 3) * 4` ganz oben?" }
+answer = "*"
+level = 2
+why = { en = "The bracket is calculated first, so it sits deeper.", de = "Die Klammer wird zuerst gerechnet, also sitzt sie tiefer." }
+[[q]]
+kind = "text"
+ask = { en = "Which method only looks at the next token: `peek` or `advance`?", de = "Welche Methode schaut das nächste Token nur an: `peek` oder `advance`?" }
+answer = "peek"
+level = 2
+why = { en = "advance uses the token up.", de = "advance verbraucht das Token." }
+[[q]]
+kind = "text"
+ask = { en = "Which built-in function runs any Python expression from a text and is therefore dangerous?", de = "Welche eingebaute Funktion führt jeden Python-Ausdruck aus einem Text aus und ist deshalb gefährlich?" }
+answer = "eval"
+accept = ["eval()", "exec"]
+level = 2
+why = { en = "Never use it on texts from other people.", de = "Benutze sie nie mit Texten von anderen." }
+[[q]]
+kind = "text"
+ask = { en = "How many `BinOp` nodes does the tree of `1 + 2 + 3` have?", de = "Wie viele `BinOp`-Knoten hat der Baum von `1 + 2 + 3`?" }
+answer = "2"
+level = 2
+why = { en = "One for every operator.", de = "Einen für jeden Operator." }
+[[q]]
+kind = "value"
+code = "2 * (3 + 4) * 5"
+answer = "70"
+why = { en = "The bracket first: 2 * 7 * 5.", de = "Zuerst die Klammer: 2 * 7 * 5." }
+[[q]]
+kind = "value"
+code = "8 - 2 * 3 + 1"
+answer = "3"
+level = 2
+why = { en = "8 - 6 + 1", de = "8 - 6 + 1" }
+[[q]]
+kind = "value"
+code = "2 ** 2 ** 3"
+answer = "256"
+level = 3
+why = { en = "The only operator that starts on the right: 2 ** 8.", de = "Der einzige Operator, der rechts beginnt: 2 ** 8." }
+[[q]]
+kind = "value"
+code = "-3 + 5"
+answer = "2"
+why = { en = "The minus sign belongs to the 3.", de = "Das Minus gehört zur 3." }
+[[q]]
+kind = "value"
+code = "100 / 10 / 5"
+answer = "2.0"
+level = 2
+why = { en = "(100 / 10) / 5", de = "(100 / 10) / 5" }
+[[q]]
+kind = "value"
+code = "import ast\ntype(ast.parse(\"1 + 2\", mode=\"eval\").body).__name__"
+answer = "'BinOp'"
+level = 3
+why = { en = "The whole expression is one operation.", de = "Der ganze Ausdruck ist eine Operation." }
+[[q]]
+kind = "value"
+code = "import ast\nast.parse(\"x\", mode=\"eval\").body.id"
+answer = "'x'"
+level = 3
+why = { en = "A Name node knows its text as id.", de = "Ein Name-Knoten kennt seinen Text als id." }
+[[q]]
+kind = "value"
+code = "import ast\nast.literal_eval(\"{'a': 1}\")[\"a\"]"
+answer = "1"
+level = 2
+why = { en = "literal_eval also reads dictionaries.", de = "literal_eval liest auch Dictionaries." }
+[[q]]
+kind = "value"
+code = "import operator\noperator.mul(3, 4)"
+answer = "12"
+why = { en = "mul is * as a function.", de = "mul ist * als Funktion." }
+[[q]]
+kind = "value"
+code = "{\"+\": 1, \"*\": 2}[\"*\"] > {\"+\": 1, \"*\": 2}[\"+\"]"
+answer = "True"
+level = 2
+why = { en = "Such a table tells a parser which operator is stronger.", de = "So eine Tabelle sagt dem Parser, welcher Operator stärker bindet." }
+[[q]]
+kind = "prints"
+code = "node = (\"*\", 2, (\"+\", 3, 4))\nprint(node[2][0])"
+answer = "+"
+level = 2
+why = { en = "The right side of the tree is the addition.", de = "Die rechte Seite des Baums ist die Addition." }
+[[q]]
+kind = "prints"
+code = "def show(n):\n    if isinstance(n, int):\n        return str(n)\n    return f\"({show(n[1])}{n[0]}{show(n[2])})\"\n\nprint(show((\"+\", 1, (\"*\", 2, 3))))"
+answer = "(1+(2*3))"
+level = 3
+why = { en = "Every node puts brackets around itself.", de = "Jeder Knoten setzt Klammern um sich." }
+[[q]]
+kind = "prints"
+code = "def depth(n):\n    if isinstance(n, int):\n        return 0\n    return 1 + max(depth(n[1]), depth(n[2]))\n\nprint(depth((\"+\", 1, (\"*\", 2, 3))))"
+answer = "2"
+level = 3
+why = { en = "The longer way goes over two nodes.", de = "Der längere Weg führt über zwei Knoten." }
+[[q]]
+kind = "prints"
+code = "stack = []\nfor t in [\"2\", \"3\", \"+\"]:\n    if t == \"+\":\n        stack.append(stack.pop() + stack.pop())\n    else:\n        stack.append(int(t))\nprint(stack)"
+answer = "[5]"
+level = 3
+why = { en = "The plus takes both numbers and puts back the sum.", de = "Das Plus nimmt beide Zahlen und legt die Summe zurück." }
+[[q]]
+kind = "prints"
+code = "match [\"go\", \"north\"]:\n    case [\"go\", where]:\n        print(where)\n    case _:\n        print(\"?\")"
+answer = "north"
+level = 2
+why = { en = "The pattern fits, and where becomes north.", de = "Das Muster passt, und where wird north." }
+[[q]]
+kind = "prints"
+code = "match 7:\n    case int(n) if n > 5:\n        print(\"big\", n)\n    case _:\n        print(\"no\")"
+answer = "big 7"
+level = 3
+why = { en = "The type fits, and the condition as well.", de = "Der Typ passt und die Bedingung auch." }
+[[q]]
+kind = "prints"
+code = "def count(n):\n    if isinstance(n, int):\n        return 1\n    return count(n[0]) + count(n[1])\n\nprint(count(((1, 2), 3)))"
+answer = "3"
+level = 2
+why = { en = "It counts the leaves of the tree.", de = "Gezählt werden die Blätter des Baums." }
+[[q]]
+kind = "error"
+code = "import ast\nast.parse(\"(1 + 2\")"
+answer = "SyntaxError"
+why = { en = "The bracket is never closed.", de = "Die Klammer wird nie geschlossen." }
+[[q]]
+kind = "error"
+code = "eval(\"1 / 0\")"
+answer = "ZeroDivisionError"
+level = 2
+why = { en = "The syntax is fine. The error comes from calculating.", de = "Die Syntax stimmt. Der Fehler entsteht beim Rechnen." }
+[[q]]
+kind = "text"
+ask = { en = "What are the ends of a tree called, for example the plain numbers?", de = "Wie heißen die Enden eines Baums, zum Beispiel die einfachen Zahlen?" }
+answer = "leaves"
+accept = ["leaf", "blätter", "blatt"]
+why = { en = "They have no parts of their own.", de = "Sie haben keine eigenen Teile." }
+[[q]]
+kind = "text"
+ask = { en = "Which operator of `8 - 2 - 1` is calculated last: the first or the second?", de = "Welcher Operator von `8 - 2 - 1` wird zuletzt berechnet: der erste oder der zweite?" }
+answer = "second"
+accept = ["zweite", "der zweite", "the second"]
+why = { en = "So the second one is the root of the tree.", de = "Also ist der zweite die Wurzel des Baums." }

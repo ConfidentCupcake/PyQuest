@@ -1,0 +1,180 @@
+[[q]]
+kind = "text"
+ask = { en = "How many steps does binary search need at most for 1000 sorted elements?", de = "Wie viele Schritte braucht die binäre Suche höchstens bei 1000 sortierten Elementen?" }
+answer = "10"
+why = { en = "2 ** 10 is 1024, so ten halvings are enough.", de = "2 ** 10 ist 1024, zehn Halbierungen reichen also." }
+[[q]]
+kind = "text"
+ask = { en = "An O(n²) program needs 1 second. How many seconds does it need for twice as much data?", de = "Ein O(n²)-Programm braucht 1 Sekunde. Wie viele Sekunden braucht es bei doppelt so vielen Daten?" }
+answer = "4"
+why = { en = "2² is 4.", de = "2² ist 4." }
+[[q]]
+kind = "text"
+ask = { en = "Which one is faster for `x in ...` with a million values: `list` or `set`?", de = "Was ist bei `x in ...` mit einer Million Werten schneller: `list` oder `set`?" }
+answer = "set"
+why = { en = "A set jumps straight to the right place: O(1).", de = "Eine Menge springt direkt an die richtige Stelle: O(1)." }
+[[q]]
+kind = "text"
+ask = { en = "What must a list be before binary search works?", de = "Was muss eine Liste sein, damit die binäre Suche klappt?" }
+options = ["sorted", "short", "unique"]
+answer = "sorted"
+accept = ["sortiert"]
+why = { en = "Otherwise you may throw away the wrong half.", de = "Sonst wirfst du vielleicht die falsche Hälfte weg." }
+[[q]]
+kind = "text"
+ask = { en = "Which sort is faster for 10,000 elements: selection or merge?", de = "Welches Verfahren ist bei 10.000 Elementen schneller: selection oder merge?" }
+answer = "merge"
+accept = ["merge sort"]
+level = 2
+why = { en = "About 130,000 comparisons against 50 million.", de = "Etwa 130.000 Vergleiche gegen 50 Millionen." }
+[[q]]
+kind = "text"
+ask = { en = "Which decorator remembers the results of a function? (from `functools`)", de = "Welcher Dekorator merkt sich die Ergebnisse einer Funktion? (aus `functools`)" }
+answer = "lru_cache"
+accept = ["cache", "@lru_cache", "@cache"]
+level = 2
+why = { en = "Each input is calculated only once.", de = "Jede Eingabe wird nur einmal berechnet." }
+[[q]]
+kind = "text"
+ask = { en = "Is `list.pop(0)` O(1) or O(n)?", de = "Ist `list.pop(0)` O(1) oder O(n)?" }
+answer = "O(n)"
+accept = ["n", "o(n)"]
+level = 2
+why = { en = "All other elements move up by one place.", de = "Alle anderen Elemente rücken eine Stelle nach." }
+[[q]]
+kind = "prints"
+code = "n = 64\nsteps = 0\nwhile n > 1:\n    n //= 2\n    steps += 1\nprint(steps)"
+answer = "6"
+level = 2
+why = { en = "Halving 64 six times gives 1.", de = "64 sechsmal halbiert ergibt 1." }
+[[q]]
+kind = "prints"
+code = "steps = 0\nfor a in range(4):\n    for b in range(a):\n        steps += 1\nprint(steps)"
+answer = "6"
+level = 2
+why = { en = "0 + 1 + 2 + 3", de = "0 + 1 + 2 + 3" }
+[[q]]
+kind = "prints"
+code = "low, high = 0, 6\nmiddle = (low + high) // 2\nlow = middle + 1\nprint((low + high) // 2)"
+answer = "5"
+level = 3
+why = { en = "After looking at 3, the range is 4 to 6.", de = "Nach dem Blick auf die 3 bleibt der Bereich 4 bis 6." }
+[[q]]
+kind = "value"
+code = "from collections import deque\nd = deque([1, 2, 3])\nd.popleft()"
+answer = "1"
+why = { en = "popleft takes the first element, in O(1).", de = "popleft nimmt das erste Element, in O(1)." }
+[[q]]
+kind = "value"
+code = "from bisect import bisect_left\nbisect_left([10, 20, 30], 20)"
+answer = "1"
+why = { en = "The standard library has binary search ready: bisect.", de = "Die Standardbibliothek hat die binäre Suche fertig: bisect." }
+[[q]]
+kind = "value"
+code = "from collections import deque\nlist(deque([1, 2, 3], maxlen=2))"
+answer = "[2, 3]"
+level = 3
+why = { en = "With maxlen, the oldest falls out.", de = "Mit maxlen fällt das Älteste heraus." }
+[[q]]
+kind = "value"
+code = "from bisect import bisect_right\nbisect_right([10, 20, 20, 30], 20)"
+answer = "3"
+level = 3
+why = { en = "The place behind the last 20.", de = "Der Platz hinter der letzten 20." }
+[[q]]
+kind = "value"
+code = "from heapq import nsmallest\nnsmallest(2, [5, 1, 4])"
+answer = "[1, 4]"
+level = 2
+why = { en = "The two smallest, in order.", de = "Die zwei kleinsten, der Reihe nach." }
+[[q]]
+kind = "value"
+code = "(0 + 7) // 2"
+answer = "3"
+why = { en = "This is the middle in a binary search.", de = "Das ist die Mitte bei der binären Suche." }
+[[q]]
+kind = "value"
+code = "len({n % 10 for n in range(100)})"
+answer = "10"
+level = 2
+why = { en = "Only 10 different last digits.", de = "Nur 10 verschiedene letzte Ziffern." }
+[[q]]
+kind = "prints"
+code = "row = [3, 1, 2]\nfor i in range(2):\n    if row[i] > row[i + 1]:\n        row[i], row[i + 1] = row[i + 1], row[i]\nprint(row)"
+answer = "[1, 2, 3]"
+level = 3
+why = { en = "In one round, the largest moves to the end.", de = "In einer Runde wandert das Größte ans Ende." }
+[[q]]
+kind = "prints"
+code = "row = [4, 2, 9]\nsmall = 0\nfor i in range(1, 3):\n    if row[i] < row[small]:\n        small = i\nprint(small)"
+answer = "1"
+level = 2
+why = { en = "It is the place of the smallest value, not the value.", de = "Es ist der Platz des kleinsten Werts, nicht der Wert." }
+[[q]]
+kind = "prints"
+code = "steps = 0\nfor n in [7, 3, 9, 4]:\n    steps += 1\n    if n == 9:\n        break\nprint(steps)"
+answer = "3"
+why = { en = "A linear search looks at one after the other.", de = "Eine lineare Suche schaut eins nach dem anderen an." }
+[[q]]
+kind = "prints"
+code = "steps = 0\nn = 100\nwhile n:\n    n //= 10\n    steps += 1\nprint(steps)"
+answer = "3"
+level = 2
+why = { en = "100, 10, 1, 0: one step for every digit.", de = "100, 10, 1, 0: ein Schritt für jede Ziffer." }
+[[q]]
+kind = "prints"
+code = "a, b = [1, 4], [2, 3]\nout = []\nwhile a and b:\n    out.append((a if a[0] < b[0] else b).pop(0))\nprint(out + a + b)"
+answer = "[1, 2, 3, 4]"
+level = 3
+why = { en = "This is how merge sort puts two sorted lists together.", de = "So fügt Mergesort zwei sortierte Listen zusammen." }
+[[q]]
+kind = "prints"
+code = "from collections import deque\n\nd = deque([1, 2])\nd.appendleft(0)\nd.pop()\nprint(list(d))"
+answer = "[0, 1]"
+level = 2
+why = { en = "0 comes in front, the 2 leaves at the end.", de = "Die 0 kommt nach vorne, die 2 geht hinten weg." }
+[[q]]
+kind = "prints"
+code = "import heapq\n\nh = [5, 2, 8]\nheapq.heapify(h)\nprint(heapq.heappop(h))"
+answer = "2"
+level = 3
+why = { en = "A heap always gives the smallest first.", de = "Ein Heap gibt immer das Kleinste zuerst." }
+[[q]]
+kind = "prints"
+code = "cache = {}\n\ndef f(n):\n    if n not in cache:\n        cache[n] = n * n\n    return cache[n]\n\nf(3)\nf(3)\nprint(len(cache))"
+answer = "1"
+level = 2
+why = { en = "The second call finds the stored result.", de = "Der zweite Aufruf findet das gespeicherte Ergebnis." }
+[[q]]
+kind = "text"
+ask = { en = "Steps of a linear search in 1000 elements, at worst?", de = "Schritte einer linearen Suche in 1000 Elementen, im schlimmsten Fall?" }
+answer = "1000"
+why = { en = "It may have to look at every element.", de = "Sie muss vielleicht jedes Element ansehen." }
+[[q]]
+kind = "text"
+ask = { en = "A loop inside a loop, both over n elements: O(n) or O(n²)?", de = "Eine Schleife in einer Schleife, beide über n Elemente: O(n) oder O(n²)?" }
+answer = "O(n²)"
+accept = ["O(n2)", "O(n^2)", "O(n**2)"]
+why = { en = "n rounds with n steps each.", de = "n Runden mit je n Schritten." }
+[[q]]
+kind = "text"
+ask = { en = "Looking up a key in a dictionary: O(1) or O(n)?", de = "Einen Schlüssel im Dictionary nachschlagen: O(1) oder O(n)?" }
+answer = "O(1)"
+why = { en = "It takes the same time, however large it is.", de = "Es dauert gleich lang, egal wie groß es ist." }
+[[q]]
+kind = "text"
+ask = { en = "Which class from `collections` is fast at both ends?", de = "Welche Klasse aus `collections` ist an beiden Enden schnell?" }
+answer = "deque"
+why = { en = "It is pronounced \"deck\".", de = "Man spricht es \"deck\"." }
+[[q]]
+kind = "text"
+ask = { en = "What should you do before making a program faster: guess or measure?", de = "Was solltest du tun, bevor du ein Programm beschleunigst: raten oder messen?" }
+answer = "measure"
+accept = ["messen"]
+why = { en = "The slow place is often a surprise.", de = "Die langsame Stelle überrascht oft." }
+[[q]]
+kind = "text"
+ask = { en = "Which module measures the time of small pieces of code?", de = "Welches Modul misst die Zeit kleiner Codestücke?" }
+answer = "timeit"
+accept = ["time"]
+why = { en = "It repeats them many times.", de = "Es wiederholt sie viele Male." }

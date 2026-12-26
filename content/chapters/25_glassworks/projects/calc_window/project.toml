@@ -1,0 +1,45 @@
+title = { en = "A calculator with a window", de = "Ein Taschenrechner mit Fenster" }
+
+[task]
+en = """A real calculator, in `main.py`. The class `Calculator(window)` builds it and has:
+
+- `display`: a `Label` that shows the calculation or the result. At the start it is `0`.
+- `buttons`: a dictionary from the text of a key to its `Button`: the digits `0` to `9`, `.`, `+`, `-`, `*`, `/`, `=` and `C`.
+
+What it does:
+
+- The keys are added to the display, `7`, `*`, `6` becomes `7*6`. The first key replaces the `0`.
+- `=` shows the result: `42`. Whole numbers appear without `.0`.
+- `C` clears: `0`.
+- If the calculation makes no sense (`5/0`, `3+*`), the display says `Error`. The next key starts anew.
+
+The function `calculate(text)` does the work **without** a window and returns the text for the display. Your calculator from the clock tower may help, or `eval`, but only if the text consists of nothing but digits and signs.
+
+**Extra:** the keyboard works, too: `bind` the digits, `Return` and `Escape`."""
+de = """Ein echter Taschenrechner, in `main.py`. Die Klasse `Calculator(window)` baut ihn auf und hat:
+
+- `display`: ein `Label`, das die Rechnung oder das Ergebnis zeigt. Am Anfang steht dort `0`.
+- `buttons`: ein Dictionary vom Text einer Taste zu ihrem `Button`: die Ziffern `0` bis `9`, `.`, `+`, `-`, `*`, `/`, `=` und `C`.
+
+Was er tut:
+
+- Die Tasten werden an die Anzeige gehängt, aus `7`, `*`, `6` wird `7*6`. Die erste Taste ersetzt die `0`.
+- `=` zeigt das Ergebnis: `42`. Ganze Zahlen erscheinen ohne `.0`.
+- `C` löscht: `0`.
+- Ergibt die Rechnung keinen Sinn (`5/0`, `3+*`), steht in der Anzeige `Error`. Die nächste Taste fängt neu an.
+
+Die Funktion `calculate(text)` rechnet **ohne** Fenster und gibt den Text für die Anzeige zurück. Dein Rechner aus dem Uhrturm kann helfen, oder `eval`, aber nur, wenn der Text ausschließlich aus Ziffern und Rechenzeichen besteht.
+
+**Extra:** Die Tastatur geht auch: `bind` für Ziffern, `Return` und `Escape`."""
+
+[[hints]]
+en = """Begin with `calculate`. `set(text) <= set("0123456789.+-*/")` tells you whether only allowed signs are in it."""
+de = """Fang mit `calculate` an. `set(text) <= set("0123456789.+-*/")` sagt dir, ob nur erlaubte Zeichen drin sind."""
+
+[[hints]]
+en = "Create the buttons in a loop, with `command=lambda key=key: self.press(key)`."
+de = "Leg die Knöpfe in einer Schleife an, mit `command=lambda key=key: self.press(key)`."
+
+[[hints]]
+en = "`except (SyntaxError, ZeroDivisionError)` catches both kinds of nonsense. `**` is power: decide whether you allow it."
+de = "`except (SyntaxError, ZeroDivisionError)` fängt beide Arten Unsinn. `**` ist hoch: Entscheide, ob du das erlaubst."

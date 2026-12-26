@@ -1,0 +1,210 @@
+[[q]]
+kind = "value"
+code = "\"tea\\n\".strip()"
+answer = "'tea'"
+accept = ["tea"]
+why = { en = "strip removes spaces and line breaks at both ends.", de = "strip entfernt Leerzeichen und Zeilenumbrüche an beiden Enden." }
+[[q]]
+kind = "value"
+code = "len(\"a\\nb\\n\")"
+answer = "4"
+why = { en = "\\n is one character.", de = "\\n ist ein einziges Zeichen." }
+[[q]]
+kind = "value"
+code = "\"a\\nb\\nc\".splitlines()"
+answer = "['a', 'b', 'c']"
+why = { en = "splitlines cuts at line breaks and removes them.", de = "splitlines schneidet an Zeilenumbrüchen und entfernt sie." }
+[[q]]
+kind = "value"
+code = "from pathlib import Path\nPath(\"maps/ulm.txt\").suffix"
+answer = "'.txt'"
+accept = [".txt"]
+why = { en = "The suffix is the ending with its dot.", de = "suffix ist die Endung mit dem Punkt." }
+[[q]]
+kind = "value"
+code = "from pathlib import Path\nPath(\"maps/ulm.txt\").stem"
+answer = "'ulm'"
+accept = ["ulm"]
+why = { en = "The stem is the name without the ending.", de = "stem ist der Name ohne die Endung." }
+[[q]]
+kind = "value"
+code = "import json\njson.loads(\"[1, true, null]\")"
+answer = "[1, True, None]"
+why = { en = "JSON writes true and null, Python True and None.", de = "JSON schreibt true und null, Python True und None." }
+[[q]]
+kind = "type"
+code = "import json\njson.dumps([1, 2])"
+answer = "str"
+level = 2
+why = { en = "dumps makes a text: the s stands for string.", de = "dumps macht einen Text: Das s steht für String." }
+[[q]]
+kind = "value"
+code = "from datetime import date\n(date(2026, 3, 1) - date(2026, 2, 27)).days"
+answer = "2"
+level = 2
+why = { en = "February 2026 has 28 days.", de = "Der Februar 2026 hat 28 Tage." }
+[[q]]
+kind = "value"
+code = "from datetime import date\ndate.fromisoformat(\"2026-11-05\").month"
+answer = "11"
+level = 2
+why = { en = "Year, month, day.", de = "Jahr, Monat, Tag." }
+[[q]]
+kind = "prints"
+code = "try:\n    int(\"x\")\nexcept ValueError:\n    print(\"A\", end=\"\")\nelse:\n    print(\"B\", end=\"\")\nfinally:\n    print(\"C\")"
+answer = "AC"
+level = 3
+why = { en = "else runs only without an error, finally always.", de = "else läuft nur ohne Fehler, finally immer." }
+[[q]]
+kind = "prints"
+code = "try:\n    n = int(\"5\")\nexcept ValueError:\n    n = 0\nelse:\n    n += 1\nprint(n)"
+answer = "6"
+level = 3
+why = { en = "There was no error, so else runs.", de = "Es gab keinen Fehler, also läuft else." }
+[[q]]
+kind = "error"
+code = "open(\"no_such_file.txt\")"
+answer = "FileNotFoundError"
+why = { en = "Reading needs a file that exists.", de = "Zum Lesen muss es die Datei geben." }
+[[q]]
+kind = "error"
+code = "from datetime import date\ndate(2026, 2, 30)"
+answer = "ValueError"
+level = 2
+why = { en = "That day does not exist.", de = "Diesen Tag gibt es nicht." }
+[[q]]
+kind = "text"
+ask = { en = "Which mode of `open()` empties an existing file: `\"r\"`, `\"w\"` or `\"a\"`?", de = "Welcher Modus von `open()` leert eine vorhandene Datei: `\"r\"`, `\"w\"` oder `\"a\"`?" }
+answer = "w"
+accept = ["\"w\"", "'w'"]
+level = 2
+why = { en = "\"a\" adds at the end instead.", de = "\"a\" hängt stattdessen hinten an." }
+[[q]]
+kind = "text"
+ask = { en = "Which type do the values of a CSV row have after reading?", de = "Welchen Typ haben die Werte einer CSV-Zeile nach dem Lesen?" }
+answer = "str"
+level = 2
+why = { en = "Convert numbers yourself with int() or float().", de = "Zahlen wandelst du selbst mit int() oder float() um." }
+[[q]]
+kind = "value"
+code = "\"a;b;c\".split(\";\", 1)"
+answer = "['a', 'b;c']"
+level = 3
+why = { en = "The 1 allows only one cut.", de = "Die 1 erlaubt nur einen Schnitt." }
+[[q]]
+kind = "value"
+code = "\"id=7\".partition(\"=\")[2]"
+answer = "'7'"
+level = 3
+why = { en = "partition gives three parts: before, sign, after.", de = "partition ergibt drei Teile: davor, Zeichen, danach." }
+[[q]]
+kind = "value"
+code = "\"line\\n\".rstrip(\"\\n\") + \"!\""
+answer = "'line!'"
+level = 2
+why = { en = "The line break at the end is removed.", de = "Der Zeilenumbruch am Ende wird entfernt." }
+[[q]]
+kind = "value"
+code = "from pathlib import Path\nPath(\"a/b/c.txt\").parent.name"
+answer = "'b'"
+level = 2
+why = { en = "The parent folder of c.txt is b.", de = "Der Ordner von c.txt ist b." }
+[[q]]
+kind = "value"
+code = "from pathlib import Path\n(Path(\"a\") / \"b.txt\").name"
+answer = "'b.txt'"
+why = { en = "name is the last part.", de = "name ist der letzte Teil." }
+[[q]]
+kind = "value"
+code = "import json\njson.loads('{\"a\": [1, 2]}')[\"a\"][1]"
+answer = "2"
+level = 2
+why = { en = "First the key, then the place.", de = "Erst der Schlüssel, dann der Platz." }
+[[q]]
+kind = "value"
+code = "import json\njson.dumps({\"ok\": True})"
+answer = "'{\"ok\": true}'"
+level = 2
+why = { en = "JSON writes true in small letters.", de = "JSON schreibt true klein." }
+[[q]]
+kind = "value"
+code = "import json\njson.loads(json.dumps({1: \"a\"}))"
+answer = "{'1': 'a'}"
+level = 3
+why = { en = "In JSON, every key becomes text.", de = "In JSON wird jeder Schlüssel zu Text." }
+[[q]]
+kind = "value"
+code = "from datetime import date\ndate(2026, 12, 24).strftime(\"%d.%m.\")"
+answer = "'24.12.'"
+level = 2
+why = { en = "%d is the day, %m the month.", de = "%d ist der Tag, %m der Monat." }
+[[q]]
+kind = "value"
+code = "from datetime import date, timedelta\n(date(2026, 1, 31) + timedelta(days=1)).month"
+answer = "2"
+level = 2
+why = { en = "The day after 31 January is 1 February.", de = "Der Tag nach dem 31. Januar ist der 1. Februar." }
+[[q]]
+kind = "value"
+code = "from datetime import date\ndate(2026, 1, 1).weekday()"
+answer = "3"
+level = 3
+why = { en = "0 is Monday, so 3 is a Thursday.", de = "0 ist Montag, also ist 3 ein Donnerstag." }
+[[q]]
+kind = "type"
+code = "import json\njson.loads(\"2.0\")"
+answer = "float"
+level = 2
+why = { en = "The dot makes it a float.", de = "Der Punkt macht es zum float." }
+[[q]]
+kind = "prints"
+code = "import csv\nrows = list(csv.reader([\"a,b\", \"1,2\"]))\nprint(rows[1][0])"
+answer = "1"
+level = 2
+why = { en = "The second line, first column. It is still text.", de = "Zweite Zeile, erste Spalte. Es ist noch Text." }
+[[q]]
+kind = "prints"
+code = "import csv\nfor row in csv.DictReader([\"name,age\", \"Mia,9\"]):\n    print(row[\"age\"] * 2)"
+answer = "99"
+level = 3
+why = { en = "CSV values are text, so 9 is repeated.", de = "CSV-Werte sind Text, also wird die 9 wiederholt." }
+[[q]]
+kind = "prints"
+code = "def f():\n    try:\n        return \"A\"\n    finally:\n        print(\"B\")\n\nprint(f())"
+answer = "B\nA"
+level = 3
+why = { en = "finally runs even before the return is finished.", de = "finally läuft noch, bevor das return fertig ist." }
+[[q]]
+kind = "prints"
+code = "try:\n    x = [1][5]\nexcept (KeyError, IndexError) as e:\n    print(type(e).__name__)"
+answer = "IndexError"
+level = 2
+why = { en = "Several kinds can be caught in one line.", de = "Mehrere Arten lassen sich in einer Zeile abfangen." }
+[[q]]
+kind = "error"
+code = "import json\njson.loads(\"{'a': 1}\")"
+answer = "JSONDecodeError"
+level = 2
+why = { en = "JSON needs double quotes.", de = "JSON braucht doppelte Anführungszeichen." }
+[[q]]
+kind = "error"
+code = "import nosuchmodule"
+answer = "ModuleNotFoundError"
+why = { en = "There is no module with this name.", de = "Ein Modul mit diesem Namen gibt es nicht." }
+[[q]]
+kind = "text"
+ask = { en = "Which argument of `open()` keeps ä and é readable?", de = "Welches Argument von `open()` hält ä und é lesbar?" }
+answer = "encoding"
+accept = ["encoding=\"utf-8\"", "encoding='utf-8'", "utf-8"]
+why = { en = "open(name, encoding=\"utf-8\")", de = "open(name, encoding=\"utf-8\")" }
+[[q]]
+kind = "text"
+ask = { en = "Which mode of `open()` adds at the end of a file?", de = "Welcher Modus von `open()` hängt hinten an eine Datei an?" }
+answer = "a"
+accept = ["\"a\"", "'a'"]
+why = { en = "a like append.", de = "a wie append." }
+[[q]]
+kind = "text"
+ask = { en = "Which command makes a virtual environment? `python -m ... .venv`", de = "Welcher Befehl legt eine virtuelle Umgebung an? `python -m ... .venv`" }
+answer = "venv"
+why = { en = "Every project gets its own packages.", de = "Jedes Projekt bekommt seine eigenen Pakete." }

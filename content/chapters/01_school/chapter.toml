@@ -1,0 +1,15 @@
+id = "school"
+order = 1
+map = "town"
+title = { en = "School: values and variables", de = "Schule: Werte und Variablen" }
+icon = "Book"
+backdrop = "town"
+boss = "GiantFrog"
+npc = "Woman"
+greeting = { en = "Welcome to PyQuest! Here you write your very first program. Start with the first lesson. The frog boss waits until you are ready.", de = "Willkommen bei PyQuest! Hier schreibst du dein allererstes Programm. Beginne mit der ersten Lektion. Der Froschboss wartet, bis du so weit bist." }
+projects = ["greeting", "birthday"]
+rules = [
+  { en = "Quotes make text: `\"42\"` is a `str`, `42` is an `int`.", de = "Anführungszeichen machen Text: `\"42\"` ist ein `str`, `42` ein `int`." },
+  { en = "`input()` always gives you a `str`.", de = "`input()` liefert immer einen `str`." },
+  { en = "`+` joins texts and adds numbers.", de = "`+` verbindet Texte und addiert Zahlen." },
+]

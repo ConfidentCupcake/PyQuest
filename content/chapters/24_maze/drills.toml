@@ -1,0 +1,235 @@
+[[q]]
+kind = "text"
+ask = { en = "What comes off a stack first?", de = "Was nimmst du zuerst von einem Stapel?" }
+options = ["the newest", "the oldest", "the smallest"]
+answer = "the newest"
+level = 1
+why = { en = "Last in, first out.", de = "Zuletzt hinein, zuerst heraus." }
+
+[[q]]
+kind = "text"
+ask = { en = "Which data structure belongs to `first in, first out`?", de = "Welche Datenstruktur gehört zu `first in, first out`?" }
+options = ["stack", "queue", "tree"]
+answer = "queue"
+level = 1
+why = { en = "Like the line at the bakery.", de = "Wie beim Bäcker." }
+
+[[q]]
+kind = "prints"
+code = "stack = [1, 2, 3]\nstack.pop()\nstack.append(9)\nprint(stack)"
+answer = "[1, 2, 9]"
+level = 1
+why = { en = "The 3 goes, the 9 comes.", de = "Die 3 geht, die 9 kommt." }
+
+[[q]]
+kind = "value"
+code = "stack = ['a', 'b', 'c']\nstack.pop()"
+answer = "'c'"
+level = 1
+why = { en = "`pop` without a number takes the last one.", de = "`pop` ohne Zahl nimmt das letzte." }
+
+[[q]]
+kind = "prints"
+code = "from collections import deque\nline = deque([1, 2, 3])\nprint(line.popleft())"
+answer = "1"
+level = 1
+why = { en = "`popleft` takes the first one.", de = "`popleft` nimmt das erste." }
+
+[[q]]
+kind = "text"
+ask = { en = "Which method takes the first element out of a `deque`?", de = "Welche Methode nimmt das erste Element aus einem `deque`?" }
+answer = "popleft"
+accept = ["popleft()", ".popleft()"]
+level = 1
+why = { en = "It is O(1), however long the queue is.", de = "Sie ist O(1), egal wie lang die Schlange ist." }
+
+[[q]]
+kind = "text"
+ask = { en = "What does the last node of a linked list point to?", de = "Worauf zeigt der letzte Knoten einer verketteten Liste?" }
+answer = "None"
+level = 1
+why = { en = "That is how you see the end.", de = "Daran erkennst du das Ende." }
+
+[[q]]
+kind = "text"
+ask = { en = "What is a node without children called?", de = "Wie heißt ein Knoten ohne Kinder?" }
+answer = "leaf"
+accept = ["blatt", "a leaf", "ein blatt"]
+level = 1
+why = { en = "Root at the top, leaves at the ends.", de = "Oben die Wurzel, an den Enden die Blätter." }
+
+[[q]]
+kind = "text"
+ask = { en = "What do you call the connections between the nodes of a graph?", de = "Wie heißen die Verbindungen zwischen den Knoten eines Graphen?" }
+answer = "edges"
+accept = ["edge", "kanten", "kante"]
+level = 1
+why = { en = "Nodes and edges: that is all a graph has.", de = "Knoten und Kanten: Mehr hat ein Graph nicht." }
+
+[[q]]
+kind = "text"
+ask = { en = "How many ways lead from the root of a tree to one of its nodes?", de = "Wie viele Wege führen von der Wurzel eines Baums zu einem Knoten?" }
+answer = "1"
+accept = ["one", "einer", "ein"]
+level = 1
+why = { en = "Exactly one. Otherwise it is a graph.", de = "Genau einer. Sonst ist es ein Graph." }
+
+[[q]]
+kind = "value"
+code = "roads = {'A': ['B', 'C'], 'B': ['A']}\nlen(roads['A'])"
+answer = "2"
+level = 1
+why = { en = "A has two neighbours.", de = "A hat zwei Nachbarn." }
+
+[[q]]
+kind = "text"
+ask = { en = "Which search always finds the way with the fewest steps?", de = "Welche Suche findet immer den Weg mit den wenigsten Schritten?" }
+options = ["DFS", "BFS"]
+answer = "BFS"
+level = 1
+why = { en = "It spreads like a wave.", de = "Sie breitet sich aus wie eine Welle." }
+
+[[q]]
+kind = "prints"
+code = "from collections import deque\nlast = deque(maxlen=2)\nfor n in range(5):\n    last.append(n)\nprint(list(last))"
+answer = "[3, 4]"
+level = 2
+why = { en = "Only the newest two stay.", de = "Nur die neuesten zwei bleiben." }
+
+[[q]]
+kind = "prints"
+code = "line = [1, 2, 3]\nline.append(line.pop(0))\nprint(line)"
+answer = "[2, 3, 1]"
+level = 2
+why = { en = "The first one goes to the back.", de = "Der erste geht nach hinten." }
+
+[[q]]
+kind = "error"
+code = "stack = []\nstack.pop()"
+answer = "IndexError"
+level = 2
+why = { en = "Nothing is on the stack.", de = "Auf dem Stapel liegt nichts." }
+
+[[q]]
+kind = "error"
+code = "roads = {'A': ['B']}\nroads['B']"
+answer = "KeyError"
+level = 2
+why = { en = "B has no entry of its own.", de = "B hat keinen eigenen Eintrag." }
+
+[[q]]
+kind = "error"
+code = "line = [1, 2]\nline.popleft()"
+answer = "AttributeError"
+level = 2
+why = { en = "Only `deque` has `popleft`.", de = "Nur `deque` hat `popleft`." }
+
+[[q]]
+kind = "text"
+ask = { en = "A depth-first search keeps the open places in a ...", de = "Eine Tiefensuche hält die offenen Orte in ..." }
+options = ["stack", "queue", "heap"]
+answer = "stack"
+level = 2
+why = { en = "The newest place comes next.", de = "Der neueste Ort kommt als nächster dran." }
+
+[[q]]
+kind = "text"
+ask = { en = "Dijkstra keeps the open places in a ...", de = "Dijkstra hält die offenen Orte in ..." }
+options = ["stack", "queue", "heap"]
+answer = "heap"
+level = 2
+why = { en = "It always gives out the nearest one.", de = "Er gibt immer den nächstgelegenen heraus." }
+
+[[q]]
+kind = "value"
+code = "maze = ['S.#', '#.G']\nmaze[1][2]"
+answer = "'G'"
+level = 2
+why = { en = "First the row 1, then the column 2.", de = "Erst Zeile 1, dann Spalte 2." }
+
+[[q]]
+kind = "prints"
+code = "came = {'C': 'B', 'B': 'A', 'A': None}\nplace = 'C'\nwhile place:\n    print(place, end='')\n    place = came[place]"
+answer = "CBA"
+level = 2
+why = { en = "From the goal back to the start.", de = "Vom Ziel zurück zum Start." }
+
+[[q]]
+kind = "prints"
+code = "def depth(node):\n    return 1 + max((depth(c) for c in node), default=0)\nprint(depth([[], [[]]]))"
+answer = "3"
+level = 3
+why = { en = "Root, child, grandchild.", de = "Wurzel, Kind, Enkel." }
+
+[[q]]
+kind = "value"
+code = "import heapq\nheap = [5, 1, 4]\nheapq.heapify(heap)\nheapq.heappop(heap)"
+answer = "1"
+level = 2
+why = { en = "The smallest comes first.", de = "Der kleinste kommt zuerst." }
+
+[[q]]
+kind = "text"
+ask = { en = "What do you need in a graph with circles so that the search ends?", de = "Was brauchst du in einem Graphen mit Kreisen, damit die Suche endet?" }
+options = ["seen", "sorted", "reversed"]
+answer = "seen"
+level = 2
+why = { en = "Otherwise you walk in circles for ever.", de = "Sonst läufst du ewig im Kreis." }
+
+[[q]]
+kind = "prints"
+code = "first = [1]\nsecond = first\nsecond.append(2)\nthird = first + [3]\nprint(first, third)"
+answer = "[1, 2] [1, 2, 3]"
+level = 3
+why = { en = "`append` changes the shared list, `+` makes a new one.", de = "`append` ändert die gemeinsame Liste, `+` macht eine neue." }
+
+[[q]]
+kind = "prints"
+code = "todo, seen = ['A'], ['A']\nroads = {'A': ['B', 'C'], 'B': [], 'C': []}\nwhile todo:\n    place = todo.pop()\n    print(place, end='')\n    for other in roads[place]:\n        if other not in seen:\n            seen.append(other)\n            todo.append(other)"
+answer = "ACB"
+level = 3
+why = { en = "A stack takes C first, because it came last.", de = "Ein Stapel nimmt zuerst C, weil es zuletzt kam." }
+
+[[q]]
+kind = "prints"
+code = "todo, seen = ['A'], ['A']\nroads = {'A': ['B', 'C'], 'B': [], 'C': []}\nwhile todo:\n    place = todo.pop(0)\n    print(place, end='')\n    for other in roads[place]:\n        if other not in seen:\n            seen.append(other)\n            todo.append(other)"
+answer = "ABC"
+level = 3
+why = { en = "With `pop(0)` it is a queue: B came first.", de = "Mit `pop(0)` ist es eine Warteschlange: B kam zuerst." }
+
+[[q]]
+kind = "text"
+ask = { en = "About how many steps does a balanced search tree need for one million values?", de = "Etwa wie viele Schritte braucht ein ausgeglichener Suchbaum bei einer Million Werten?" }
+options = ["20", "1000", "500000"]
+answer = "20"
+level = 3
+why = { en = "2 ** 20 is a little more than a million.", de = "2 ** 20 ist etwas mehr als eine Million." }
+
+[[q]]
+kind = "error"
+code = "def size(node):\n    return 1 + size(node)\nsize([])"
+answer = "RecursionError"
+level = 3
+why = { en = "There is no simplest case.", de = "Es gibt keinen einfachsten Fall." }
+
+[[q]]
+kind = "prints"
+code = "import heapq\nheap = []\nfor pair in [(7, 'x'), (2, 'z'), (2, 'y')]:\n    heapq.heappush(heap, pair)\nprint(heapq.heappop(heap)[1])"
+answer = "y"
+level = 3
+why = { en = "Two equal numbers: then the letter decides.", de = "Zwei gleiche Zahlen: Dann entscheidet der Buchstabe." }
+
+[[q]]
+kind = "value"
+code = "graph = {'A': {'B': 4}, 'B': {'C': 3}}\ngraph['A']['B'] + graph['B']['C']"
+answer = "7"
+level = 1
+why = { en = "4 + 3: the length of the way.", de = "4 + 3: die Länge des Weges." }
+
+[[q]]
+kind = "text"
+ask = { en = "Your program shows the pages you visited last, newest first. What do you use?", de = "Dein Programm zeigt die zuletzt besuchten Seiten, die neueste zuerst. Was nimmst du?" }
+options = ["stack", "queue", "tree"]
+answer = "stack"
+level = 1
+why = { en = "The newest on top.", de = "Das Neueste liegt oben." }

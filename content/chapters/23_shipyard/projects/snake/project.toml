@@ -1,0 +1,24 @@
+title = { en = "The brain of Snake", de = "Das Gehirn von Snake" }
+optional = true
+
+[task]
+en = """Snake without a window: only the rules. A good game keeps them apart from the drawing. Write a class `Snake(width, height)`:
+
+- `body`: a list of fields `(x, y)`, the head first. It starts as `[(2, 0), (1, 0), (0, 0)]` and looks to the right
+- `turn(dx, dy)`: changes the direction, but never straight back
+- `step(food)`: one move. If the new head is on `food`, the snake grows and `True` comes back, otherwise `False`
+- `dead`: becomes True when the head hits a wall or the body. The end of the tail moves away in the same step, so that field is free"""
+de = """Snake ohne Fenster: nur die Regeln. Ein gutes Spiel trennt sie vom Zeichnen. Schreib eine Klasse `Snake(width, height)`:
+
+- `body`: eine Liste aus Feldern `(x, y)`, der Kopf zuerst. Sie beginnt als `[(2, 0), (1, 0), (0, 0)]` und schaut nach rechts
+- `turn(dx, dy)`: ändert die Richtung, aber nie direkt zurück
+- `step(food)`: ein Zug. Liegt der neue Kopf auf `food`, wächst die Schlange, und `True` kommt zurück, sonst `False`
+- `dead`: wird True, wenn der Kopf eine Wand oder den Körper trifft. Das Ende des Schwanzes rückt im selben Zug weiter, dieses Feld ist also frei"""
+
+[[hints]]
+en = "Put the new head at the front, and take away the last field if nothing was eaten."
+de = "Setz den neuen Kopf nach vorn und nimm das letzte Feld weg, wenn nichts gefressen wurde."
+
+[[hints]]
+en = "Remove the tail first, then check whether the head hits the body."
+de = "Entferne zuerst den Schwanz und prüfe dann, ob der Kopf den Körper trifft."

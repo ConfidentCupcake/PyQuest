@@ -1,0 +1,36 @@
+title = { en = "Greeting card", de = "Grußkarte" }
+[task]
+en = """Write a program that prints a greeting card.
+
+- Ask for a **name**, then for an **age** (in this order).
+- Print the name and the age **next year**.
+- Put a line of `*` above and below, so the card has at least three lines.
+
+It could look like this:
+
+`***************`
+`Happy birthday Mia!`
+`Next year: 13`
+`***************`
+
+**Extra:** the frame is exactly as wide as the longest line."""
+de = """Schreib ein Programm, das eine Grußkarte ausgibt.
+
+- Frage nach einem **Namen**, dann nach dem **Alter** (in dieser Reihenfolge).
+- Gib den Namen und das Alter **im nächsten Jahr** aus.
+- Setze oben und unten eine Zeile aus `*`, sodass die Karte mindestens drei Zeilen hat.
+
+So könnte es aussehen:
+
+`***************`
+`Alles Gute, Mia!`
+`Nächstes Jahr: 13`
+`***************`
+
+**Extra:** Der Rahmen ist genau so breit wie die längste Zeile."""
+[[hints]]
+en = "`age = int(input(\"Age? \"))` gives you a number, so `age + 1` works."
+de = "`age = int(input(\"Alter? \"))` gibt dir eine Zahl, dann klappt `age + 1`."
+[[hints]]
+en = "For the extra goal: store the line in a variable first, then print `\"*\" * len(line)`."
+de = "Für das Extra: Speichere die Zeile zuerst in einer Variablen und gib dann `\"*\" * len(line)` aus."

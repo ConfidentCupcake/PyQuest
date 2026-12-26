@@ -1,0 +1,99 @@
+[[lines]]
+code = "import keyword\nkinds = []\nfor word in [\"if\", \"x\"]:\n    if keyword.iskeyword(word):\n        kinds.append(\"keyword\")\n    else:\n        kinds.append(\"plain\")\nprint(kinds)"
+output = "['keyword', 'plain']"
+rules = [
+  { en = "Every word gets exactly one kind.", de = "Jedes Wort bekommt genau eine Art." },
+]
+[[trace]]
+code = "line = \"def light():\"\nstart = line.find(\"light\")\nend = start + len(\"light\")\nword = line[start:end]\nrest = line[end:]\nprint(start, end, rest)"
+rules = [
+  { en = "Columns count from 0, and the end is not included.", de = "Spalten zählen ab 0, und das Ende ist nicht dabei." },
+]
+[[bug]]
+title = { en = "The light goes out", de = "Das Licht geht aus" }
+task = { en = "The program collects tokens and should print `['print', '(', '1']`, although the bracket is still open. It crashes instead.", de = "Das Programm sammelt Tokens und soll `['print', '(', '1']` ausgeben, obwohl die Klammer noch offen ist. Stattdessen stürzt es ab." }
+hint = { en = "Which error do you see in the last line? Where must the `try` be, so that the tokens found before are kept?", de = "Welchen Fehler siehst du in der letzten Zeile? Wo muss das `try` stehen, damit die vorher gefundenen Tokens bleiben?" }
+code = "import io\nimport tokenize\n\nfound = []\nfor token in tokenize.generate_tokens(io.StringIO(\"print(1\").readline):\n    if token.string.strip():\n        found.append(token.string)\nprint(found)\n"
+fixed = "import io\nimport tokenize\n\nfound = []\ntry:\n    for token in tokenize.generate_tokens(io.StringIO(\"print(1\").readline):\n        if token.string.strip():\n            found.append(token.string)\nexcept tokenize.TokenError:\n    pass\nprint(found)\n"
+expect = "['print', '(', '1']"
+
+# --- Error Trainer ---
+[[errors]]
+code = "COLORS = {\"number\": \"orange\"}\nkind = \"comment\"\nprint(COLORS[kind])"
+fixes = [
+  "print(COLORS.get(kind, \"white\"))",
+  "print(COLORS.kind)",
+  "print(COLORS[comment])",
+]
+output = "white"
+why = { en = "No colour is planned for comments. `get` provides one for everything unknown.", de = "Für Kommentare ist keine Farbe vorgesehen. `get` liefert eine für alles Unbekannte." }
+[[errors]]
+code = "import ast\ncode = \"x = (1 + 2\"\ntree = ast.parse(code)\nprint(len(tree.body))"
+at = 2
+fixes = [
+  "code = \"x = (1 + 2)\"",
+  "code = \"x = 1 + 2)\"",
+  "code = \"x = \"",
+]
+output = "1"
+why = { en = "Python cannot read half a program. An editor has to expect that all the time.", de = "Ein halbes Programm kann Python nicht lesen. Ein Editor muss immer damit rechnen." }
+[[errors]]
+code = "line = \"x = 5\"\nstart = line.index(\"#\")\nprint(start)"
+fixes = [
+  "start = line.find(\"#\")",
+  "start = line.index(\"#\", 0)",
+  "start = line[\"#\"]",
+]
+output = "-1"
+why = { en = "`index` raises an error when nothing is found. `find` returns -1.", de = "`index` löst einen Fehler aus, wenn nichts gefunden wird. `find` gibt -1 zurück." }
+
+# --- paint ---
+[[paint]]
+code = "def greet(name):\n    # say hello\n    text = \"Hi \" + name\n    return text"
+rules = [
+  { en = "Python's own words are keywords: `if`, `def`, `return` ...", de = "Pythons eigene Wörter sind Schlüsselwörter: `if`, `def`, `return` ..." },
+  { en = "A name with brackets behind it is a function here.", de = "Ein Name mit Klammern dahinter ist hier eine Funktion." },
+  { en = "Everything in quotes is text, even `\"42\"`.", de = "Alles in Anführungszeichen ist Text, auch `\"42\"`." },
+]
+
+[[paint]]
+code = "count = 0\nwhile count < 3:\n    print(\"tick\")\n    count += 1  # next"
+
+[[paint]]
+code = "numbers = [4, 8]\nif len(numbers) > 1:\n    big = max(numbers)\nelse:\n    big = None  # \"4\""
+
+[[paint]]
+code = "for sign in \"+-\":\n    total = int(\"7\") * 2\n    show(total, sign)"
+
+# --- trace ---
+[[trace]]
+code = "colors = {\"if\": \"red\", \"x\": \"white\"}\nline = \"if x\"\nparts = []\nfor word in line.split():\n    parts.append(colors[word][0])\nresult = \"\".join(parts)\nprint(result)"
+
+[[trace]]
+code = "text = \"a = 1\\nbc = 2\"\nplace = text.index(\"bc\")\nrow = text[:place].count(\"\\n\")\nstart = text.rfind(\"\\n\", 0, place) + 1\ncolumn = place - start\nprint(row, column)"
+
+# --- lines ---
+[[lines]]
+code = "def paint(word, color):\n    codes = {\"red\": 31, \"green\": 32}\n    return f\"<{codes[color]}>{word}<0>\"\nprint(paint(\"if\", \"red\"))"
+output = "<31>if<0>"
+
+[[lines]]
+code = "line = \"x = 1  # one\"\nif \"#\" in line:\n    code, comment = line.split(\"#\")\n    print(\"comment:\", comment.strip())\nelse:\n    code = line\nprint(\"code:\", code.strip())"
+output = "comment: one\ncode: x = 1"
+
+# --- bug ---
+[[bug]]
+title = { en = "Half a word", de = "Ein halbes Wort" }
+task = { en = "Only the whole word `if` should be painted. The program should print `life [if] gift`.", de = "Nur das ganze Wort `if` soll angemalt werden. Das Programm soll `life [if] gift` ausgeben." }
+hint = { en = "Where does a word begin and end? Look for `\\b`.", de = "Wo beginnt und endet ein Wort? Denk an `\\b`." }
+code = "import re\n\nprint(re.sub(r\"if\", \"[if]\", \"life if gift\"))\n"
+fixed = "import re\n\nprint(re.sub(r\"\\bif\\b\", \"[if]\", \"life if gift\"))\n"
+expect = "life [if] gift"
+
+[[bug]]
+title = { en = "The shifted light", de = "Das verschobene Licht" }
+task = { en = "The word begins at column 4. The program should print `light`.", de = "Das Wort beginnt in Spalte 4. Das Programm soll `light` ausgeben." }
+hint = { en = "The second number of a slice is a position, not a length.", de = "Die zweite Zahl eines Slice ist eine Position, keine Länge." }
+code = "line = \"def light():\"\nstart, length = 4, 5\nprint(line[start:length])\n"
+fixed = "line = \"def light():\"\nstart, length = 4, 5\nprint(line[start:start + length])\n"
+expect = "light"

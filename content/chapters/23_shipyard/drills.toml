@@ -1,0 +1,188 @@
+[[q]]
+kind = "text"
+ask = { en = "What is `dt`?", de = "Was ist `dt`?" }
+options = ["seconds since the last frame", "number of frames"]
+answer = "seconds since the last frame"
+accept = ["seconds", "time", "zeit", "sekunden"]
+why = { en = "Speed times dt is the way in this frame.", de = "Geschwindigkeit mal dt ist der Weg in diesem Bild." }
+[[q]]
+kind = "text"
+ask = { en = "A boat moves 120 pixels per second. How many in one frame at 60 FPS?", de = "Ein Boot fährt 120 Pixel pro Sekunde. Wie viele in einem Bild bei 60 FPS?" }
+answer = "2"
+accept = ["2.0"]
+why = { en = "120 * 1/60", de = "120 * 1/60" }
+[[q]]
+kind = "text"
+ask = { en = "Which method tells whether two `Rect`s overlap?", de = "Welche Methode verrät, ob sich zwei `Rect`s überlappen?" }
+answer = "colliderect"
+accept = ["colliderect()"]
+why = { en = "a.colliderect(b)", de = "a.colliderect(b)" }
+[[q]]
+kind = "text"
+ask = { en = "Where do you load pictures: once at the start, or in every frame?", de = "Wann lädst du Bilder: einmal am Anfang oder in jedem Bild?" }
+options = ["once", "every frame"]
+answer = "once"
+accept = ["einmal", "am anfang", "start"]
+level = 2
+why = { en = "Reading a file 60 times per second makes the game slow.", de = "Eine Datei 60-mal pro Sekunde zu lesen, macht das Spiel langsam." }
+[[q]]
+kind = "text"
+ask = { en = "Which call shows the finished picture? `pygame.display. ...`", de = "Welcher Aufruf zeigt das fertige Bild? `pygame.display. ...`" }
+answer = "flip"
+accept = ["flip()", "update", "update()", "pygame.display.flip()"]
+level = 2
+why = { en = "Until then, everything is drawn invisibly.", de = "Bis dahin wird alles unsichtbar gezeichnet." }
+[[q]]
+kind = "text"
+ask = { en = "Which licence means \"free for everything\"?", de = "Welche Lizenz bedeutet \"frei für alles\"?" }
+answer = "CC0"
+level = 2
+why = { en = "The makers give up their rights. The packs of this game are CC0 too.", de = "Die Urheber verzichten auf ihre Rechte. Auch die Pakete dieses Spiels sind CC0." }
+[[q]]
+kind = "value"
+code = "import pygame\npygame.Rect(10, 20, 30, 40).right"
+answer = "40"
+why = { en = "left + width: 10 + 30", de = "left + Breite: 10 + 30" }
+[[q]]
+kind = "value"
+code = "import pygame\npygame.Rect(10, 20, 30, 40).bottom"
+answer = "60"
+why = { en = "top + height: 20 + 40", de = "top + Höhe: 20 + 40" }
+[[q]]
+kind = "value"
+code = "import pygame\nbool(pygame.Rect(0, 0, 10, 10).colliderect((10, 0, 5, 5)))"
+answer = "False"
+level = 2
+why = { en = "They only touch. The right edge is not part of the rectangle.", de = "Sie berühren sich nur. Der rechte Rand gehört nicht mehr dazu." }
+[[q]]
+kind = "value"
+code = "max(0, min(640, 700))"
+answer = "640"
+why = { en = "This keeps a number between 0 and 640.", de = "So bleibt eine Zahl zwischen 0 und 640." }
+[[q]]
+kind = "prints"
+code = "x, speed = 0, 100\nfor _ in range(4):\n    x += speed * 0.25\nprint(x)"
+answer = "100.0"
+level = 2
+why = { en = "Four frames of a quarter second: one second.", de = "Vier Bilder zu je einer Viertelsekunde: eine Sekunde." }
+[[q]]
+kind = "prints"
+code = "speed = 5\nx = 98\nx += speed\nif x > 100:\n    x = 100\n    speed = -speed\nprint(x, speed)"
+answer = "100 -5"
+level = 3
+why = { en = "The ball reaches the wall and turns around.", de = "Der Ball erreicht die Wand und kehrt um." }
+[[q]]
+kind = "value"
+code = "import pygame\npygame.Rect(0, 0, 10, 20).center"
+answer = "(5, 10)"
+why = { en = "Half of the width and half of the height.", de = "Die halbe Breite und die halbe Höhe." }
+[[q]]
+kind = "value"
+code = "import pygame\npygame.Rect(5, 5, 10, 10).collidepoint(15, 10)"
+answer = "False"
+level = 3
+why = { en = "The right edge does not belong to the rectangle.", de = "Der rechte Rand gehört nicht zum Rechteck." }
+[[q]]
+kind = "value"
+code = "import pygame\ntuple(pygame.Rect(0, 0, 10, 10).move(5, 0))"
+answer = "(5, 0, 10, 10)"
+level = 2
+why = { en = "move makes a new rectangle at another place.", de = "move macht ein neues Rechteck an einer anderen Stelle." }
+[[q]]
+kind = "value"
+code = "import pygame\npygame.Vector2(3, 4).length()"
+answer = "5.0"
+level = 2
+why = { en = "3, 4, 5: the famous triangle.", de = "3, 4, 5: das berühmte Dreieck." }
+[[q]]
+kind = "value"
+code = "import pygame\npygame.Rect(0, 0, 10, 10).inflate(4, 4).x"
+answer = "-2"
+level = 3
+why = { en = "It grows on both sides, 2 on each.", de = "Es wächst auf beiden Seiten, je 2." }
+[[q]]
+kind = "value"
+code = "(7 + 1) % 8"
+answer = "0"
+why = { en = "After the last picture of 8, the animation begins again.", de = "Nach dem letzten von 8 Bildern beginnt die Animation neu." }
+[[q]]
+kind = "value"
+code = "1000 // 60"
+answer = "16"
+level = 2
+why = { en = "A frame at 60 FPS lasts about this many milliseconds.", de = "So viele Millisekunden dauert ein Bild bei 60 FPS ungefähr." }
+[[q]]
+kind = "value"
+code = "300 * 0.5"
+answer = "150.0"
+why = { en = "Speed times time is the distance.", de = "Geschwindigkeit mal Zeit ist der Weg." }
+[[q]]
+kind = "prints"
+code = "y, speed = 0, 0\nfor _ in range(3):\n    speed += 2\n    y += speed\nprint(y)"
+answer = "12"
+level = 3
+why = { en = "2 + 4 + 6: gravity makes it faster and faster.", de = "2 + 4 + 6: Die Schwerkraft macht es immer schneller." }
+[[q]]
+kind = "prints"
+code = "x, dx = 9, 2\nx += dx\nif x > 10:\n    dx = -dx\nx += dx\nprint(x)"
+answer = "9"
+level = 2
+why = { en = "At 11 it turns around and goes back to 9.", de = "Bei 11 dreht es um und geht zurück auf 9." }
+[[q]]
+kind = "prints"
+code = "state = \"title\"\nfor key in [\"enter\", \"hit\"]:\n    if state == \"title\" and key == \"enter\":\n        state = \"game\"\n    elif state == \"game\" and key == \"hit\":\n        state = \"over\"\nprint(state)"
+answer = "over"
+level = 2
+why = { en = "Title, game, over: one step for each event.", de = "Titel, Spiel, vorbei: ein Schritt je Ereignis." }
+[[q]]
+kind = "prints"
+code = "enemies = [3, 0, 5]\nenemies = [e for e in enemies if e > 0]\nprint(len(enemies))"
+answer = "2"
+level = 2
+why = { en = "Build a new list instead of deleting in the loop.", de = "Baue eine neue Liste, statt in der Schleife zu löschen." }
+[[q]]
+kind = "prints"
+code = "timer = 0\nshots = 0\nfor _ in range(10):\n    timer += 0.25\n    if timer >= 1:\n        timer -= 1\n        shots += 1\nprint(shots)"
+answer = "2"
+level = 3
+why = { en = "2.5 seconds have passed, so 2 shots.", de = "2.5 Sekunden sind vergangen, also 2 Schüsse." }
+[[q]]
+kind = "prints"
+code = "frames = [\"a\", \"b\", \"c\"]\ntime = 1.5\nprint(frames[int(time * 2) % len(frames)])"
+answer = "a"
+level = 3
+why = { en = "3 pictures later the row starts again: 3 % 3 is 0.", de = "Nach 3 Bildern beginnt die Reihe neu: 3 % 3 ist 0." }
+[[q]]
+kind = "type"
+code = "import pygame\npygame.Vector2(1, 2).x"
+answer = "float"
+level = 2
+why = { en = "Vector2 always calculates with floats.", de = "Vector2 rechnet immer mit floats." }
+[[q]]
+kind = "error"
+code = "import pygame\npygame.image.load(\"no_ship.png\")"
+answer = "FileNotFoundError"
+level = 2
+why = { en = "The picture is not there.", de = "Das Bild ist nicht da." }
+[[q]]
+kind = "error"
+code = "position = (1, 2)\nposition.x"
+answer = "AttributeError"
+level = 2
+why = { en = "A tuple has places, no x. Vector2 has one.", de = "Ein Tupel hat Plätze, kein x. Vector2 hat eins." }
+[[q]]
+kind = "text"
+ask = { en = "What do you call 60 pictures per second in short? 60 ...", de = "Wie kürzt man 60 Bilder pro Sekunde ab? 60 ..." }
+answer = "FPS"
+why = { en = "Frames per second.", de = "Frames per second." }
+[[q]]
+kind = "text"
+ask = { en = "Events, update and then? The third step of the game loop.", de = "Ereignisse, Bewegen und dann? Der dritte Schritt der Spielschleife." }
+answer = "draw"
+accept = ["zeichnen", "drawing"]
+why = { en = "First everything moves, then it is drawn.", de = "Erst bewegt sich alles, dann wird gezeichnet." }
+[[q]]
+kind = "text"
+ask = { en = "Which tool makes a program out of your game that runs without Python?", de = "Welches Werkzeug macht aus deinem Spiel ein Programm, das ohne Python läuft?" }
+answer = "PyInstaller"
+why = { en = "It packs Python in as well.", de = "Es packt Python mit ein." }

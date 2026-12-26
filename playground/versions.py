@@ -1,4 +1,4 @@
-import sys
+﻿import sys
 from importlib.metadata import version
 
 import pygame

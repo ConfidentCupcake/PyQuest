@@ -1,0 +1,36 @@
+title = { en = "Your own editor", de = "Dein eigener Editor" }
+optional = true
+
+[task]
+en = """A small text editor. The class `Notepad(window)` in `main.py` has a `tk.Text` called `text` and these methods, which do **not** open any dialog themselves:
+
+- `save(path)` writes the text into the file, as UTF-8. The line break that `Text` adds at the end must not be in it.
+- `load(path)` replaces the text with the content of the file.
+- `count()` returns `(lines, words, letters)`. An empty text is `(0, 0, 0)`.
+- The attribute `changed` is `True` as soon as the text differs from the last saved or loaded one.
+
+Then add a menu **File** with Open, Save and Quit that asks for the path with `filedialog` and calls your methods.
+
+**Extra:** `replace(old, new)` replaces every occurrence and returns how many there were."""
+de = """Ein kleiner Texteditor. Die Klasse `Notepad(window)` in `main.py` hat ein `tk.Text` namens `text` und diese Methoden, die selbst **keinen** Dialog öffnen:
+
+- `save(path)` schreibt den Text als UTF-8 in die Datei. Der Zeilenumbruch, den `Text` am Ende anhängt, darf nicht darin stehen.
+- `load(path)` ersetzt den Text durch den Inhalt der Datei.
+- `count()` gibt `(zeilen, wörter, buchstaben)` zurück. Ein leerer Text ergibt `(0, 0, 0)`.
+- Das Attribut `changed` ist `True`, sobald sich der Text vom zuletzt gespeicherten oder geladenen unterscheidet.
+
+Bau dann ein Menü **File** mit Open, Save und Quit, das mit `filedialog` nach dem Pfad fragt und deine Methoden aufruft.
+
+**Extra:** `replace(old, new)` ersetzt jedes Vorkommen und gibt zurück, wie viele es waren."""
+
+[[hints]]
+en = """`self.text.get("1.0", "end-1c")` is the whole text without the extra line break."""
+de = """`self.text.get("1.0", "end-1c")` ist der ganze Text ohne den zusätzlichen Umbruch."""
+
+[[hints]]
+en = "Remember the saved text in `self.saved`. With `@property`, `changed` can compare each time anew."
+de = "Merk dir den gespeicherten Text in `self.saved`. Mit `@property` kann `changed` jedes Mal neu vergleichen."
+
+[[hints]]
+en = "Ask `if path:` after the dialog, because of Cancel."
+de = "Frag nach dem Dialog `if path:`, wegen Abbrechen."

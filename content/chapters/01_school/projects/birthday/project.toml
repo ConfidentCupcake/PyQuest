@@ -1,0 +1,24 @@
+title = { en = "The birthday card", de = "Die Geburtstagskarte" }
+optional = true
+
+[task]
+en = """The program asks for a name and then for an age. For `Mia` and `9` it prints exactly:
+
+```
+Hip Hip Hip Mia
+Next year you will be 10
+```"""
+de = """Das Programm fragt nach einem Namen und dann nach einem Alter. Bei `Mia` und `9` gibt es genau das hier aus:
+
+```
+Hip Hip Hip Mia
+Next year you will be 10
+```"""
+
+[[hints]]
+en = "`input()` gives a text. `int()` makes a number of it."
+de = "`input()` liefert einen Text. `int()` macht daraus eine Zahl."
+
+[[hints]]
+en = "A text times 3 repeats itself: `\"Hip \" * 3`."
+de = "Ein Text mal 3 wiederholt sich: `\"Hip \" * 3`."

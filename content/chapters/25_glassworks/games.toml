@@ -1,0 +1,138 @@
+# --- window ---
+[[window]]
+title = { en = "Login", de = "Anmeldung" }
+widgets = [
+  { kind = "Label", name = "title", text = "Login", at = [0, 0, 3] },
+  { kind = "Label", name = "name", text = "Name", at = [1, 0, 1] },
+  { kind = "Entry", name = "name_field", text = "Mia", at = [1, 1, 2] },
+  { kind = "Button", name = "ok", text = "OK", at = [2, 1, 1] },
+]
+rules = [
+  { en = "On the left is the model, on the right your window. Move each part to its place.", de = "Links ist das Vorbild, rechts dein Fenster. Schieb jedes Teil an seinen Platz." },
+  { en = "Tab: next part. Arrow keys: move. Space: wider (`columnspan`).", de = "Tab: nächstes Teil. Pfeiltasten: verschieben. Leertaste: breiter (`columnspan`)." },
+  { en = "Below you see the line of Python that belongs to it.", de = "Darunter steht die passende Zeile Python." },
+]
+
+[[window]]
+title = { en = "Traffic light", de = "Ampel" }
+widgets = [
+  { kind = "Label", name = "red", text = "red", at = [0, 1, 1] },
+  { kind = "Label", name = "yellow", text = "yellow", at = [1, 1, 1] },
+  { kind = "Label", name = "green", text = "green", at = [2, 1, 1] },
+  { kind = "Button", name = "back", text = "<", at = [3, 0, 1] },
+  { kind = "Button", name = "go", text = ">", at = [3, 2, 1] },
+]
+
+[[window]]
+title = { en = "Notes", de = "Notizen" }
+widgets = [
+  { kind = "Button", name = "new", text = "New", at = [0, 0, 1] },
+  { kind = "Button", name = "load", text = "Open", at = [0, 1, 1] },
+  { kind = "Button", name = "save", text = "Save", at = [0, 2, 1] },
+  { kind = "Text", name = "text", text = "Dear diary ...", at = [1, 0, 3] },
+  { kind = "Label", name = "info", text = "14 letters", at = [5, 2, 1] },
+]
+
+[[window]]
+title = { en = "Money", de = "Geld" }
+widgets = [
+  { kind = "Label", name = "l1", text = "Euro", at = [0, 0, 1] },
+  { kind = "Label", name = "l2", text = "Dollar", at = [0, 2, 1] },
+  { kind = "Entry", name = "euro", text = "10", at = [1, 0, 1] },
+  { kind = "Button", name = "go", text = "->", at = [1, 1, 1] },
+  { kind = "Entry", name = "dollar", text = "11.7", at = [1, 2, 1] },
+  { kind = "Button", name = "quit", text = "Quit", at = [3, 0, 3] },
+]
+
+[[window]]
+title = { en = "Quiz", de = "Quiz" }
+widgets = [
+  { kind = "Label", name = "question", text = "What is 7 * 8?", at = [0, 0, 3] },
+  { kind = "Button", name = "a", text = "54", at = [2, 0, 1] },
+  { kind = "Button", name = "b", text = "56", at = [2, 1, 1] },
+  { kind = "Button", name = "c", text = "63", at = [2, 2, 1] },
+  { kind = "Label", name = "points", text = "3 points", at = [4, 1, 2] },
+]
+
+[[window]]
+title = { en = "Calculator", de = "Taschenrechner" }
+widgets = [
+  { kind = "Entry", name = "display", text = "12 + 30", at = [0, 0, 3] },
+  { kind = "Button", name = "seven", text = "7", at = [1, 0, 1] },
+  { kind = "Button", name = "eight", text = "8", at = [1, 1, 1] },
+  { kind = "Button", name = "nine", text = "9", at = [1, 2, 1] },
+  { kind = "Button", name = "zero", text = "0", at = [2, 0, 2] },
+  { kind = "Button", name = "equals", text = "=", at = [2, 2, 1] },
+]
+
+[[window]]
+title = { en = "Search", de = "Suche" }
+widgets = [
+  { kind = "Entry", name = "word", text = "python", at = [0, 0, 2] },
+  { kind = "Button", name = "search", text = "Search", at = [0, 2, 1] },
+  { kind = "Label", name = "first", text = "1. Snakes", at = [1, 0, 3] },
+  { kind = "Label", name = "second", text = "2. Programs", at = [2, 0, 3] },
+  { kind = "Button", name = "more", text = "More", at = [4, 1, 1] },
+]
+
+# --- trace ---
+[[trace]]
+code = "clicks = 0\ndef click():\n    return clicks + 1\nclicks = click()\nclicks = click()\ntext = f\"{clicks} clicks\"\nprint(text)"
+rules = [
+  { en = "Two clicks on a button, step by step.", de = "Zwei Klicks auf einen Knopf, Schritt für Schritt." },
+]
+
+[[trace]]
+code = "keys = \"789456\"\nnumber = keys.index(\"5\")\nrow = number // 3\ncolumn = number % 3\nprint(row, column)"
+
+[[trace]]
+code = "typed = \" 12 \"\nclean = typed.strip()\nif clean.isdigit():\n    result = int(clean) * 2\nelse:\n    result = \"?\"\nprint(result)"
+
+# --- lines ---
+[[lines]]
+code = "import tkinter as tk\nwindow = tk.Tk()\nlabel = tk.Label(window, text=\"0\")\ndef click():\n    label[\"text\"] += \"!\"\nbutton = tk.Button(window, command=click)\nbutton.invoke()\nprint(label[\"text\"])"
+output = "0!"
+rules = [
+  { en = "First the window, then what lies in it, then the function that changes it, then the button.", de = "Erst das Fenster, dann was darin liegt, dann die Funktion, die es ändert, dann der Knopf." },
+]
+
+[[lines]]
+code = "plan = []\ndef after(time, function):\n    plan.append((time, function))\nafter(20, lambda: print(\"B\"))\nafter(10, lambda: print(\"A\"))\nfor time, function in sorted(plan, key=lambda p: p[0]):\n    function()"
+output = "A\nB"
+
+# --- errors ---
+[[errors]]
+code = "def greet():\n    print(\"Hello\")\n\ncommand = greet()\ncommand()"
+at = 4
+fixes = ["command = greet", "command = greet(command)", "command = \"greet\""]
+output = "Hello"
+why = { en = "`greet()` runs at once and gives `None`. Hand over `greet`.", de = "`greet()` läuft sofort und ergibt `None`. Übergib `greet`." }
+
+[[errors]]
+code = "fields = {\"age\": \"\"}\nage = int(fields[\"age\"])\nprint(age + 1)"
+fixes = ["age = int(fields[\"age\"] or 0)", "age = int(fields[\"Age\"])", "age = float(fields[\"age\"])"]
+output = "1"
+why = { en = "The field is empty. `or 0` jumps in.", de = "Das Feld ist leer. `or 0` springt ein." }
+
+[[errors]]
+code = "def pressed():\n    print(\"key\")\n\ndef bind(function):\n    function(\"event\")\n\nbind(pressed)"
+fixes = ["    function()", "    function", "    pressed(function)"]
+output = "key"
+why = { en = "In real tkinter you cannot change `bind`: there `pressed` needs the parameter `event`.", de = "Beim echten tkinter kannst du `bind` nicht ändern: Dort braucht `pressed` den Parameter `event`." }
+
+# --- bug ---
+[[bug]]
+title = { en = "Three buttons, one number", de = "Drei Knöpfe, eine Zahl" }
+task = { en = "Every button should add its own digit, so the display shows `123`. It shows `333`.", de = "Jeder Knopf soll seine eigene Ziffer anhängen, die Anzeige zeigt dann `123`. Sie zeigt `333`." }
+hint = { en = "When does the `lambda` look at `digit`?", de = "Wann schaut das `lambda` nach `digit`?" }
+code = "import tkinter as tk\n\nwindow = tk.Tk()\ndisplay = tk.Label(window, text=\"\")\n\n\ndef add(digit):\n    display[\"text\"] += digit\n\n\nbuttons = []\nfor digit in \"123\":\n    buttons.append(tk.Button(window, text=digit, command=lambda: add(digit)))\n\nfor button in buttons:\n    button.invoke()\nprint(display[\"text\"])\n"
+fixed = "import tkinter as tk\n\nwindow = tk.Tk()\ndisplay = tk.Label(window, text=\"\")\n\n\ndef add(digit):\n    display[\"text\"] += digit\n\n\nbuttons = []\nfor digit in \"123\":\n    buttons.append(tk.Button(window, text=digit, command=lambda digit=digit: add(digit)))\n\nfor button in buttons:\n    button.invoke()\nprint(display[\"text\"])\n"
+expect = "123"
+
+[[bug]]
+title = { en = "The deaf button", de = "Der taube Knopf" }
+task = { en = "Two clicks, and the label should say `2`. It stays at `0`.", de = "Zwei Klicks, und im Label soll `2` stehen. Es bleibt bei `0`." }
+hint = { en = "The number changes. Who tells the label?", de = "Die Zahl ändert sich. Wer sagt es dem Label?" }
+code = "import tkinter as tk\n\nwindow = tk.Tk()\ncount = 0\nlabel = tk.Label(window, text=count)\n\n\ndef click():\n    global count\n    count += 1\n\n\nbutton = tk.Button(window, text=\"+1\", command=click)\nbutton.invoke()\nbutton.invoke()\nprint(label[\"text\"])\n"
+fixed = "import tkinter as tk\n\nwindow = tk.Tk()\ncount = 0\nlabel = tk.Label(window, text=count)\n\n\ndef click():\n    global count\n    count += 1\n    label[\"text\"] = count\n\n\nbutton = tk.Button(window, text=\"+1\", command=click)\nbutton.invoke()\nbutton.invoke()\nprint(label[\"text\"])\n"
+expect = "2"

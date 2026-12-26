@@ -1,0 +1,193 @@
+[[q]]
+kind = "text"
+ask = { en = "Which status code means \"not found\"?", de = "Welcher Statuscode bedeutet \"nicht gefunden\"?" }
+answer = "404"
+level = 2
+why = { en = "4xx: the request was wrong. 5xx: the server has a problem.", de = "4xx: Die Anfrage war falsch. 5xx: Der Server hat ein Problem." }
+[[q]]
+kind = "text"
+ask = { en = "Which status code means that everything is fine?", de = "Welcher Statuscode bedeutet, dass alles gut ist?" }
+answer = "200"
+level = 2
+why = { en = "All codes from 200 to 299 mean success.", de = "Alle Codes von 200 bis 299 bedeuten Erfolg." }
+[[q]]
+kind = "text"
+ask = { en = "Status 503: is the problem in your request or on the server?", de = "Status 503: Liegt das Problem an deiner Anfrage oder am Server?" }
+options = ["request", "server"]
+answer = "server"
+accept = ["am server"]
+level = 2
+why = { en = "5xx always means the server. Trying again later can help.", de = "5xx heißt immer Server. Später noch einmal versuchen kann helfen." }
+[[q]]
+kind = "text"
+ask = { en = "Which argument of `urlopen` stops endless waiting?", de = "Welches Argument von `urlopen` verhindert endloses Warten?" }
+answer = "timeout"
+accept = ["timeout=5"]
+level = 2
+why = { en = "Without it, a silent server can block your program.", de = "Ohne ihn kann ein stummer Server dein Programm blockieren." }
+[[q]]
+kind = "text"
+ask = { en = "Which address always means your own computer? (numbers)", de = "Welche Adresse bedeutet immer deinen eigenen Computer? (Zahlen)" }
+answer = "127.0.0.1"
+accept = ["localhost"]
+level = 2
+why = { en = "It is also called localhost.", de = "Sie heißt auch localhost." }
+[[q]]
+kind = "text"
+ask = { en = "Which HTTP method only asks for something: GET or POST?", de = "Welche HTTP-Methode fragt nur nach etwas: GET oder POST?" }
+answer = "GET"
+level = 3
+why = { en = "POST sends data to the server.", de = "POST schickt Daten an den Server." }
+[[q]]
+kind = "value"
+code = "from urllib.parse import urlencode\nurlencode({\"q\": \"a b\"})"
+answer = "'q=a+b'"
+accept = ["q=a+b"]
+why = { en = "A space is not allowed in an address.", de = "Ein Leerzeichen ist in einer Adresse nicht erlaubt." }
+[[q]]
+kind = "value"
+code = "import json\njson.loads('{\"gate\": 2}')[\"gate\"]"
+answer = "2"
+why = { en = "The JSON object becomes a dictionary.", de = "Aus dem JSON-Objekt wird ein Dictionary." }
+[[q]]
+kind = "value"
+code = "from urllib.parse import urlparse\nurlparse(\"https://sea.example/ferries\").path"
+answer = "'/ferries'"
+accept = ["/ferries"]
+why = { en = "sea.example is the server, /ferries the path.", de = "sea.example ist der Server, /ferries der Pfad." }
+[[q]]
+kind = "value"
+code = "from urllib.error import HTTPError, URLError\nissubclass(HTTPError, URLError)"
+answer = "True"
+why = { en = "So the except for HTTPError has to come first.", de = "Deshalb muss das except für HTTPError zuerst kommen." }
+[[q]]
+kind = "error"
+code = "import json\njson.loads(\"<html>Error</html>\")"
+answer = "JSONDecodeError"
+accept = ["ValueError", "json.JSONDecodeError"]
+why = { en = "JSONDecodeError is a kind of ValueError.", de = "JSONDecodeError ist eine Art ValueError." }
+[[q]]
+kind = "error"
+code = "import json\njson.loads('{\"to\": \"Ulm\"}')[\"time\"]"
+answer = "KeyError"
+why = { en = "The answer is valid JSON, but the key is missing.", de = "Die Antwort ist gültiges JSON, aber der Schlüssel fehlt." }
+[[q]]
+kind = "value"
+code = "\"https://a.example/x?q=1\".split(\"?\")[1]"
+answer = "'q=1'"
+why = { en = "Behind the question mark stand the parameters.", de = "Hinter dem Fragezeichen stehen die Parameter." }
+[[q]]
+kind = "value"
+code = "from urllib.parse import quote\nquote(\"ä b\")"
+answer = "'%C3%A4%20b'"
+level = 3
+why = { en = "Special letters become % codes in bytes.", de = "Besondere Buchstaben werden zu %-Codes aus Bytes." }
+[[q]]
+kind = "value"
+code = "from urllib.parse import urlparse\nurlparse(\"https://sea.example:8080/a\").port"
+answer = "8080"
+level = 2
+why = { en = "The port stands behind the colon.", de = "Der Port steht hinter dem Doppelpunkt." }
+[[q]]
+kind = "value"
+code = "from urllib.parse import parse_qs\nparse_qs(\"a=1&a=2\")[\"a\"]"
+answer = "['1', '2']"
+level = 3
+why = { en = "A name may appear more than once, so you get a list.", de = "Ein Name darf mehrmals vorkommen, also bekommst du eine Liste." }
+[[q]]
+kind = "value"
+code = "from urllib.parse import urlencode\nurlencode({\"a\": 1, \"b\": 2})"
+answer = "'a=1&b=2'"
+level = 2
+why = { en = "& separates the parameters.", de = "& trennt die Parameter." }
+[[q]]
+kind = "value"
+code = "from urllib.parse import urljoin\nurljoin(\"https://a.example/x/\", \"y\")"
+answer = "'https://a.example/x/y'"
+level = 3
+why = { en = "The new part is put behind the folder.", de = "Der neue Teil kommt hinter den Ordner." }
+[[q]]
+kind = "value"
+code = "b\"caf\\xc3\\xa9\".decode(\"utf-8\")"
+answer = "'café'"
+level = 2
+why = { en = "The two bytes together are one letter.", de = "Die zwei Bytes ergeben zusammen einen Buchstaben." }
+[[q]]
+kind = "value"
+code = "len(\"é\".encode(\"utf-8\"))"
+answer = "2"
+level = 3
+why = { en = "In UTF-8, é needs two bytes.", de = "In UTF-8 braucht é zwei Bytes." }
+[[q]]
+kind = "value"
+code = "404 // 100"
+answer = "4"
+level = 2
+why = { en = "The first digit says what kind of answer it is. 4 means: a mistake in the request.", de = "Die erste Ziffer sagt, welche Art Antwort es ist. 4 heißt: Fehler in der Anfrage." }
+[[q]]
+kind = "value"
+code = "import json\njson.loads('{\"rain\": false}')[\"rain\"]"
+answer = "False"
+why = { en = "false in JSON becomes False in Python.", de = "Aus false in JSON wird in Python False." }
+[[q]]
+kind = "type"
+code = "\"hi\".encode()"
+answer = "bytes"
+level = 2
+why = { en = "encode makes bytes out of text.", de = "encode macht aus Text Bytes." }
+[[q]]
+kind = "prints"
+code = "answers = [500, 500, 200]\ntries = 0\nfor status in answers:\n    tries += 1\n    if status == 200:\n        break\nprint(tries)"
+answer = "3"
+why = { en = "The third try works.", de = "Der dritte Versuch klappt." }
+[[q]]
+kind = "prints"
+code = "data = {\"trains\": [{\"to\": \"Ulm\", \"late\": 5}, {\"to\": \"Bonn\", \"late\": 0}]}\nprint([t[\"to\"] for t in data[\"trains\"] if t[\"late\"]])"
+answer = "['Ulm']"
+level = 2
+why = { en = "0 counts as false, so only Ulm is late.", de = "0 zählt als falsch, also hat nur Ulm Verspätung." }
+[[q]]
+kind = "prints"
+code = "headers = {\"Content-Type\": \"application/json\"}\nprint(headers.get(\"content-type\", \"?\"))"
+answer = "?"
+level = 3
+why = { en = "In a plain dictionary, capitals matter.", de = "In einem einfachen Dictionary zählen Großbuchstaben." }
+[[q]]
+kind = "prints"
+code = "wait = 1\nfor _ in range(3):\n    wait *= 2\nprint(wait)"
+answer = "8"
+level = 2
+why = { en = "Waiting twice as long after every failure spares the server.", de = "Nach jedem Fehler doppelt so lange zu warten schont den Server." }
+[[q]]
+kind = "error"
+code = "from urllib.request import urlopen\nurlopen(\"no address\")"
+answer = "ValueError"
+level = 2
+why = { en = "An address needs a beginning such as https://.", de = "Eine Adresse braucht einen Anfang wie https://." }
+[[q]]
+kind = "error"
+code = "\"text\" + b\"bytes\""
+answer = "TypeError"
+level = 2
+why = { en = "Text and bytes must not be mixed.", de = "Text und Bytes darf man nicht mischen." }
+[[q]]
+kind = "text"
+ask = { en = "Which HTTP method sends new data to the server?", de = "Welche HTTP-Methode schickt neue Daten an den Server?" }
+answer = "POST"
+why = { en = "GET only fetches.", de = "GET holt nur ab." }
+[[q]]
+kind = "text"
+ask = { en = "Which status code means \"not allowed, sign in first\"?", de = "Welcher Statuscode heißt \"nicht erlaubt, erst anmelden\"?" }
+answer = "401"
+why = { en = "403 means: known, but still not allowed.", de = "403 heißt: bekannt, aber trotzdem nicht erlaubt." }
+[[q]]
+kind = "text"
+ask = { en = "Which format do most web APIs answer with?", de = "In welchem Format antworten die meisten Web-APIs?" }
+answer = "JSON"
+why = { en = "Python reads it with json.loads.", de = "Python liest es mit json.loads." }
+[[q]]
+kind = "text"
+ask = { en = "What must never stand in code that you publish: a comment or an API key?", de = "Was darf nie in veröffentlichtem Code stehen: ein Kommentar oder ein API-Schlüssel?" }
+answer = "API key"
+accept = ["an api key", "api-schlüssel", "ein api-schlüssel", "key"]
+why = { en = "Everybody could use it in your name.", de = "Jeder könnte ihn in deinem Namen benutzen." }

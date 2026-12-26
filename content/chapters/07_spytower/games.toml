@@ -1,0 +1,125 @@
+[[trace]]
+code = "def split_price(cents):\n    return cents // 100, cents % 100\n\neuros, rest = split_price(1250)\nrest += 5\neuros, rest = rest, euros\nprint(euros - rest)"
+rules = [
+  { en = "Lines inside a function only run when it is called.", de = "Zeilen in einer Funktion laufen erst, wenn sie aufgerufen wird." },
+  { en = "Several names on the left get the values from left to right.", de = "Mehrere Namen links bekommen die Werte von links nach rechts." },
+]
+[[trace]]
+code = "def code(letter, shift=1):\n    return chr(ord(letter) + shift)\n\nfirst = code(\"a\")\nsecond = code(\"a\", 3)\nword = second + first\nprint(word)"
+
+[[lines]]
+code = "def is_secret(text):\n    if text.startswith(\"#\"):\n        return True\n    return False\nif is_secret(\"#plan\"):\n    print(\"hide it\")"
+output = "hide it"
+rules = [
+  { en = "`return True` belongs inside the `if`, `return False` after it.", de = "`return True` gehört in das `if`, `return False` dahinter." },
+  { en = "Lines that are not indented belong to the main program.", de = "Zeilen ohne Einrückung gehören zum Hauptprogramm." },
+]
+
+[[bug]]
+title = { en = "The lost result", de = "Das verlorene Ergebnis" }
+task = { en = "The program should print `Total: 30`, but it crashes with a `TypeError` about `NoneType`.", de = "Das Programm soll `Total: 30` ausgeben, stürzt aber mit einem `TypeError` über `NoneType` ab." }
+hint = { en = "What does `add()` give back to the caller?", de = "Was gibt `add()` an den Aufrufer zurück?" }
+code = "def add(a, b):\n    result = a + b\n\n\ntotal = add(10, 5) * 2\nprint(\"Total:\", total)\n"
+fixed = "def add(a, b):\n    return a + b\n\n\ntotal = add(10, 5) * 2\nprint(\"Total:\", total)\n"
+expect = "Total: 30"
+
+# --- Error Trainer ---
+[[errors]]
+code = "def area(w, h):\n    w * h\n\nprint(area(2, 3) + 1)"
+at = 2
+fixes = [
+  "    return w * h",
+  "    print(w * h)",
+  "    w * h + 1",
+]
+output = "7"
+why = { en = "Without `return`, the function gives back `None`, and `None + 1` does not work.", de = "Ohne `return` gibt die Funktion `None` zurück, und `None + 1` geht nicht." }
+[[errors]]
+code = "a, b = [1, 2, 4]\nprint(a + b)"
+fixes = [
+  "a, b, c = [1, 2, 4]",
+  "a = [1, 2, 4]",
+  "a, b = 1, 2, 4",
+]
+output = "3"
+why = { en = "Three values need three names.", de = "Drei Werte brauchen drei Namen." }
+[[errors]]
+code = "letter = \"d\"\nprint(chr(letter + 1))"
+fixes = [
+  "print(chr(ord(letter) + 1))",
+  "print(chr(letter) + 1)",
+  "print(ord(letter + 1))",
+]
+output = "e"
+why = { en = "First `ord` turns the letter into a number, then you can add 1.", de = "Erst macht `ord` aus dem Buchstaben eine Zahl, dann kannst du 1 addieren." }
+
+# --- disguise ---
+[[disguise]]
+wheels = [
+  [".strip()", ".upper()", ".lower()", ".title()"],
+  [".replace(' ', '-')", ".replace('a', '4')", "[::-1]", "[:3]"],
+]
+tasks = [
+  { text = "  agent x ", right = [0, 2] },
+  { text = "Red Door", right = [2, 0] },
+  { text = "anna", right = [1, 3] },
+  { text = "cat man", right = [3, 2] },
+]
+rules = [
+  { en = "The left step runs first. The right one works with its result.", de = "Der linke Schritt läuft zuerst. Der rechte arbeitet mit dem Ergebnis." },
+  { en = "Capital and small letters are different.", de = "Große und kleine Buchstaben sind verschieden." },
+]
+
+[[disguise]]
+wheels = [
+  [".replace('o', '0')", ".replace('l', '1')", "[1:]", "[:-1]"],
+  [".upper()", ".title()", ".strip('!')", ".center(9, '*')"],
+]
+tasks = [
+  { text = "tools", right = [0, 0] },
+  { text = "hello!", right = [1, 2] },
+  { text = "xray", right = [2, 1] },
+  { text = "codes", right = [3, 3] },
+]
+
+[[disguise]]
+wheels = [
+  [".strip()", ".split()", ".split(',')", ".lower()"],
+  ["[0]", "[-1]", "[::-1]", ".count('a')"],
+]
+tasks = [
+  { text = "top secret file", right = [1, 1] },
+  { text = "Ann,Bob,Cy", right = [2, 0] },
+  { text = " abc ", right = [0, 2] },
+  { text = "A banana", right = [3, 3] },
+]
+
+# --- trace ---
+[[trace]]
+code = "def longest(*words):\n    return max(words, key=len)\n\nname = longest(\"fox\", \"eagle\", \"owl\")\nsize = len(name)\nname = longest(name, \"x\" * size + \"!\")\nprint(size, name)"
+
+# --- lines ---
+[[lines]]
+code = "def hide(text, sign=\"*\"):\n    first = text[0]\n    rest = sign * (len(text) - 1)\n    return first + rest\nprint(hide(\"agent\"))\nprint(hide(\"spy\", sign=\"?\"))"
+output = "a****\ns??"
+
+[[lines]]
+code = "def meet(place, hour=8):\n    if hour < 12:\n        return f\"{place}, {hour} am\"\n    return f\"{place}, {hour - 12} pm\"\nprint(meet(\"park\"))\nprint(meet(\"dock\", hour=21))"
+output = "park, 8 am\ndock, 9 pm"
+
+# --- bug ---
+[[bug]]
+title = { en = "The swapped arguments", de = "Vertauschte Argumente" }
+task = { en = "`power(base, exponent)` should give 2 to the power of 5. The program should print `32`.", de = "`power(base, exponent)` soll 2 hoch 5 liefern. Das Programm soll `32` ausgeben." }
+hint = { en = "Which argument lands in which parameter?", de = "Welches Argument landet in welchem Parameter?" }
+code = "def power(base, exponent):\n    return base ** exponent\n\n\nprint(power(5, 2))\n"
+fixed = "def power(base, exponent):\n    return base ** exponent\n\n\nprint(power(2, 5))\n"
+expect = "32"
+
+[[bug]]
+title = { en = "The letter after z", de = "Der Buchstabe nach z" }
+task = { en = "The code moves every letter by one, and after `z` comes `a`. The program should print `abc`.", de = "Der Code schiebt jeden Buchstaben um eins, und nach `z` kommt `a`. Das Programm soll `abc` ausgeben." }
+hint = { en = "How do you get from 26 back to 0?", de = "Wie kommst du von 26 zurück zu 0?" }
+code = "def shift(text):\n    result = \"\"\n    for letter in text:\n        place = ord(letter) - ord(\"a\") + 1\n        result += chr(ord(\"a\") + place)\n    return result\n\n\nprint(shift(\"zab\"))\n"
+fixed = "def shift(text):\n    result = \"\"\n    for letter in text:\n        place = (ord(letter) - ord(\"a\") + 1) % 26\n        result += chr(ord(\"a\") + place)\n    return result\n\n\nprint(shift(\"zab\"))\n"
+expect = "abc"

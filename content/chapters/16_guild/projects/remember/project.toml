@@ -1,0 +1,20 @@
+title = { en = "The decorator that remembers", de = "Der Decorator mit Gedächtnis" }
+optional = true
+
+[task]
+en = """Write two decorators:
+
+- `remember`: calls the function only once for the same arguments. After that, the stored answer comes back. The function keeps its name
+- `retry(times)`: if the function raises an exception, it is tried again, at most `times` attempts altogether. After the last one the exception goes on"""
+de = """Schreib zwei Decorators:
+
+- `remember`: ruft die Funktion bei gleichen Argumenten nur einmal auf. Danach kommt die gespeicherte Antwort. Die Funktion behält ihren Namen
+- `retry(times)`: Löst die Funktion eine Exception aus, wird sie noch einmal versucht, insgesamt höchstens `times` Versuche. Nach dem letzten geht die Exception weiter"""
+
+[[hints]]
+en = "The tuple `args` can be the key of a dictionary."
+de = "Das Tupel `args` kann der Schlüssel eines Dictionary sein."
+
+[[hints]]
+en = "`retry(3)` is called first and has to give back a decorator: three functions inside each other."
+de = "`retry(3)` wird zuerst aufgerufen und muss einen Decorator liefern: drei Funktionen ineinander."

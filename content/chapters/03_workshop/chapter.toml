@@ -1,0 +1,15 @@
+id = "workshop"
+order = 3
+map = "town"
+title = { en = "Workshop: conditions", de = "Werkstatt: Bedingungen" }
+icon = "factory:121"
+backdrop = "factory"
+boss = "GiantBamboo"
+npc = "Villager3"
+greeting = { en = "In my workshop, machines decide for themselves where a part goes. You teach them how, with if and else.", de = "In meiner Werkstatt entscheiden Maschinen selbst, wohin ein Teil kommt. Du bringst es ihnen bei, mit if und else." }
+projects = ["calculator", "bmi2"]
+rules = [
+  { en = "`=` stores a value, `==` compares two values.", de = "`=` speichert einen Wert, `==` vergleicht zwei Werte." },
+  { en = "In an `if`/`elif` chain only the first true branch runs.", de = "In einer Kette aus `if`/`elif` läuft nur der erste wahre Zweig." },
+  { en = "`0` and `\"\"` count as `False`, every other text as `True`.", de = "`0` und `\"\"` gelten als `False`, jeder andere Text als `True`." },
+]

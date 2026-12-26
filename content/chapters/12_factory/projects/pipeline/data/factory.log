@@ -1,0 +1,156 @@
+2026-03-14 06:12 INFO shift change
+  2026-03-14 06:26 WARNING oil low   
+  2026-03-14 06:32 WARNING oven warm   
+2026-03-14 06:38 INFO belt started
+
+2026-03-14  06:47  INFO  door open
+2026-03-14  06:52  WARNING  belt slow
+
+2026-03-14 06:58 WARNING oven warm
+2026-03-14  07:04  INFO  belt stopped
+2026-03-14 07:10 ERROR motor too hot
+  2026-03-14 07:15 ERROR oven door open   
+2026-03-14 07:27 WARNING oil low
+2026-03-14 07:34 INFO shift change
+  2026-03-14 07:44 INFO belt stopped   
+2026-03-14 07:47 ERROR oven door open
+   
+2026-03-14 07:55 INFO belt started
+  2026-03-14 08:07 ERROR belt stuck   
+2026-03-14 08:17 INFO shift change
+2026-03-14 08:27 INFO shift change
+
+2026-03-14 08:33 INFO new parts arrived
+2026-03-14 08:40 ERROR oven too hot
+2026-03-14  08:45  WARNING  oil low
+  2026-03-14 08:55 INFO belt started   
+2026-03-14 09:04 INFO new parts arrived
+2026-03-14 09:17 INFO belt started
+2026-03-14  09:27  INFO  belt stopped
+  2026-03-14 09:32 WARNING belt slow   
+2026-03-14 09:37 INFO door open
+2026-03-14 09:49 ERROR motor too hot
+2026-03-14 09:57 INFO shift change
+2026-03-14 10:01 INFO new parts arrived
+  2026-03-14 10:11 ERROR belt stuck   
+  2026-03-14 10:22 ERROR oven door open   
+  2026-03-14 10:30 WARNING oil low   
+2026-03-14 10:41 WARNING belt slow
+2026-03-14 10:55 WARNING belt slow
+2026-03-14 10:58 INFO shift change
+2026-03-14 11:05 WARNING oil low
+2026-03-14 11:12 WARNING oil low
+2026-03-14 11:17 ERROR motor too hot
+2026-03-14  11:28  INFO  belt stopped
+2026-03-14 11:38 INFO belt started
+2026-03-14 11:43 WARNING oil low
+2026-03-14 11:50 WARNING oil low
+2026-03-14 11:56 INFO door open
+2026-03-14 12:09 INFO belt started
+  2026-03-14 12:14 INFO belt stopped   
+2026-03-14 12:24 INFO belt started
+2026-03-14 12:37 WARNING oil low
+2026-03-14 12:45 INFO door open
+2026-03-14 12:49 WARNING oil low
+   
+2026-03-14 12:53 INFO new parts arrived
+2026-03-14 13:01 ERROR motor too hot
+2026-03-14  13:12  INFO  belt stopped
+2026-03-14 13:22 ERROR belt stuck
+2026-03-14 13:35 INFO belt started
+2026-03-14 13:46 INFO new parts arrived
+2026-03-14 13:52 INFO door open
+2026-03-14 13:57 WARNING belt slow
+2026-03-14 14:04 INFO shift change
+2026-03-14  14:11  INFO  belt started
+2026-03-14 14:21 INFO belt started
+2026-03-14 14:24 INFO new parts arrived
+2026-03-14 14:27 INFO shift change
+2026-03-14 14:34 INFO new parts arrived
+  2026-03-14 14:46 ERROR oven too hot   
+2026-03-14 14:53 INFO shift change
+2026-03-14 14:56 INFO shift change
+2026-03-14 15:01 INFO shift change
+  2026-03-14 15:05 ERROR belt stuck   
+2026-03-14 15:14 WARNING oil low
+2026-03-14 15:24 ERROR motor too hot
+2026-03-14 15:38 INFO shift change
+2026-03-14 15:45 ERROR motor too hot
+2026-03-14  15:55  ERROR  belt stuck
+2026-03-14 16:05 ERROR belt stuck
+2026-03-14 16:08 INFO belt stopped
+
+2026-03-14 16:21 ERROR oven door open
+2026-03-14  16:30  WARNING  oven warm
+2026-03-14 16:42 WARNING oven warm
+2026-03-14  16:49  WARNING  belt slow
+2026-03-14 16:58 WARNING oven warm
+
+2026-03-14 17:11 INFO belt started
+2026-03-14  17:15  WARNING  oil low
+2026-03-14 17:23 WARNING belt slow
+2026-03-14 17:31 ERROR belt stuck
+2026-03-14 17:44 WARNING belt slow
+2026-03-14 17:56 INFO belt started
+2026-03-14 18:03 INFO belt stopped
+2026-03-14  18:13  WARNING  oven warm
+   
+  2026-03-14 18:17 WARNING oven warm   
+2026-03-14 18:29 INFO door open
+  2026-03-14 18:37 INFO new parts arrived   
+2026-03-14 18:40 ERROR motor too hot
+2026-03-14 18:44 INFO door open
+2026-03-14 18:56 INFO belt stopped
+2026-03-14 19:10 INFO door open
+2026-03-14 19:18 WARNING oil low
+2026-03-14 19:29 INFO new parts arrived
+2026-03-14  19:33  INFO  belt started
+2026-03-14 19:43 ERROR motor too hot
+2026-03-14 19:52 INFO new parts arrived
+2026-03-14 20:02 INFO belt stopped
+   
+  2026-03-14 20:12 INFO shift change   
+2026-03-14 20:19 WARNING oven warm
+   
+2026-03-14 20:27 ERROR oven too hot
+2026-03-14 20:32 INFO shift change
+2026-03-14 20:46 ERROR oven too hot
+
+2026-03-14 20:59 INFO door open
+2026-03-14 21:12 INFO door open
+   
+2026-03-14 21:17 WARNING oven warm
+2026-03-14 21:30 WARNING oil low
+
+2026-03-14  21:40  WARNING  belt slow
+   
+2026-03-14 21:44 WARNING oven warm
+2026-03-14 21:54 INFO belt stopped
+2026-03-14 21:57 INFO door open
+2026-03-14  22:00  ERROR  belt stuck
+  2026-03-14 22:09 INFO belt stopped   
+2026-03-14 22:13 INFO belt stopped
+2026-03-14 22:19 WARNING belt slow
+2026-03-14 22:31 WARNING oil low
+2026-03-14 22:38 WARNING oven warm
+2026-03-14 22:48 INFO shift change
+2026-03-14 22:53 INFO door open
+   
+  2026-03-14 23:05 WARNING belt slow   
+2026-03-14 23:08 WARNING belt slow
+2026-03-14 23:12 INFO shift change
+2026-03-14 23:15 ERROR belt stuck
+2026-03-14 23:29 WARNING oven warm
+2026-03-14 23:36 INFO door open
+2026-03-14 23:43 INFO shift change
+  2026-03-14 23:46 INFO new parts arrived   
+2026-03-14 23:51 ERROR motor too hot
+2026-03-14 24:03 INFO new parts arrived
+2026-03-14 24:11 INFO belt stopped
+2026-03-14 24:25 ERROR oven door open
+2026-03-14 24:39 INFO door open
+   
+2026-03-14 24:49 ERROR motor too hot
+2026-03-14 24:52 WARNING oven warm
+2026-03-14 25:04 INFO belt stopped
+  2026-03-14 25:07 INFO belt started   

@@ -1,0 +1,234 @@
+[[q]]
+kind = "text"
+ask = { en = "Which call keeps a tkinter window open and waits for clicks?", de = "Welcher Aufruf hält ein tkinter-Fenster offen und wartet auf Klicks?" }
+answer = "mainloop"
+accept = ["mainloop()", "window.mainloop()", ".mainloop()"]
+level = 1
+why = { en = "Without it the program is over at once.", de = "Ohne ihn ist das Programm sofort vorbei." }
+
+[[q]]
+kind = "text"
+ask = { en = "What are buttons, labels and entry fields together called?", de = "Wie nennt man Knöpfe, Labels und Eingabefelder zusammen?" }
+answer = "widgets"
+accept = ["widget"]
+level = 1
+why = { en = "Every part of a window is a widget.", de = "Jedes Teil eines Fensters ist ein Widget." }
+
+[[q]]
+kind = "text"
+ask = { en = "Which widget only shows a text?", de = "Welches Widget zeigt nur einen Text?" }
+options = ["Label", "Entry", "Button"]
+answer = "Label"
+level = 1
+why = { en = "Entry is for typing, Button for clicking.", de = "Entry ist zum Tippen da, Button zum Klicken." }
+
+[[q]]
+kind = "text"
+ask = { en = "What type does `entry.get()` return?", de = "Welchen Typ gibt `entry.get()` zurück?" }
+answer = "str"
+accept = ["string", "text"]
+level = 1
+why = { en = "Always text, as with input().", de = "Immer Text, wie bei input()." }
+
+[[q]]
+kind = "text"
+ask = { en = "Which is right for a button?", de = "Was ist bei einem Knopf richtig?" }
+options = ["command=save", "command=save()", "command='save'"]
+answer = "command=save"
+level = 1
+why = { en = "Hand over the function, do not call it.", de = "Übergib die Funktion, ruf sie nicht auf." }
+
+[[q]]
+kind = "text"
+ask = { en = "How do you call a function that is handed over to be called later?", de = "Wie heißt eine Funktion, die man übergibt, damit sie später aufgerufen wird?" }
+answer = "callback"
+level = 1
+why = { en = "It is called back when something happens.", de = "Sie wird zurückgerufen, wenn etwas passiert." }
+
+[[q]]
+kind = "text"
+ask = { en = "`grid(row=0, column=1)`: which place is that?", de = "`grid(row=0, column=1)`: Welcher Platz ist das?" }
+options = ["top row, second column", "second row, first column", "first row, first column"]
+answer = "top row, second column"
+level = 1
+why = { en = "Both count from 0.", de = "Beides zählt ab 0." }
+
+[[q]]
+kind = "text"
+ask = { en = "Which argument lets a widget cover two columns?", de = "Welches Argument lässt ein Widget über zwei Spalten gehen?" }
+answer = "columnspan"
+accept = ["columnspan=2"]
+level = 1
+why = { en = "columnspan=2", de = "columnspan=2" }
+
+[[q]]
+kind = "text"
+ask = { en = "In which unit does `window.after(500, f)` count?", de = "In welcher Einheit zählt `window.after(500, f)`?" }
+options = ["seconds", "milliseconds", "pictures"]
+answer = "milliseconds"
+level = 1
+why = { en = "500 is half a second.", de = "500 ist eine halbe Sekunde." }
+
+[[q]]
+kind = "value"
+code = "divmod(7, 3)"
+answer = "(2, 1)"
+level = 1
+why = { en = "Row 2, column 1 in a grid with 3 columns.", de = "Zeile 2, Spalte 1 in einem Raster mit 3 Spalten." }
+
+[[q]]
+kind = "prints"
+code = "def greet():\n    return 'hi'\ncommand = greet\nprint(command())"
+answer = "hi"
+level = 1
+why = { en = "`greet` without brackets is the function itself.", de = "`greet` ohne Klammern ist die Funktion selbst." }
+
+[[q]]
+kind = "value"
+code = "first, second = '2', '3'\nfirst + second"
+answer = "'23'"
+level = 1
+why = { en = "Text from two fields is glued together.", de = "Text aus zwei Feldern wird aneinandergeklebt." }
+
+[[q]]
+kind = "text"
+ask = { en = "With which method does a window listen to a key?", de = "Mit welcher Methode lauscht ein Fenster auf eine Taste?" }
+answer = "bind"
+accept = ["bind()", ".bind()", "window.bind"]
+level = 1
+why = { en = "window.bind(\"<Key>\", function)", de = "window.bind(\"<Key>\", funktion)" }
+
+[[q]]
+kind = "text"
+ask = { en = "How many `Tk()` windows should a program have?", de = "Wie viele `Tk()`-Fenster sollte ein Programm haben?" }
+answer = "1"
+accept = ["one", "eins", "ein"]
+level = 1
+why = { en = "For more windows there is `Toplevel`.", de = "Für weitere Fenster gibt es `Toplevel`." }
+
+[[q]]
+kind = "error"
+code = "def greet():\n    print('hi')\ncommand = greet()\ncommand()"
+answer = "TypeError"
+level = 2
+why = { en = "`command` is `None`, and `None` cannot be called.", de = "`command` ist `None`, und `None` kann man nicht aufrufen." }
+
+[[q]]
+kind = "error"
+code = "int('')"
+answer = "ValueError"
+level = 2
+why = { en = "An empty field is not a number.", de = "Ein leeres Feld ist keine Zahl." }
+
+[[q]]
+kind = "error"
+code = "def pressed():\n    pass\npressed('event')"
+answer = "TypeError"
+level = 2
+why = { en = "`bind` hands over the event, so the function needs a parameter.", de = "`bind` übergibt das Event, also braucht die Funktion einen Parameter." }
+
+[[q]]
+kind = "prints"
+code = "actions = [lambda: n for n in range(3)]\nprint(actions[0]())"
+answer = "2"
+level = 3
+why = { en = "All of them look at `n` only when they are called.", de = "Alle schauen erst beim Aufruf nach `n`." }
+
+[[q]]
+kind = "prints"
+code = "actions = [lambda n=n: n for n in range(3)]\nprint(actions[0]())"
+answer = "0"
+level = 3
+why = { en = "`n=n` keeps the value of now.", de = "`n=n` hält den Wert von jetzt fest." }
+
+[[q]]
+kind = "text"
+ask = { en = "What happens to a window while `time.sleep(5)` runs in a callback?", de = "Was passiert mit einem Fenster, während in einem Callback `time.sleep(5)` läuft?" }
+options = ["it freezes", "it closes", "nothing"]
+answer = "it freezes"
+level = 2
+why = { en = "`mainloop` cannot react until the function returns.", de = "`mainloop` kann erst reagieren, wenn die Funktion zurückkehrt." }
+
+[[q]]
+kind = "text"
+ask = { en = "What does `asksaveasfilename()` return after a click on Cancel?", de = "Was gibt `asksaveasfilename()` nach einem Klick auf Abbrechen zurück?" }
+options = ["an empty text", "an error", "'Cancel'"]
+answer = "an empty text"
+level = 2
+why = { en = "That is why you ask `if path:`.", de = "Deshalb fragst du `if path:`." }
+
+[[q]]
+kind = "text"
+ask = { en = "Which numbers mean the very beginning of a `Text` widget?", de = "Welche Angabe meint den Anfang eines `Text`-Widgets?" }
+options = ["0.0", "1.0", "1.1"]
+answer = "1.0"
+accept = ["\"1.0\"", "'1.0'"]
+level = 2
+why = { en = "Line 1, column 0.", de = "Zeile 1, Spalte 0." }
+
+[[q]]
+kind = "text"
+ask = { en = "May `pack` and `grid` be used in the same box?", de = "Darf man `pack` und `grid` im selben Kasten benutzen?" }
+options = ["yes", "no"]
+answer = "no"
+accept = ["nein"]
+level = 2
+why = { en = "Use a `Frame` for the second one.", de = "Nimm für das zweite einen `Frame`." }
+
+[[q]]
+kind = "prints"
+code = "clicks = []\ndef click():\n    clicks.append(1)\nfor f in [click, click, click]:\n    f()\nprint(len(clicks))"
+answer = "3"
+level = 2
+why = { en = "The function is called three times.", de = "Die Funktion wird dreimal aufgerufen." }
+
+[[q]]
+kind = "prints"
+code = "for number, key in enumerate('789456'):\n    row, column = divmod(number, 3)\n    if key == '5':\n        print(row, column)"
+answer = "1 1"
+level = 3
+why = { en = "The 5 is number 4: `divmod(4, 3)`.", de = "Die 5 ist Nummer 4: `divmod(4, 3)`." }
+
+[[q]]
+kind = "text"
+ask = { en = "Which widget is an empty box for other widgets?", de = "Welches Widget ist ein leerer Kasten für andere Widgets?" }
+options = ["Frame", "Canvas", "Menu"]
+answer = "Frame"
+level = 2
+why = { en = "It has a layout of its own.", de = "Es hat eine eigene Anordnung." }
+
+[[q]]
+kind = "text"
+ask = { en = "Which widget do you draw lines and circles on?", de = "Auf welchem Widget zeichnest du Linien und Kreise?" }
+options = ["Canvas", "Text", "Label"]
+answer = "Canvas"
+level = 1
+why = { en = "`create_line`, `create_oval` ...", de = "`create_line`, `create_oval` ..." }
+
+[[q]]
+kind = "text"
+ask = { en = "What is the name of the main module for windows in Python's own library?", de = "Wie heißt das Modul für Fenster in Pythons eigener Bibliothek?" }
+answer = "tkinter"
+level = 1
+why = { en = "import tkinter as tk", de = "import tkinter as tk" }
+
+[[q]]
+kind = "prints"
+code = "def outer():\n    count = 0\n    def click():\n        nonlocal count\n        count += 1\n        return count\n    return click\nclick = outer()\nclick()\nprint(click())"
+answer = "2"
+level = 3
+why = { en = "The inner function remembers `count`.", de = "Die innere Funktion merkt sich `count`." }
+
+[[q]]
+kind = "prints"
+code = "handlers = {'Left': -1, 'Right': 1}\nx = 0\nfor key in ['Right', 'Up', 'Right']:\n    x += handlers.get(key, 0)\nprint(x)"
+answer = "2"
+level = 2
+why = { en = "`Up` is unknown and counts 0.", de = "`Up` ist unbekannt und zählt 0." }
+
+[[q]]
+kind = "text"
+ask = { en = "A callback changes `x`, which lies outside the function. Which keyword does it need?", de = "Ein Callback ändert `x`, das außerhalb der Funktion liegt. Welches Schlüsselwort braucht er?" }
+answer = "global"
+level = 3
+why = { en = "Or better: a class with `self.x`.", de = "Oder besser: eine Klasse mit `self.x`." }

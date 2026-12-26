@@ -1,0 +1,28 @@
+title = { en = "The train ride", de = "Die Zugfahrt" }
+optional = true
+
+[task]
+en = """The program asks for a length in minutes and for the kilometres. For `135` and `180` it prints:
+
+```
+2 h 15 min
+80.0 km/h
+```
+
+The speed is kilometres per hour with one decimal."""
+de = """Das Programm fragt nach einer Dauer in Minuten und nach den Kilometern. Bei `135` und `180` gibt es aus:
+
+```
+2 h 15 min
+80.0 km/h
+```
+
+Die Geschwindigkeit sind Kilometer pro Stunde mit einer Nachkommastelle."""
+
+[[hints]]
+en = "`//` gives the full hours, `%` the minutes that are left."
+de = "`//` liefert die vollen Stunden, `%` die restlichen Minuten."
+
+[[hints]]
+en = "135 minutes are `135 / 60` hours."
+de = "135 Minuten sind `135 / 60` Stunden."

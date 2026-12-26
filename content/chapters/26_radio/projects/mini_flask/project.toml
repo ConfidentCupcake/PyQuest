@@ -1,0 +1,37 @@
+title = { en = "Your own little Flask", de = "Dein eigenes kleines Flask" }
+
+[task]
+en = """Build the heart of a web framework, the class `App` in `main.py`:
+
+- `@app.route("/tea")` remembers a function for an address. `@app.route("/tea", methods=["GET", "POST"])` says which methods are allowed; without it, only `GET`.
+- `app.handle(method, path)` returns `(status, text)`. It calls the right function, and its text comes back with status `200`.
+- If the function itself returns a pair such as `"No such song", 404`, then `(404, "No such song")` comes back.
+- An unknown address gives `(404, "Not Found")`.
+- A known address with a wrong method gives `(405, "Method Not Allowed")`.
+
+Addresses may have gaps: `/hello/<name>` calls the function with `name="mia"`, and `/song/<int:number>` with a real number. A gap never contains a `/`.
+
+**Extra:** addresses without gaps win, even if they were added later: `/song/new` before `/song/<name>`."""
+de = """Bau das Herz eines Web-Frameworks, die Klasse `App` in `main.py`:
+
+- `@app.route("/tea")` merkt sich eine Funktion für eine Adresse. `@app.route("/tea", methods=["GET", "POST"])` sagt, welche Methoden erlaubt sind; ohne Angabe nur `GET`.
+- `app.handle(method, path)` gibt `(status, text)` zurück. Die Methode ruft die richtige Funktion auf, und deren Text kommt mit Status `200` zurück.
+- Gibt die Funktion selbst ein Paar wie `"No such song", 404` zurück, kommt `(404, "No such song")` heraus.
+- Eine unbekannte Adresse ergibt `(404, "Not Found")`.
+- Eine bekannte Adresse mit falscher Methode ergibt `(405, "Method Not Allowed")`.
+
+Adressen dürfen Lücken haben: `/hello/<name>` ruft die Funktion mit `name="mia"` auf und `/song/<int:number>` mit einer echten Zahl. In einer Lücke steht nie ein `/`.
+
+**Extra:** Adressen ohne Lücken gewinnen, auch wenn sie später dazukamen: `/song/new` vor `/song/<name>`."""
+
+[[hints]]
+en = "`route` is a decorator with a parameter: a function in a function in a method. Look at the lesson about addresses."
+de = "`route` ist ein Dekorator mit Parameter: eine Funktion in einer Funktion in einer Methode. Sieh dir die Lektion über Adressen an."
+
+[[hints]]
+en = """Compare address and rule piece by piece after `split("/")`, and collect the values of the gaps in a dictionary. Then call `function(**values)`."""
+de = """Vergleiche Adresse und Regel nach `split("/")` Stück für Stück und sammle die Werte der Lücken in einem Dictionary. Ruf dann `function(**values)` auf."""
+
+[[hints]]
+en = "Remember while searching whether some address fitted. Then you know at the end: 404 or 405."
+de = "Merk dir beim Suchen, ob irgendeine Adresse gepasst hat. Dann weißt du am Ende: 404 oder 405."

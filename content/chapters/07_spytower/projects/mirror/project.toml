@@ -1,0 +1,22 @@
+title = { en = "The mirror text", de = "Der Spiegeltext" }
+optional = true
+
+[task]
+en = """Some sentences read the same backwards: *Was it a car or a cat I saw?* Write:
+
+- `clean(text)`: only letters and digits, all small
+- `is_mirror(text)`: does the cleaned text read the same backwards?
+- `longest_mirror(*texts)`: the longest text that is a mirror text, or `""` if there is none"""
+de = """Manche Sätze lauten rückwärts gleich: *Was it a car or a cat I saw?* Schreib:
+
+- `clean(text)`: nur Buchstaben und Ziffern, alles klein
+- `is_mirror(text)`: Lautet der bereinigte Text rückwärts gleich?
+- `longest_mirror(*texts)`: der längste Text, der ein Spiegeltext ist, oder `""`, wenn es keinen gibt"""
+
+[[hints]]
+en = "`sign.isalnum()` is True for letters and digits."
+de = "`sign.isalnum()` ist bei Buchstaben und Ziffern True."
+
+[[hints]]
+en = "`text[::-1]` turns a text around."
+de = "`text[::-1]` dreht einen Text um."

@@ -1,0 +1,40 @@
+title = { en = "Workshop tools", de = "Werkstattwerkzeuge" }
+[task]
+en = """Build three tools in `tools.py` that you can use in every later project.
+
+- `@timer` measures how long a function takes and prints one line with its **name** and the seconds.
+- `@log_calls` prints each call with arguments and result, exactly like this: `add(2, b=3) -> 5`. Use `repr` for the values, so texts appear with quotes.
+- `Timer` is used with `with`. Afterwards its attribute `seconds` holds the time:
+
+`with Timer() as watch:`
+`    work()`
+`print(watch.seconds)`
+
+For all of them:
+
+- decorated functions still return their result and keep their name and docstring
+- `Timer` also stops when an error happens inside, and it does **not** swallow the error
+
+**Extra:** `@retry(times)` calls a function again when it raises an error, at most `times` times in total. The last error is passed on."""
+de = """Bau in `tools.py` drei Werkzeuge, die du in jedem späteren Projekt benutzen kannst.
+
+- `@timer` misst, wie lange eine Funktion braucht, und gibt eine Zeile mit ihrem **Namen** und den Sekunden aus.
+- `@log_calls` gibt jeden Aufruf mit Argumenten und Ergebnis aus, genau so: `add(2, b=3) -> 5`. Nimm `repr` für die Werte, damit Texte mit Anführungszeichen erscheinen.
+- `Timer` wird mit `with` benutzt. Danach enthält sein Attribut `seconds` die Zeit:
+
+`with Timer() as watch:`
+`    work()`
+`print(watch.seconds)`
+
+Für alle gilt:
+
+- dekorierte Funktionen geben ihr Ergebnis weiter und behalten Namen und Docstring
+- `Timer` hält auch bei einem Fehler im Block an und verschluckt den Fehler **nicht**
+
+**Extra:** `@retry(times)` ruft eine Funktion bei einem Fehler noch einmal auf, insgesamt höchstens `times` Mal. Der letzte Fehler wird weitergegeben."""
+[[hints]]
+en = "`time.perf_counter()` is the right clock for measuring: read it before and after."
+de = "`time.perf_counter()` ist die richtige Uhr zum Messen: Lies sie vorher und nachher ab."
+[[hints]]
+en = "Collect the parts of the call in a list: `[repr(a) for a in args] + [f\"{k}={v!r}\" for k, v in kwargs.items()]`, then use `\", \".join`."
+de = "Sammle die Teile des Aufrufs in einer Liste: `[repr(a) for a in args] + [f\"{k}={v!r}\" for k, v in kwargs.items()]`, dann `\", \".join`."

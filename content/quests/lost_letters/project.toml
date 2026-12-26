@@ -1,0 +1,26 @@
+title = { en = "Lost letters", de = "Verlorene Briefe" }
+map = "town"
+at = "post"
+person = "Villager3"
+after = ["spytower", "post"]
+ask = { en = "A whole bag of letters fell into the mud. Who gets which one?", de = "Eine ganze Tasche Briefe ist in den Matsch gefallen. Wer bekommt was?" }
+
+[task]
+en = """Every letter is a text such as `"Ann, 5 Hill Road"`: name, comma, address.
+
+Write `rounds(letters)`. It returns a dictionary: address → **sorted** list of the names. Spaces around names and addresses do not matter, and nobody appears twice at one address.
+
+`rounds(["Ben, 1 Bay", "Ann,1 Bay", "Ben, 1 Bay"])` gives `{"1 Bay": ["Ann", "Ben"]}`."""
+de = """Jeder Brief ist ein Text wie `"Ann, 5 Hill Road"`: Name, Komma, Adresse.
+
+Schreibe `rounds(letters)`. Sie liefert ein Dictionary: Adresse → **sortierte** Liste der Namen. Leerzeichen um Namen und Adressen sind egal, und niemand steht zweimal bei einer Adresse.
+
+`rounds(["Ben, 1 Bay", "Ann,1 Bay", "Ben, 1 Bay"])` ergibt `{"1 Bay": ["Ann", "Ben"]}`."""
+
+[[hints]]
+en = """`name, address = letter.split(",")`, then `strip()` both."""
+de = """`name, address = letter.split(",")`, dann bei beiden `strip()`."""
+
+[[hints]]
+en = "A set for every address keeps doubles out. `sorted(...)` makes a list of it."
+de = "Ein Set pro Adresse hält Doppeltes draußen. `sorted(...)` macht daraus eine Liste."

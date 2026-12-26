@@ -1,0 +1,16 @@
+id = "old_house"
+order = 27
+map = "island"
+title = { en = "Mira's house: other people's code", de = "Miras Haus: fremder Code" }
+icon = "Book"
+backdrop = "library"
+boss = "GiantSpirit"
+npc = "OldWoman"
+greeting = { en = "Come in, and mind the cables! Forty years of programs are lying around here. I hardly understand half of them myself any more.", de = "Komm rein, und Vorsicht mit den Kabeln! Hier liegen vierzig Jahre Programme herum. Die Hälfte davon verstehe ich selbst kaum noch." }
+projects = ["old_receipt", "code_doctor"]
+rules = [
+  { en = "First understand, then test, then change.", de = "Erst verstehen, dann testen, dann ändern." },
+  { en = "A name says what something is. A comment says why.", de = "Ein Name sagt, was etwas ist. Ein Kommentar sagt, warum." },
+  { en = "Small steps, and the tests stay green.", de = "Kleine Schritte, und die Tests bleiben grün." },
+  { en = "A review is about the code, never about the person.", de = "Ein Review handelt vom Code, nie von der Person." },
+]

@@ -1,0 +1,234 @@
+[[q]]
+kind = "text"
+ask = { en = "Which status means that everything went well?", de = "Welcher Status heißt, dass alles geklappt hat?" }
+answer = "200"
+level = 1
+why = { en = "`200 OK`", de = "`200 OK`" }
+
+[[q]]
+kind = "text"
+ask = { en = "Which status means `Not Found`?", de = "Welcher Status heißt `Not Found`?" }
+answer = "404"
+level = 1
+why = { en = "No page belongs to this address.", de = "Zu dieser Adresse gehört keine Seite." }
+
+[[q]]
+kind = "text"
+ask = { en = "Which address always means `this computer`?", de = "Welche Adresse heißt immer `dieser Computer`?" }
+answer = "127.0.0.1"
+accept = ["localhost"]
+level = 1
+why = { en = "Also called `localhost`.", de = "Heißt auch `localhost`." }
+
+[[q]]
+kind = "text"
+ask = { en = "Who sends the request?", de = "Wer schickt die Anfrage?" }
+options = ["the browser", "the server", "the database"]
+answer = "the browser"
+level = 1
+why = { en = "The server answers.", de = "Der Server antwortet." }
+
+[[q]]
+kind = "text"
+ask = { en = "Which method only fetches something?", de = "Welche Methode holt nur etwas?" }
+options = ["GET", "POST"]
+answer = "GET"
+level = 1
+why = { en = "`POST` sends something that changes data.", de = "`POST` schickt etwas, das Daten ändert." }
+
+[[q]]
+kind = "text"
+ask = { en = "Which method belongs to a form that saves something?", de = "Welche Methode gehört zu einem Formular, das etwas speichert?" }
+options = ["GET", "POST"]
+answer = "POST"
+level = 1
+why = { en = "Whatever changes data is no `GET`.", de = "Was Daten ändert, ist kein `GET`." }
+
+[[q]]
+kind = "text"
+ask = { en = "With which decorator does Flask connect an address with a function?", de = "Mit welchem Dekorator verbindet Flask eine Adresse mit einer Funktion?" }
+answer = "@app.route"
+accept = ["app.route", "route", "@app.route()"]
+level = 1
+why = { en = "`@app.route(\"/news\")`", de = "`@app.route(\"/news\")`" }
+
+[[q]]
+kind = "text"
+ask = { en = "In which folder does Flask look for the HTML files?", de = "In welchem Ordner sucht Flask die HTML-Dateien?" }
+answer = "templates"
+accept = ["templates/"]
+level = 1
+why = { en = "Next to your program.", de = "Neben deinem Programm." }
+
+[[q]]
+kind = "text"
+ask = { en = "How do you write the value `name` into a Jinja template?", de = "Wie schreibst du den Wert `name` in eine Jinja-Vorlage?" }
+options = ["{{ name }}", "{% name %}", "f\"{name}\""]
+answer = "{{ name }}"
+accept = ["{{name}}"]
+level = 1
+why = { en = "`{% %}` is for `for` and `if`.", de = "`{% %}` ist für `for` und `if`." }
+
+[[q]]
+kind = "text"
+ask = { en = "What do you call the files with gaps for the values?", de = "Wie nennt man die Dateien mit Lücken für die Werte?" }
+answer = "templates"
+accept = ["template", "vorlagen", "vorlage"]
+level = 1
+why = { en = "One page, many values.", de = "Eine Seite, viele Werte." }
+
+[[q]]
+kind = "text"
+ask = { en = "The route is `/song/<int:n>`. What does `/song/abc` answer?", de = "Die Route heißt `/song/<int:n>`. Was antwortet `/song/abc`?" }
+answer = "404"
+level = 2
+why = { en = "`abc` is no whole number, so no address fits.", de = "`abc` ist keine ganze Zahl, also passt keine Adresse." }
+
+[[q]]
+kind = "text"
+ask = { en = "Which address fits to `/hello/<name>`?", de = "Welche Adresse passt zu `/hello/<name>`?" }
+options = ["/hello", "/hello/mia", "/hello/mia/7"]
+answer = "/hello/mia"
+level = 2
+why = { en = "A gap never covers a slash.", de = "Eine Lücke geht nie über einen Schrägstrich." }
+
+[[q]]
+kind = "value"
+code = "from urllib.parse import parse_qs\nparse_qs('a=1&a=2')"
+answer = "{'a': ['1', '2']}"
+level = 2
+why = { en = "A name may appear several times, so it is a list.", de = "Ein Name darf mehrmals vorkommen, also ist es eine Liste." }
+
+[[q]]
+kind = "value"
+code = "from urllib.parse import parse_qs\nparse_qs('text=Hi+you')['text'][0]"
+answer = "'Hi you'"
+level = 2
+why = { en = "`+` stands for a space.", de = "`+` steht für ein Leerzeichen." }
+
+[[q]]
+kind = "value"
+code = "from html import escape\nescape('a < b')"
+answer = "'a &lt; b'"
+level = 2
+why = { en = "`<` becomes `&lt;`.", de = "Aus `<` wird `&lt;`." }
+
+[[q]]
+kind = "value"
+code = "from html import escape\nescape('Tom & Mia')"
+answer = "'Tom &amp; Mia'"
+level = 2
+why = { en = "`&` becomes `&amp;`.", de = "Aus `&` wird `&amp;`." }
+
+[[q]]
+kind = "prints"
+code = "pages = {'/': 'Home'}\nprint(pages.get('/tea', 404))"
+answer = "404"
+level = 1
+why = { en = "The address is missing, so the default comes.", de = "Die Adresse fehlt, also kommt der Ersatz." }
+
+[[q]]
+kind = "prints"
+code = "def route(path):\n    def remember(function):\n        routes[path] = function\n        return function\n    return remember\nroutes = {}\n@route('/tea')\ndef tea():\n    return 'green'\nprint(routes['/tea']())"
+answer = "green"
+level = 3
+why = { en = "The decorator has put `tea` into the dictionary.", de = "Der Dekorator hat `tea` ins Dictionary geschrieben." }
+
+[[q]]
+kind = "error"
+code = "def hello(name):\n    return name\nhello(**{'visitor': 'Mia'})"
+answer = "TypeError"
+level = 2
+why = { en = "The names of gap and parameter must be equal.", de = "Lücke und Parameter müssen gleich heißen." }
+
+[[q]]
+kind = "error"
+code = "from string import Template\nTemplate('$a and $b').substitute(a=1)"
+answer = "KeyError"
+level = 2
+why = { en = "There is no value for `$b`.", de = "Für `$b` gibt es keinen Wert." }
+
+[[q]]
+kind = "text"
+ask = { en = "Somebody writes `<script>` into your guest book and other browsers run it. What is this attack called?", de = "Jemand schreibt `<script>` in dein Gästebuch, und fremde Browser führen es aus. Wie heißt der Angriff?" }
+answer = "XSS"
+accept = ["cross-site scripting", "cross site scripting", "cross-site-scripting"]
+level = 2
+why = { en = "Cross-site scripting. Escape what comes from outside.", de = "Cross-Site-Scripting. Entschärfe, was von außen kommt." }
+
+[[q]]
+kind = "text"
+ask = { en = "How do passwords belong into a database?", de = "Wie gehören Passwörter in eine Datenbank?" }
+options = ["as they are", "as a hash with a salt", "written backwards"]
+answer = "as a hash with a salt"
+level = 2
+why = { en = "Nobody should be able to read them, not even you.", de = "Niemand soll sie lesen können, nicht einmal du." }
+
+[[q]]
+kind = "text"
+ask = { en = "May a website run with `debug=True` on the internet?", de = "Darf eine Website mit `debug=True` im Internet laufen?" }
+options = ["yes", "no"]
+answer = "no"
+accept = ["nein"]
+level = 1
+why = { en = "Its error page lets strangers run Python.", de = "Über die Fehlerseite können Fremde Python ausführen." }
+
+[[q]]
+kind = "text"
+ask = { en = "After saving a form, what does the server send?", de = "Was schickt der Server, nachdem er ein Formular gespeichert hat?" }
+options = ["a redirect", "a 404", "nothing"]
+answer = "a redirect"
+level = 2
+why = { en = "Otherwise F5 sends the form again.", de = "Sonst schickt F5 das Formular noch einmal ab." }
+
+[[q]]
+kind = "value"
+code = "'5' > '10'"
+answer = "True"
+level = 3
+why = { en = "Text is compared letter by letter. Convert the values of a form.", de = "Text wird Zeichen für Zeichen verglichen. Wandle Werte aus Formularen um." }
+
+[[q]]
+kind = "prints"
+code = "entries = []\ndef post(text):\n    entries.append(text)\n    return len(entries)\npost('a')\nprint(post('b'))"
+answer = "2"
+level = 1
+why = { en = "The list lives as long as the server runs.", de = "Die Liste lebt, solange der Server läuft." }
+
+[[q]]
+kind = "text"
+ask = { en = "Your server restarts. What happens to a guest book in a normal list?", de = "Dein Server startet neu. Was passiert mit einem Gästebuch in einer normalen Liste?" }
+options = ["it is empty", "it stays", "it is doubled"]
+answer = "it is empty"
+level = 1
+why = { en = "Only files and databases survive.", de = "Nur Dateien und Datenbanken überleben." }
+
+[[q]]
+kind = "prints"
+code = "import re\nfound = re.fullmatch(r'/song/([0-9]+)', '/song/12')\nprint(int(found[1]) + 1)"
+answer = "13"
+level = 3
+why = { en = "The group catches `12`.", de = "Die Gruppe fängt `12`." }
+
+[[q]]
+kind = "error"
+code = "import re\nfound = re.fullmatch(r'/song/([0-9]+)', '/song/x')\nfound[1]"
+answer = "TypeError"
+level = 3
+why = { en = "Nothing fits, so `found` is `None`.", de = "Nichts passt, also ist `found` `None`." }
+
+[[q]]
+kind = "text"
+ask = { en = "Which status answers a `POST` to an address that only knows `GET`?", de = "Welcher Status kommt bei `POST` auf eine Adresse, die nur `GET` kennt?" }
+options = ["400", "404", "405"]
+answer = "405"
+level = 3
+why = { en = "`Method Not Allowed`", de = "`Method Not Allowed`" }
+
+[[q]]
+kind = "text"
+ask = { en = "What do you call the small note with which a browser shows who it is?", de = "Wie heißt der kleine Zettel, mit dem ein Browser zeigt, wer er ist?" }
+answer = "cookie"
+accept = ["cookies", "ein cookie"]
+level = 1
+why = { en = "The server gave it to the browser before.", de = "Der Server hat ihn dem Browser vorher gegeben." }

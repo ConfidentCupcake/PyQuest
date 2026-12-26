@@ -1,0 +1,123 @@
+[[flow]]
+title = { en = "Hangman", de = "Hangman" }
+rules = [
+  { en = "A question has two ways out: yes and no.", de = "Eine Frage hat zwei Ausgänge: ja und nein." },
+  { en = "Something can only be checked after it has happened.", de = "Prüfen kann man etwas erst, nachdem es passiert ist." },
+  { en = "The arrow back up is the loop.", de = "Der Pfeil zurück nach oben ist die Schleife." },
+]
+nodes = [
+  { kind = "box", x = 200, y = 36, fixed = true, text = { en = "Start", de = "Start" } },
+  { kind = "box", x = 200, y = 68, text = { en = "Choose a word", de = "Wort wählen" } },
+  { kind = "box", x = 200, y = 102, text = { en = "Ask for a letter", de = "Buchstaben erfragen" } },
+  { kind = "ask", x = 200, y = 140, text = { en = "Letter in the word?", de = "Buchstabe im Wort?" } },
+  { kind = "box", x = 390, y = 140, text = { en = "Lose a life", de = "Ein Leben weniger" } },
+  { kind = "box", x = 200, y = 178, text = { en = "Show the letter", de = "Buchstaben zeigen" } },
+  { kind = "ask", x = 200, y = 214, text = { en = "Won or no lives left?", de = "Gewonnen oder tot?" } },
+  { kind = "box", x = 390, y = 214, fixed = true, text = { en = "End", de = "Ende" } },
+]
+edges = [[0, 1], [1, 2], [2, 3], [3, 4, "no"], [3, 5, "yes"], [4, 6], [5, 6], [6, 7, "yes"], [6, 2, "no", 60]]
+[[flow]]
+title = { en = "Guess the number", de = "Zahlenraten" }
+nodes = [
+  { kind = "box", x = 200, y = 36, fixed = true, text = { en = "Start", de = "Start" } },
+  { kind = "box", x = 200, y = 72, text = { en = "Think of a number", de = "Zahl ausdenken" } },
+  { kind = "box", x = 200, y = 112, text = { en = "Ask for a guess", de = "Nach Tipp fragen" } },
+  { kind = "ask", x = 200, y = 158, text = { en = "Guess correct?", de = "Tipp richtig?" } },
+  { kind = "box", x = 390, y = 158, text = { en = "Congratulate", de = "Gratulieren" } },
+  { kind = "box", x = 200, y = 208, text = { en = "Say high or low", de = "Zu hoch / zu tief" } },
+  { kind = "box", x = 390, y = 208, fixed = true, text = { en = "End", de = "Ende" } },
+]
+edges = [[0, 1], [1, 2], [2, 3], [3, 4, "yes"], [3, 5, "no"], [4, 6], [5, 2, "", 60]]
+
+[[lines]]
+code = "def total(prices):\n    result = 0\n    for price in prices:\n        result += price\n    return result\nprint(total([2, 3, 4]))"
+output = "9"
+rules = [
+  { en = "A function must be defined above the line that calls it.", de = "Eine Funktion muss über der Zeile stehen, die sie aufruft." },
+  { en = "`return` ends the function, so it comes after the loop.", de = "`return` beendet die Funktion, es kommt also nach der Schleife." },
+]
+
+[[bug]]
+title = { en = "Nothing comes back", de = "Es kommt nichts zurück" }
+task = { en = "The function should give back the longer of two words, and the program should print `library`. It prints `library` and then `None`.", de = "Die Funktion soll das längere von zwei Wörtern zurückgeben, und das Programm soll `library` ausgeben. Es gibt `library` aus und danach `None`." }
+hint = { en = "Showing a value and handing it back are two different things.", de = "Einen Wert zeigen und ihn zurückgeben sind zwei verschiedene Dinge." }
+code = "def longer(a, b):\n    if len(a) > len(b):\n        print(a)\n    else:\n        print(b)\n\n\nprint(longer(\"book\", \"library\"))\n"
+fixed = "def longer(a, b):\n    if len(a) > len(b):\n        return a\n    return b\n\n\nprint(longer(\"book\", \"library\"))\n"
+expect = "library"
+
+# --- Error Trainer ---
+[[errors]]
+code = "def greet(name):\n    print(\"Hi\", name)\n\ngreet()"
+fixes = [
+  "greet(\"Mia\")",
+  "greet(name)",
+  "greet(Mia)",
+]
+output = "Hi Mia"
+why = { en = "The function needs a value for `name`, and texts need quotes.", de = "Die Funktion braucht einen Wert für `name`, und Texte brauchen Anführungszeichen." }
+[[errors]]
+code = "def double(n):\n    return n * 2\n\nprint(duoble(4))"
+fixes = [
+  "print(double(4))",
+  "print(double)",
+  "print(\"double(4)\")",
+]
+output = "8"
+why = { en = "The name in the call is misspelled.", de = "Der Name im Aufruf ist falsch geschrieben." }
+[[errors]]
+code = "def add(a b):\n    return a + b\n\nprint(add(1, 2))"
+fixes = [
+  "def add(a, b):",
+  "def add(a; b):",
+  "def add a, b:",
+]
+output = "3"
+why = { en = "Between two parameters there must be a comma.", de = "Zwischen zwei Parametern muss ein Komma stehen." }
+
+# --- flow ---
+[[flow]]
+title = { en = "Lending a book", de = "Ein Buch ausleihen" }
+nodes = [
+  { kind = "box", x = 200, y = 36, fixed = true, text = { en = "Start", de = "Start" } },
+  { kind = "box", x = 200, y = 72, text = { en = "Ask for the title", de = "Nach dem Titel fragen" } },
+  { kind = "ask", x = 200, y = 112, text = { en = "Book on the shelf?", de = "Buch im Regal?" } },
+  { kind = "box", x = 390, y = 112, text = { en = "Put on the waiting list", de = "Auf die Warteliste setzen" } },
+  { kind = "box", x = 200, y = 152, text = { en = "Write down the reader", de = "Leser notieren" } },
+  { kind = "box", x = 200, y = 188, text = { en = "Hand over the book", de = "Buch übergeben" } },
+  { kind = "box", x = 390, y = 188, fixed = true, text = { en = "End", de = "Ende" } },
+]
+edges = [
+  [0, 1],
+  [1, 2],
+  [2, 3, "no"],
+  [2, 4, "yes"],
+  [4, 5],
+  [5, 6],
+  [3, 6],
+]
+
+# --- lines ---
+[[lines]]
+code = "def initials(name):\n    result = \"\"\n    for word in name.split():\n        result += word[0]\n    return result\nprint(initials(\"Ada Lovelace\"))"
+output = "AL"
+
+[[lines]]
+code = "def shelf(pages):\n    if pages > 300:\n        return \"bottom\"\n    return \"top\"\nfor pages in [120, 500]:\n    print(pages, shelf(pages))"
+output = "120 top\n500 bottom"
+
+# --- bug ---
+[[bug]]
+title = { en = "Too early back", de = "Zu früh zurück" }
+task = { en = "`count_long` counts words with more than 4 letters. The program should print `2`.", de = "`count_long` zählt Wörter mit mehr als 4 Buchstaben. Das Programm soll `2` ausgeben." }
+hint = { en = "How often does the loop run until `return`?", de = "Wie oft läuft die Schleife bis zum `return`?" }
+code = "def count_long(words):\n    count = 0\n    for word in words:\n        if len(word) > 4:\n            count += 1\n        return count\n\n\nprint(count_long([\"novel\", \"map\", \"poems\"]))\n"
+fixed = "def count_long(words):\n    count = 0\n    for word in words:\n        if len(word) > 4:\n            count += 1\n    return count\n\n\nprint(count_long([\"novel\", \"map\", \"poems\"]))\n"
+expect = "2"
+
+[[bug]]
+title = { en = "The forgotten call", de = "Der vergessene Aufruf" }
+task = { en = "The program should print `Welcome!`.", de = "Das Programm soll `Welcome!` ausgeben." }
+hint = { en = "What is missing behind the name of the function?", de = "Was fehlt hinter dem Namen der Funktion?" }
+code = "def welcome():\n    return \"Welcome!\"\n\n\nprint(welcome)\n"
+fixed = "def welcome():\n    return \"Welcome!\"\n\n\nprint(welcome())\n"
+expect = "Welcome!"

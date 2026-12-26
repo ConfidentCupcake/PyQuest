@@ -1,0 +1,15 @@
+id = "cafe"
+order = 10
+map = "town"
+title = { en = "Café: classes and objects", de = "Café: Klassen und Objekte" }
+icon = "MilkPot"
+backdrop = "library"
+boss = "GiantFlam"
+npc = "Villager2"
+greeting = { en = "Our coffee machine is broken, and only your classes can bring it back to life. Downstairs: one class. Upstairs: objects that work together.", de = "Unsere Kaffeemaschine ist kaputt, und nur deine Klassen können sie wiederbeleben. Unten: eine Klasse. Oben: Objekte, die zusammenarbeiten." }
+projects = ["coffee", "loyalty"]
+rules = [
+  { en = "The class is the plan, the object is the thing.", de = "Die Klasse ist der Bauplan, das Objekt das Ding." },
+  { en = "`self` is the object that the method was called on.", de = "`self` ist das Objekt, dessen Methode aufgerufen wurde." },
+  { en = "An attribute of the class is shared by all its objects.", de = "Ein Attribut der Klasse teilen sich alle ihre Objekte." },
+]

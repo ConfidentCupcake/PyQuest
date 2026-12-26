@@ -1,0 +1,38 @@
+title = { en = "Your own game", de = "Dein eigenes Spiel" }
+files = ["README.md", "game.py"]
+needs = ["pygame"]
+[task]
+en = """Build your own game with pygame-ce. What it is about is entirely up to you.
+
+So that the checks can start it, `game.py` needs this frame:
+
+- `TITLE`, the name of your game, and `SIZE`, the size of the window
+- a class `Game` with `handle(event)`, `update(dt)`, `draw(screen)` and the attribute `running`
+- after a `pygame.QUIT` event, `running` is `False`
+- the main loop only starts under `if __name__ == "__main__":`
+
+In `README.md` (**F2** switches) you find a checklist. Replace `[ ]` with `[x]` when a point is done. Describe your game there and name the makers of pictures and sounds.
+
+The checks play your game without a window: 60 calm frames, then wild key presses. It must not crash.
+
+Your finished game gets a berth in the harbour, with your title on the ship!"""
+de = """Bau dein eigenes Spiel mit pygame-ce. Worum es geht, bestimmst ganz allein du.
+
+Damit die Prüfung es starten kann, braucht `game.py` diesen Rahmen:
+
+- `TITLE`, der Name deines Spiels, und `SIZE`, die Größe des Fensters
+- eine Klasse `Game` mit `handle(event)`, `update(dt)`, `draw(screen)` und dem Attribut `running`
+- nach einem `pygame.QUIT`-Ereignis ist `running` gleich `False`
+- die Hauptschleife startet nur unter `if __name__ == "__main__":`
+
+In `README.md` (**F2** wechselt) findest du eine Checkliste. Ersetze `[ ]` durch `[x]`, wenn ein Punkt erledigt ist. Beschreib dort dein Spiel und nenne, von wem Bilder und Töne sind.
+
+Die Prüfung spielt dein Spiel ohne Fenster: 60 ruhige Bilder, dann wilde Tastendrücke. Es darf nicht abstürzen.
+
+Dein fertiges Spiel bekommt einen Liegeplatz im Hafen, mit deinem Titel am Schiff!"""
+[[hints]]
+en = "Start with one rectangle that you can steer. Then a second one that you have to catch or avoid. That is already a game."
+de = "Beginne mit einem Rechteck, das du steuern kannst. Dann ein zweites, das du fangen oder meiden musst. Das ist schon ein Spiel."
+[[hints]]
+en = "`pygame.key.get_pressed()` in `update` is good for steering, `KEYDOWN` in `handle` for single key presses."
+de = "`pygame.key.get_pressed()` in `update` ist gut zum Steuern, `KEYDOWN` in `handle` für einzelne Tastendrücke."

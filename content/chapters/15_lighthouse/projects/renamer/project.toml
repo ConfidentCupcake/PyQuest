@@ -1,0 +1,18 @@
+title = { en = "Rename a variable", de = "Eine Variable umbenennen" }
+optional = true
+
+[task]
+en = """Every good editor can rename a variable. A plain `replace` would also change texts, comments and parts of longer names. Write `rename(code, old, new)`: only the **name** `old` becomes `new`.
+
+`rename('n = 1  # n\\nprint("n", n)', "n", "size")` gives `size = 1  # n` and `print("n", size)`."""
+de = """Jeder gute Editor kann eine Variable umbenennen. Ein einfaches `replace` würde auch Texte, Kommentare und Teile längerer Namen ändern. Schreib `rename(code, old, new)`: Nur der **Name** `old` wird zu `new`.
+
+`rename('n = 1  # n\\nprint("n", n)', "n", "size")` ergibt `size = 1  # n` und `print("n", size)`."""
+
+[[hints]]
+en = "`tokenize.generate_tokens` tells you the type and the place of every word."
+de = "`tokenize.generate_tokens` nennt dir Art und Stelle jedes Wortes."
+
+[[hints]]
+en = "Change the last place first. Then the earlier places stay right."
+de = "Ändere die letzte Stelle zuerst. Dann stimmen die früheren Stellen noch."

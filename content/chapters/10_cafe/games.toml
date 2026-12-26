@@ -1,0 +1,101 @@
+[[trace]]
+code = "class Tank:\n    def __init__(self, amount):\n        self.amount = amount\n\ntank = Tank(50)\nspare = tank\nspare.amount -= 20\nleft = tank.amount\ntank = Tank(left * 2)\ntotal = tank.amount + spare.amount\nprint(total)"
+rules = [
+  { en = "`spare = tank` is a second name for the same object.", de = "`spare = tank` ist ein zweiter Name für dasselbe Objekt." },
+  { en = "`Tank(...)` always builds a new object.", de = "`Tank(...)` baut immer ein neues Objekt." },
+]
+[[lines]]
+code = "class Counter:\n    def __init__(self):\n        self.count = 0\n    def press(self):\n        self.count += 1\nbutton = Counter()\nbutton.press()\nbutton.press()\nprint(button.count)"
+output = "2"
+rules = [
+  { en = "Methods are indented inside the class.", de = "Methoden sind in der Klasse eingerückt." },
+  { en = "An object must exist before you call its methods.", de = "Ein Objekt muss es geben, bevor du seine Methoden aufrufst." },
+]
+[[bug]]
+title = { en = "The cup without a memory", de = "Die Tasse ohne Gedächtnis" }
+task = { en = "After filling twice, the program should print `80`. It prints `0`.", de = "Nach zweimal Füllen soll das Programm `80` ausgeben. Es kommt `0` heraus." }
+hint = { en = "Is `content` in `fill` an attribute of the object, or just a local variable?", de = "Ist `content` in `fill` ein Attribut des Objekts oder nur eine lokale Variable?" }
+code = "class Cup:\n    def __init__(self):\n        self.content = 0\n\n    def fill(self, amount):\n        content = self.content + amount\n\n\ncup = Cup()\ncup.fill(50)\ncup.fill(30)\nprint(cup.content)\n"
+fixed = "class Cup:\n    def __init__(self):\n        self.content = 0\n\n    def fill(self, amount):\n        self.content += amount\n\n\ncup = Cup()\ncup.fill(50)\ncup.fill(30)\nprint(cup.content)\n"
+expect = "80"
+[[bug]]
+title = { en = "Everybody's order", de = "Die Bestellung aller" }
+task = { en = "Ann orders tea, Ben orders cake. The program should print `['tea']` and then `['cake']`.", de = "Ann bestellt Tee, Ben Kuchen. Das Programm soll `['tea']` und dann `['cake']` ausgeben." }
+hint = { en = "How many lists exist for two orders?", de = "Wie viele Listen gibt es bei zwei Bestellungen?" }
+code = "class Order:\n    items = []\n\n    def add(self, item):\n        self.items.append(item)\n\n\nann = Order()\nben = Order()\nann.add(\"tea\")\nben.add(\"cake\")\nprint(ann.items)\nprint(ben.items)\n"
+fixed = "class Order:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\n\nann = Order()\nben = Order()\nann.add(\"tea\")\nben.add(\"cake\")\nprint(ann.items)\nprint(ben.items)\n"
+expect = "['tea']\n['cake']"
+
+# --- Error Trainer ---
+[[errors]]
+code = "class Cup:\n    def __init__(self, size):\n        self.size = size\n\ncup = Cup()\nprint(cup.size)"
+fixes = [
+  "cup = Cup(3)",
+  "cup = Cup",
+  "cup = Cup.size",
+]
+output = "3"
+why = { en = "`__init__` wants a value for `size`.", de = "`__init__` möchte einen Wert für `size`." }
+[[errors]]
+code = "class Dog:\n    def __init__(self, name):\n        name = name\n\nprint(Dog(\"Rex\").name)"
+at = 3
+fixes = [
+  "        self.name = name",
+  "        name.self = name",
+  "        Dog = name",
+]
+output = "Rex"
+why = { en = "Only `self.name` belongs to the object. `name` alone is gone after `__init__`.", de = "Nur `self.name` gehört zum Objekt. `name` allein ist nach `__init__` weg." }
+[[errors]]
+code = "class Dog:\n    def bark():\n        return \"Woof\"\n\nprint(Dog().bark())"
+at = 2
+fixes = [
+  "    def bark(self):",
+  "    def bark(self, name):",
+  "    def self.bark():",
+]
+output = "Woof"
+why = { en = "Python passes the object along with every call. `self` receives it.", de = "Python gibt bei jedem Aufruf das Objekt mit. `self` nimmt es entgegen." }
+
+# --- family ---
+[[family]]
+code = "class Drink:\n    def name(self):\n        return \"drink\"\n\n    def pour(self):\n        return \"splash\"\n\n\nclass Coffee(Drink):\n    def name(self):\n        return \"coffee\"\n\n\nclass Latte(Coffee):\n    def foam(self):\n        return \"white\""
+asks = ["Latte().name", "Latte().pour", "Latte().foam", "Coffee().foam", "Drink().name"]
+rules = [
+  { en = "Python looks in the object's own class first.", de = "Python sucht zuerst in der eigenen Klasse des Objekts." },
+  { en = "Then in the class in brackets, and so on.", de = "Dann in der Klasse in den Klammern und so weiter." },
+  { en = "If nobody has it, there is an `AttributeError`.", de = "Hat sie niemand, gibt es einen `AttributeError`." },
+]
+
+[[family]]
+code = "class Person:\n    def greet(self):\n        return \"Hi\"\n\n\nclass Waiter(Person):\n    def serve(self):\n        return \"Here you are\"\n\n\nclass Guest(Person):\n    def greet(self):\n        return \"Hello\"\n\n    def pay(self):\n        return 5"
+asks = ["Waiter().greet", "Guest().greet", "Guest().serve", "Waiter().pay", "Waiter().serve"]
+
+[[family]]
+code = "class Cake:\n    def price(self):\n        return 4\n\n    def label(self):\n        return f\"{self.price()} Euro\"\n\n\nclass BigCake(Cake):\n    def price(self):\n        return 7\n\n\nclass Pie(Cake):\n    def bake(self):\n        return \"hot\""
+asks = ["BigCake().label", "BigCake().price", "Pie().price", "BigCake().bake", "Cake().bake"]
+
+# --- trace ---
+[[trace]]
+code = "class Cup:\n    def __init__(self):\n        self.sugar = 1\n    def stir(self, more):\n        self.sugar += more\n        return self.sugar\n\nmine = Cup()\nyours = Cup()\nfirst = mine.stir(2)\nsecond = mine.stir(1)\nthird = yours.stir(0)\nprint(first, second, third)"
+
+[[trace]]
+code = "class Menu:\n    count = 0\n    def __init__(self):\n        Menu.count += 1\n        self.number = Menu.count\n\nlunch = Menu()\ndinner = Menu()\na = lunch.number\nb = dinner.number\nprint(a, b, Menu.count)"
+
+# --- lines ---
+[[lines]]
+code = "class Drink:\n    def __init__(self, name):\n        self.name = name\n    def __str__(self):\n        return self.name.title()\nprint(Drink(\"hot tea\"))"
+output = "Hot Tea"
+
+[[lines]]
+code = "class Till:\n    def __init__(self):\n        self.money = 0\n    def pay(self, amount):\n        if amount < 0:\n            raise ValueError(\"negative\")\n        self.money += amount\ntill = Till()\ntill.pay(4)\nprint(till.money)"
+output = "4"
+
+# --- bug ---
+[[bug]]
+title = { en = "The parent was forgotten", de = "Die Oberklasse vergessen" }
+task = { en = "The program should print `Latte 4`.", de = "Das Programm soll `Latte 4` ausgeben." }
+hint = { en = "Who sets `name`?", de = "Wer setzt `name`?" }
+code = "class Drink:\n    def __init__(self, name):\n        self.name = name\n\n\nclass Coffee(Drink):\n    def __init__(self, name, price):\n        self.price = price\n\n\ncup = Coffee(\"Latte\", 4)\nprint(cup.name, cup.price)\n"
+fixed = "class Drink:\n    def __init__(self, name):\n        self.name = name\n\n\nclass Coffee(Drink):\n    def __init__(self, name, price):\n        super().__init__(name)\n        self.price = price\n\n\ncup = Coffee(\"Latte\", 4)\nprint(cup.name, cup.price)\n"
+expect = "Latte 4"

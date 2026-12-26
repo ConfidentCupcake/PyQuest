@@ -1,27 +1,32 @@
-"""A screen with a heading one line of text, Enter or goes back."""
+"""A small window with a heading and a text. Enter or Esc closes it."""
+
 import pygame
 
 from pyquest import settings
-from pyquest.states.base import ENTER_KEYS, State
-from pyquest.ui.text import draw_text
+from pyquest.states.base import WIDTH, State
+from pyquest.ui.panel import draw_panel
 
 
 class MessageState(State):
+    opaque = False
+
     def __init__(self, app, heading: str, text: str):
         super().__init__(app)
-        self.heading, self.text = heading, text
-        self.heading_font = pygame.font.Font(None, 56)
-        self.font = pygame.font.Font(None, 32)
-        self.small = pygame.font.Font(None, 26)
-        
+        self.title, self.body = heading, text
+
     def handle(self, event):
-        if event.type == pygame.KEYDOWN and (event.key in ENTER_KEYS or event.key == pygame.K_ESCAPE):
+        if (
+            self.is_enter(event)
+            or self.pressed(event, pygame.K_ESCAPE)
+            or event.type == pygame.MOUSEBUTTONDOWN
+        ):
+            self.sound("back")
             self.app.pop()
 
-    def draw(self, screen):
-        screen.fill(settings.BACKGROUND)
-        center_x = screen.get_width() // 2
-        draw_text(screen, self.heading_font, self.heading, settings.ACCENT, center=(center_x, 200))
-        draw_text(screen, self.font, self.text, settings.TEXT, center=(center_x, 270))
-        draw_text(screen, self.small, "Enter or Esc: back", settings.DIM,
-                  midbottom=(center_x, screen.get_height() - 20))
+    def draw_world(self, world):
+        draw_panel(world, (90, 80, 300, 100))
+        self.heading(self.title, 12, center=(WIDTH // 2, 98))
+
+    def draw_screen(self, screen):
+        self.rich(screen, self.body, (104, 114, 272, 46), 8)
+        self.text(screen, "Enter", 7, settings.DIM, center=(WIDTH // 2, 170))

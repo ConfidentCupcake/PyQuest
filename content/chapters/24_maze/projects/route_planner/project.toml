@@ -1,0 +1,39 @@
+title = { en = "The route planner", de = "Der Routenplaner" }
+
+[task]
+en = """Who walks to the lighthouse in the shortest time? `roads.txt` holds the roads of the PyQuest town, one per line: `school, gym, 4` means 4 minutes, in **both** directions.
+
+Write in `main.py`:
+
+- `read_roads(path)` returns a dictionary such as `{"school": {"gym": 4, ...}, "gym": {"school": 4, ...}}`. Empty lines and lines with `#` do not count.
+- `stops(roads, start, goal)` returns the way with the **fewest stops** as a list, with start and goal.
+- `fastest(roads, start, goal)` returns `(minutes, way)`: the way that takes the least time.
+- If there is no way, both return `None`.
+
+`main.py` then asks for start and goal and prints the fastest way.
+
+**Extra:** `reachable(roads, start, minutes)` returns a sorted list of all other places that can be reached in this time."""
+de = """Wer ist am schnellsten beim Leuchtturm? In `roads.txt` stehen die Straßen der PyQuest-Stadt, eine pro Zeile: `school, gym, 4` heißt 4 Minuten, in **beide** Richtungen.
+
+Schreib in `main.py`:
+
+- `read_roads(path)` gibt ein Dictionary zurück, etwa `{"school": {"gym": 4, ...}, "gym": {"school": 4, ...}}`. Leere Zeilen und Zeilen mit `#` zählen nicht.
+- `stops(roads, start, goal)` gibt den Weg mit den **wenigsten Stationen** als Liste zurück, mit Start und Ziel.
+- `fastest(roads, start, goal)` gibt `(minuten, weg)` zurück: den Weg, der am wenigsten Zeit braucht.
+- Gibt es keinen Weg, geben beide `None` zurück.
+
+`main.py` fragt danach nach Start und Ziel und gibt den schnellsten Weg aus.
+
+**Extra:** `reachable(roads, start, minutes)` gibt eine sortierte Liste aller anderen Orte zurück, die in dieser Zeit erreichbar sind."""
+
+[[hints]]
+en = "`setdefault(first, {})[second] = minutes` works in both directions, one line for each."
+de = "`setdefault(first, {})[second] = minutes` geht für beide Richtungen, je eine Zeile."
+
+[[hints]]
+en = "`stops` is the BFS from the lesson: a `deque` of ways."
+de = "`stops` ist die Breitensuche aus der Lektion: ein `deque` aus Wegen."
+
+[[hints]]
+en = "For `fastest`, put `(minutes, way)` into a `heapq`. The smallest comes out first."
+de = "Leg für `fastest` Paare `(minuten, weg)` in einen `heapq`. Das kleinste kommt zuerst heraus."

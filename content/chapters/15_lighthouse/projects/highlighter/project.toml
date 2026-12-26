@@ -1,0 +1,51 @@
+title = { en = "Syntax highlighter", de = "Syntax-Highlighter" }
+[task]
+en = """Write `highlight(code)` in `highlighter.py`. It returns a list of pieces:
+
+`(row, start, end, kind)`
+
+Rows count from 1, columns from 0, and `end` is not included. For `x = 5` that is `[(1, 0, 1, "plain"), (1, 2, 3, "operator"), (1, 4, 5, "number")]`.
+
+The kinds:
+
+- `"keyword"`, `"builtin"` (such as `print`), `"def"` (a name directly after `def` or `class`), `"plain"` for all other names
+- `"string"`, `"number"`, `"comment"`, `"operator"`
+
+Rules:
+
+- A string over several lines gives one piece per line.
+- Unfinished code never crashes: return the pieces found so far.
+- An empty text gives an empty list.
+
+When you are done, switch on **Your own highlighter** in the settings: the game's editor then uses your colours!
+
+**Extra:** `"decorator"` for `@` and the name directly after it, at the start of a line."""
+de = """Schreib `highlight(code)` in `highlighter.py`. Die Funktion gibt eine Liste von Stücken zurück:
+
+`(zeile, start, ende, art)`
+
+Zeilen zählen ab 1, Spalten ab 0, und `ende` ist nicht mehr dabei. Für `x = 5` ist das `[(1, 0, 1, "plain"), (1, 2, 3, "operator"), (1, 4, 5, "number")]`.
+
+Die Arten:
+
+- `"keyword"`, `"builtin"` (etwa `print`), `"def"` (ein Name direkt nach `def` oder `class`), `"plain"` für alle anderen Namen
+- `"string"`, `"number"`, `"comment"`, `"operator"`
+
+Regeln:
+
+- Ein String über mehrere Zeilen ergibt ein Stück pro Zeile.
+- Unfertiger Code stürzt nie ab: Gib die Stücke zurück, die du bis dahin hast.
+- Ein leerer Text ergibt eine leere Liste.
+
+Wenn du fertig bist, schalte in den Einstellungen **Dein eigener Highlighter** ein: Dann benutzt der Editor des Spiels deine Farben!
+
+**Extra:** `"decorator"` für `@` und den Namen direkt dahinter, am Anfang einer Zeile."""
+[[hints]]
+en = "Start with the lesson about unfinished code: a loop over `tokenize.generate_tokens(...)` inside a `try`."
+de = "Beginne mit der Lektion über unfertigen Code: eine Schleife über `tokenize.generate_tokens(...)` in einem `try`."
+[[hints]]
+en = "A dictionary covers most types: `{tokenize.NUMBER: \"number\", tokenize.STRING: \"string\", tokenize.COMMENT: \"comment\", tokenize.OP: \"operator\"}`."
+de = "Ein Dictionary deckt die meisten Arten ab: `{tokenize.NUMBER: \"number\", tokenize.STRING: \"string\", tokenize.COMMENT: \"comment\", tokenize.OP: \"operator\"}`."
+[[hints]]
+en = "From Python 3.12 on, an f-string consists of several tokens. Their names start with `FSTRING`: `tokenize.tok_name[token.type].startswith(\"FSTRING\")`."
+de = "Seit Python 3.12 besteht ein f-String aus mehreren Tokens. Ihre Namen beginnen mit `FSTRING`: `tokenize.tok_name[token.type].startswith(\"FSTRING\")`."

@@ -1,0 +1,177 @@
+[[q]]
+kind = "text"
+ask = { en = "Which method waits until a thread has finished?", de = "Welche Methode wartet, bis ein Thread fertig ist?" }
+answer = "join"
+accept = ["join()", ".join()"]
+why = { en = "start() begins, join() waits.", de = "start() beginnt, join() wartet." }
+[[q]]
+kind = "text"
+ask = { en = "Heavy calculating on several cores: threads or processes?", de = "Schweres Rechnen auf mehreren Kernen: Threads oder Prozesse?" }
+answer = "processes"
+accept = ["prozesse", "process", "prozess"]
+why = { en = "Normally only one thread at a time runs Python code.", de = "Normalerweise führt immer nur ein Thread Python-Code aus." }
+[[q]]
+kind = "text"
+ask = { en = "Waiting for 20 web pages: threads or processes?", de = "Auf 20 Webseiten warten: Threads oder Prozesse?" }
+answer = "threads"
+accept = ["thread"]
+why = { en = "Waiting costs no calculating time, and threads are light.", de = "Warten kostet keine Rechenzeit, und Threads sind leicht." }
+[[q]]
+kind = "text"
+ask = { en = "What lets only one thread at a time into a block? (class name)", de = "Was lässt immer nur einen Thread in einen Block? (Klassenname)" }
+answer = "Lock"
+accept = ["threading.Lock"]
+why = { en = "Use it with with.", de = "Benutze ihn mit with." }
+[[q]]
+kind = "text"
+ask = { en = "Which word pauses an async function until something is ready?", de = "Welches Wort hält eine async-Funktion an, bis etwas fertig ist?" }
+answer = "await"
+level = 2
+why = { en = "Meanwhile, other tasks can run.", de = "Inzwischen können andere Aufgaben laufen." }
+[[q]]
+kind = "text"
+ask = { en = "Which exit code does a program have when everything went well?", de = "Welchen Exit-Code hat ein Programm, wenn alles gut ging?" }
+answer = "0"
+level = 2
+why = { en = "Every other number means a problem.", de = "Jede andere Zahl bedeutet ein Problem." }
+[[q]]
+kind = "prints"
+code = "import queue\n\nq = queue.Queue()\nq.put(\"a\")\nq.put(\"b\")\nprint(q.get(), q.qsize())"
+answer = "a 1"
+level = 3
+why = { en = "First in, first out. One is left.", de = "Wer zuerst kommt, geht zuerst. Eins bleibt übrig." }
+[[q]]
+kind = "prints"
+code = "import threading\n\nt = threading.Thread(target=lambda: print(\"A\"))\nt.start()\nt.join()\nprint(\"B\")"
+answer = "A\nB"
+level = 2
+why = { en = "join waits, so B always comes second.", de = "join wartet, deshalb kommt B immer danach." }
+[[q]]
+kind = "prints"
+code = "from concurrent.futures import ThreadPoolExecutor\n\nwith ThreadPoolExecutor() as pool:\n    print(list(pool.map(abs, [-1, 2, -3])))"
+answer = "[1, 2, 3]"
+level = 2
+why = { en = "map keeps the order of the tasks.", de = "map behält die Reihenfolge der Aufgaben." }
+[[q]]
+kind = "prints"
+code = "import asyncio\n\nasync def f():\n    return 5\n\nprint(asyncio.run(f()) + 1)"
+answer = "6"
+level = 2
+why = { en = "asyncio.run runs the task and gives its result.", de = "asyncio.run führt die Aufgabe aus und liefert das Ergebnis." }
+[[q]]
+kind = "error"
+code = "import queue\n\nqueue.Queue().get(timeout=0.01)"
+answer = "Empty"
+accept = ["queue.Empty"]
+why = { en = "Nothing arrived in time.", de = "Es kam rechtzeitig nichts an." }
+[[q]]
+kind = "error"
+code = "import threading\n\nt = threading.Thread(target=print)\nt.join()"
+answer = "RuntimeError"
+why = { en = "A thread must be started before you can wait for it.", de = "Ein Thread muss gestartet sein, bevor man auf ihn warten kann." }
+[[q]]
+kind = "prints"
+code = "import queue\n\nq = queue.Queue()\nfor n in (3, 1, 2):\n    q.put(n)\nprint(q.get())"
+answer = "3"
+why = { en = "First in, first out.", de = "Wer zuerst kommt, geht zuerst." }
+[[q]]
+kind = "prints"
+code = "import queue\n\nq = queue.PriorityQueue()\nfor n in (3, 1, 2):\n    q.put(n)\nprint(q.get())"
+answer = "1"
+level = 2
+why = { en = "A PriorityQueue gives the smallest first.", de = "Eine PriorityQueue gibt das Kleinste zuerst." }
+[[q]]
+kind = "prints"
+code = "import queue\n\nq = queue.LifoQueue()\nfor n in (3, 1, 2):\n    q.put(n)\nprint(q.get())"
+answer = "2"
+level = 3
+why = { en = "Last in, first out, like a pile of plates.", de = "Zuletzt hinein, zuerst heraus, wie ein Tellerstapel." }
+[[q]]
+kind = "prints"
+code = "from threading import Thread\n\nfound = []\nt = Thread(target=found.append, args=(7,))\nt.start()\nt.join()\nprint(found)"
+answer = "[7]"
+level = 2
+why = { en = "args is a tuple, so (7,) needs its comma.", de = "args ist ein Tupel, also braucht (7,) sein Komma." }
+[[q]]
+kind = "prints"
+code = "from threading import Lock\n\nlock = Lock()\nwith lock:\n    print(lock.locked(), end=\" \")\nprint(lock.locked())"
+answer = "True False"
+level = 2
+why = { en = "with closes the lock and opens it again.", de = "with schließt das Lock und öffnet es wieder." }
+[[q]]
+kind = "prints"
+code = "import asyncio\n\nasync def f(n):\n    await asyncio.sleep(0)\n    return n * 2\n\nasync def main():\n    print(await asyncio.gather(f(1), f(2)))\n\nasyncio.run(main())"
+answer = "[2, 4]"
+level = 3
+why = { en = "gather keeps the order of the calls.", de = "gather behält die Reihenfolge der Aufrufe." }
+[[q]]
+kind = "prints"
+code = "import asyncio\n\nasync def main():\n    print(\"A\", end=\"\")\n    await asyncio.sleep(0)\n    print(\"B\", end=\"\")\n\nasyncio.run(main())\nprint(\"C\")"
+answer = "ABC"
+level = 2
+why = { en = "run waits until main is finished.", de = "run wartet, bis main fertig ist." }
+[[q]]
+kind = "prints"
+code = "import asyncio\n\nasync def f():\n    return 1\n\nx = f()\nprint(type(x).__name__)\nx.close()"
+answer = "coroutine"
+level = 3
+why = { en = "The call alone starts nothing.", de = "Der Aufruf allein startet noch nichts." }
+[[q]]
+kind = "prints"
+code = "from concurrent.futures import ThreadPoolExecutor\n\nwith ThreadPoolExecutor(2) as pool:\n    print(list(pool.map(len, [\"a\", \"bcd\"])))"
+answer = "[1, 3]"
+level = 2
+why = { en = "pool.map gives the results in the old order.", de = "pool.map gibt die Ergebnisse in der alten Reihenfolge." }
+[[q]]
+kind = "prints"
+code = "from concurrent.futures import ThreadPoolExecutor\n\nwith ThreadPoolExecutor() as pool:\n    job = pool.submit(pow, 2, 5)\nprint(job.result())"
+answer = "32"
+level = 3
+why = { en = "submit starts pow(2, 5) and hands you a receipt.", de = "submit startet pow(2, 5) und gibt dir einen Abholschein." }
+[[q]]
+kind = "error"
+code = "from threading import Thread\n\nt = Thread(target=print)\nt.start()\nt.join()\nt.start()"
+answer = "RuntimeError"
+level = 3
+why = { en = "A thread can be started only once.", de = "Ein Thread lässt sich nur einmal starten." }
+[[q]]
+kind = "error"
+code = "import queue\n\nq = queue.Queue(maxsize=1)\nq.put(1)\nq.put(2, block=False)"
+answer = "Full"
+level = 2
+why = { en = "There is room for only one entry.", de = "Es ist nur für einen Eintrag Platz." }
+[[q]]
+kind = "error"
+code = "from concurrent.futures import ThreadPoolExecutor\n\nwith ThreadPoolExecutor() as pool:\n    pool.submit(int, \"x\").result()"
+answer = "ValueError"
+level = 3
+why = { en = "The error appears when you ask for the result.", de = "Der Fehler erscheint, wenn du nach dem Ergebnis fragst." }
+[[q]]
+kind = "type"
+code = "import subprocess\nimport sys\nsubprocess.run([sys.executable, \"-c\", \"\"]).returncode"
+answer = "int"
+level = 2
+why = { en = "The exit code is a number.", de = "Der Exit-Code ist eine Zahl." }
+[[q]]
+kind = "text"
+ask = { en = "What is it called when two threads wait for each other forever?", de = "Wie heißt es, wenn zwei Threads für immer aufeinander warten?" }
+answer = "deadlock"
+why = { en = "Each holds a lock that the other one needs.", de = "Jeder hält ein Lock, das der andere braucht." }
+[[q]]
+kind = "text"
+ask = { en = "Which method starts a thread?", de = "Welche Methode startet einen Thread?" }
+answer = "start"
+accept = ["start()"]
+why = { en = "run would do the work in the same thread.", de = "run würde die Arbeit im selben Thread machen." }
+[[q]]
+kind = "text"
+ask = { en = "Which function starts an async program? `asyncio. ...`", de = "Welche Funktion startet ein async-Programm? `asyncio. ...`" }
+answer = "run"
+accept = ["run()", "asyncio.run"]
+why = { en = "asyncio.run(main())", de = "asyncio.run(main())" }
+[[q]]
+kind = "text"
+ask = { en = "Which argument of `subprocess.run` catches the output? `capture_... =True`", de = "Welches Argument von `subprocess.run` fängt die Ausgabe? `capture_... =True`" }
+answer = "output"
+accept = ["capture_output"]
+why = { en = "Then it is in result.stdout.", de = "Dann steht sie in result.stdout." }

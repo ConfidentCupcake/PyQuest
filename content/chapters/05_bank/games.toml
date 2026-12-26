@@ -1,0 +1,123 @@
+[[machine]]
+kind = "lock"
+task = { en = "The code of the vault is the numbers from **1 to 5**. Print them with a loop, one per line.", de = "Der Code des Tresors sind die Zahlen von **1 bis 5**. Gib sie mit einer Schleife aus, eine pro Zeile." }
+starter = "for number in range(5):\n    print(number)\n"
+solution = "for number in range(1, 6):\n    print(number)\n"
+items = [{}]
+wanted = [1, 2, 3, 4, 5]
+rules = [
+  { en = "Every number that your loop prints turns the next dial.", de = "Jede Zahl, die deine Schleife ausgibt, dreht das nächste Rad." },
+  { en = "`range` stops **before** its end. That is where most mistakes happen.", de = "`range` hört **vor** seinem Ende auf. Dort passieren die meisten Fehler." },
+  { en = "You can try as often as you like.", de = "Du darfst beliebig oft probieren." },
+]
+[[machine]]
+kind = "lock"
+task = { en = "New code: every **third** number from **4 to 20**, starting with 4.", de = "Neuer Code: jede **dritte** Zahl von **4 bis 20**, beginnend mit 4." }
+starter = "for number in range(4, 20):\n    print(number)\n"
+solution = "for number in range(4, 21, 3):\n    print(number)\n"
+items = [{}]
+wanted = [4, 7, 10, 13, 16, 19]
+[[machine]]
+kind = "lock"
+task = { en = "The last lock: start with **100** and halve it with `//` as long as it is greater than 0. Print every value, also the 100.", de = "Das letzte Schloss: Beginne mit **100** und halbiere mit `//`, solange die Zahl größer als 0 ist. Gib jeden Wert aus, auch die 100." }
+starter = "number = 100\n"
+solution = "number = 100\nwhile number > 0:\n    print(number)\n    number //= 2\n"
+items = [{}]
+wanted = [100, 50, 25, 12, 6, 3, 1]
+
+[[trace]]
+code = "total = 0\nfor n in [4, 1, 3]:\n    if n > 2:\n        total += n\nprint(total)"
+rules = [
+  { en = "The loop variable gets a new value in every round.", de = "Die Schleifenvariable bekommt in jeder Runde einen neuen Wert." },
+  { en = "After the loop, the variables keep their last value.", de = "Nach der Schleife behalten die Variablen ihren letzten Wert." },
+]
+[[trace]]
+code = "n = 13\nsteps = 0\nwhile n > 2:\n    n = n // 2\n    steps += 1\nprint(steps)"
+[[trace]]
+code = "word = \"\"\nfor letter in \"tin\":\n    word = letter + word\nprint(word)"
+
+[[lines]]
+code = "biggest = 0\nfor n in [3, 9, 4]:\n    if n > biggest:\n        biggest = n\nprint(biggest)"
+output = "9"
+rules = [
+  { en = "What happens only once belongs in front of or behind the loop.", de = "Was nur einmal passiert, gehört vor oder hinter die Schleife." },
+  { en = "What happens in every round is indented.", de = "Was in jeder Runde passiert, ist eingerückt." },
+]
+[[lines]]
+code = "for row in range(1, 4):\n    line = \"\"\n    for column in range(row):\n        line += \"*\"\n    print(line)"
+output = "*\n**\n***"
+
+[[bug]]
+title = { en = "The forgetful sum", de = "Die vergessliche Summe" }
+task = { en = "The program should add 5, 10 and 20 and print `35`. It prints `20`.", de = "Das Programm soll 5, 10 und 20 addieren und `35` ausgeben. Es kommt `20` heraus." }
+hint = { en = "How often does `total = 0` run?", de = "Wie oft läuft `total = 0`?" }
+code = "for coin in [5, 10, 20]:\n    total = 0\n    total += coin\nprint(total)\n"
+fixed = "total = 0\nfor coin in [5, 10, 20]:\n    total += coin\nprint(total)\n"
+expect = "35"
+
+# --- Error Trainer ---
+[[errors]]
+code = "total = 0\nfor n in 4:\n    total += n\nprint(total)"
+fixes = [
+  "for n in range(4):",
+  "for n in [4]:",
+  "for 4 in n:",
+]
+output = "6"
+why = { en = "A single number is no row of values. `range(4)` gives 0, 1, 2 and 3.", de = "Eine einzelne Zahl ist keine Reihe von Werten. `range(4)` ergibt 0, 1, 2 und 3." }
+[[errors]]
+code = "coins = [4, 7]\nfor i in range(3):\n    print(coins[i])"
+at = 2
+fixes = [
+  "for i in range(len(coins)):",
+  "for i in range(1, 3):",
+  "for i in coins:",
+]
+output = "4\n7"
+why = { en = "The loop goes one place too far. `len` always fits.", de = "Die Schleife geht einen Platz zu weit. `len` passt immer." }
+[[errors]]
+code = "text = \"5 euro\"\ncoins = int(text)\nprint(coins + 1)"
+fixes = [
+  "coins = int(text.split()[0])",
+  "coins = int(text[2:])",
+  "coins = float(text)",
+]
+output = "6"
+why = { en = "Only the first word is a number.", de = "Nur das erste Wort ist eine Zahl." }
+
+# --- dial ---
+[[dial]]
+ranges = ["range(5)", "range(1, 6)", "range(3, 8)", "range(10, 13)"]
+rules = [
+  { en = "`range(start, stop, step)`: the stop is never part of it.", de = "`range(start, stop, step)`: Das Ende gehört nie dazu." },
+  { en = "One number means: from 0 up to it.", de = "Eine Zahl allein heißt: von 0 bis dorthin." },
+  { en = "Several answers can be right.", de = "Es kann mehrere richtige Antworten geben." },
+]
+
+[[dial]]
+ranges = ["range(0, 10, 2)", "range(1, 10, 3)", "range(5, 30, 5)", "range(0, 101, 25)"]
+
+[[dial]]
+ranges = ["range(5, 0, -1)", "range(10, 0, -2)", "range(3, -4, -1)", "range(100, 0, -25)"]
+
+# --- lines ---
+[[lines]]
+code = "money = 100\nyears = 0\nwhile money < 150:\n    money += 20\n    years += 1\nprint(years, \"years\")"
+output = "3 years"
+
+# --- bug ---
+[[bug]]
+title = { en = "One coin short", de = "Eine Münze zu wenig" }
+task = { en = "The program should add the numbers from 1 to 5 and print `15`.", de = "Das Programm soll die Zahlen von 1 bis 5 addieren und `15` ausgeben." }
+hint = { en = "Is the end of a `range` part of it?", de = "Gehört das Ende eines `range` dazu?" }
+code = "total = 0\nfor n in range(1, 5):\n    total += n\nprint(total)\n"
+fixed = "total = 0\nfor n in range(1, 6):\n    total += n\nprint(total)\n"
+expect = "15"
+
+[[bug]]
+title = { en = "The early goodbye", de = "Der zu frühe Abschied" }
+task = { en = "The program should find the 8 and print `found`.", de = "Das Programm soll die 8 finden und `found` ausgeben." }
+hint = { en = "When may the program say that something is missing?", de = "Wann darf das Programm sagen, dass etwas fehlt?" }
+code = "for number in [3, 8, 5]:\n    if number == 8:\n        print(\"found\")\n        break\n    else:\n        print(\"missing\")\n        break\n"
+fixed = "for number in [3, 8, 5]:\n    if number == 8:\n        print(\"found\")\n        break\nelse:\n    print(\"missing\")\n"
+expect = "found"

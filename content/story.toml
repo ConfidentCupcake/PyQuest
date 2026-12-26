@@ -1,0 +1,177 @@
+# The story. when: start, map:<map> (first visit), boss:<building> or done:<map>. {name} is the player.
+
+[[scene]]
+when = "start"
+backdrop = "town"
+left = "hero"
+left_name = "hero"
+right = "Woman"
+right_name = { en = "Ada, the teacher", de = "Ada, die Lehrerin" }
+lines = [
+  { who = "right", say = { en = "{name}! Good that you are here. Something strange has happened in our town.", de = "{name}! Gut, dass du da bist. In unserer Stadt ist etwas Seltsames passiert." } },
+  { who = "right", say = { en = "A ghost called Glitch flew over the roofs last night. Wherever it went, programs stopped working. It left a bug in every building.", de = "Letzte Nacht flog ein Geist namens Glitch über die Dächer. Wo er war, funktionieren die Programme nicht mehr. In jedem Gebäude hat er einen Bug zurückgelassen." } },
+  { who = "left", say = { en = "A bug in every building? And nobody can repair them?", de = "Ein Bug in jedem Gebäude? Und niemand kann sie reparieren?" } },
+  { who = "right", say = { en = "Nobody here speaks Python any more. But you can learn it! Start in my school. When you beat the bug at the end, the lights go on again.", de = "Hier spricht niemand mehr Python. Aber du kannst es lernen! Fang in meiner Schule an. Wenn du den Bug am Ende besiegst, gehen die Lichter wieder an." } },
+]
+
+[[scene]]
+when = "boss:school"
+backdrop = "town"
+left = "hero"
+left_name = "hero"
+right = "monster:Spirit"
+right_name = { en = "Glitch", de = "Glitch" }
+lines = [
+  { who = "right", say = { en = "Whooo dares to repair my beautiful chaos?", de = "Weeer wagt es, mein schönes Chaos zu reparieren?" } },
+  { who = "left", say = { en = "I do. The school works again!", de = "Ich. Die Schule läuft wieder!" } },
+  { who = "right", say = { en = "One building! There are many more. You will give up at the first loop. Hihihi!", de = "Ein Gebäude! Es gibt noch viele. Spätestens bei der ersten Schleife gibst du auf. Hihihi!" } },
+]
+
+[[scene]]
+when = "boss:market"
+backdrop = "farm"
+left = "hero"
+left_name = "hero"
+right = "Villager"
+right_name = { en = "Theo from the market", de = "Theo vom Markt" }
+lines = [
+  { who = "right", say = { en = "My lists are in order again! Glitch had cut all the slices one apple too short.", de = "Meine Listen stimmen wieder! Glitch hatte alle Slices um einen Apfel zu kurz geschnitten." } },
+  { who = "left", say = { en = "Did you see where it went?", de = "Hast du gesehen, wohin er geflogen ist?" } },
+  { who = "right", say = { en = "To the bank. But listen: it did not laugh. It looked at the signs above the doors as if it was looking for something.", de = "Zur Bank. Aber hör mal: Gelacht hat er nicht. Er sah sich die Schilder über den Türen an, als würde er etwas suchen." } },
+]
+
+[[scene]]
+when = "boss:library"
+backdrop = "library"
+left = "hero"
+left_name = "hero"
+right = "OldMan"
+right_name = { en = "Emil, the librarian", de = "Emil, der Bibliothekar" }
+lines = [
+  { who = "right", say = { en = "Look at this: a book is missing. The very first programs that were ever written in this town.", de = "Schau mal: Ein Buch fehlt. Die allerersten Programme, die je in dieser Stadt geschrieben wurden." } },
+  { who = "left", say = { en = "Why would a ghost want old programs?", de = "Wozu braucht ein Geist alte Programme?" } },
+  { who = "right", say = { en = "Good question. Glitch does not only break things. It is searching.", de = "Gute Frage. Glitch macht nicht nur Sachen kaputt. Er sucht etwas." } },
+]
+
+[[scene]]
+when = "boss:observatory"
+backdrop = "night"
+left = "monster:Spirit"
+left_name = { en = "Glitch", de = "Glitch" }
+right = "Master"
+right_name = { en = "Noor from the observatory", de = "Noor aus der Sternwarte" }
+lines = [
+  { who = "left", say = { en = "You called my function, and it called me, and I called it ... I was dizzy for days!", de = "Ihr habt meine Funktion aufgerufen, und die mich, und ich sie ... Mir war tagelang schwindlig!" } },
+  { who = "right", say = { en = "That was recursion, dear ghost. It ends when there is a simplest case.", de = "Das war Rekursion, lieber Geist. Sie endet, sobald es einen einfachsten Fall gibt." } },
+  { who = "left", say = { en = "An end? Nobody ever wrote an end for me ...", de = "Ein Ende? Für mich hat nie jemand ein Ende geschrieben ..." } },
+]
+
+[[scene]]
+when = "boss:factory"
+backdrop = "factory"
+left = "hero"
+left_name = "hero"
+right = "RobotGrey"
+right_name = { en = "K-7 from the factory", de = "K-7 aus der Fabrik" }
+lines = [
+  { who = "right", say = { en = "ANALYSIS COMPLETE. GLITCH CONSISTS OF CODE. VERY OLD CODE.", de = "ANALYSE FERTIG. GLITCH BESTEHT AUS CODE. SEHR ALTEM CODE." } },
+  { who = "left", say = { en = "So Glitch is a program? Then somebody has written it!", de = "Glitch ist also ein Programm? Dann hat ihn jemand geschrieben!" } },
+  { who = "right", say = { en = "CORRECT. TO READ IT YOU NEED A LEXER, A PARSER AND PATIENCE. THE PRINTING PRESS IS THE NEXT DOOR.", de = "KORREKT. UM ES ZU LESEN, BRAUCHST DU LEXER, PARSER UND GEDULD. DIE DRUCKEREI IST NEBENAN." } },
+]
+
+[[scene]]
+when = "done:town"
+backdrop = "harbour"
+left = "hero"
+left_name = "hero"
+right = "monster:Spirit"
+right_name = { en = "Glitch", de = "Glitch" }
+music = "finale"
+lines = [
+  { who = "right", say = { en = "All lights are on. You have repaired everything I touched. Even the lighthouse.", de = "Alle Lichter sind an. Du hast alles repariert, was ich berührt habe. Sogar den Leuchtturm." } },
+  { who = "left", say = { en = "Glitch, what are you looking for?", de = "Glitch, was suchst du eigentlich?" } },
+  { who = "right", say = { en = "The one who wrote me. They sailed away from this harbour a long time ago ... and left me half finished.", de = "Den Menschen, der mich geschrieben hat. Vor langer Zeit ist er hier abgefahren ... und hat mich halb fertig zurückgelassen." } },
+  { who = "left", say = { en = "Then the ferry is the right way. Come on!", de = "Dann ist die Fähre der richtige Weg. Komm!" } },
+]
+
+[[scene]]
+when = "map:harbour"
+backdrop = "harbour"
+left = "hero"
+left_name = "hero"
+right = "Knight"
+right_name = { en = "Kaya, head of the guild", de = "Kaya, Leiterin der Gilde" }
+lines = [
+  { who = "right", say = { en = "Welcome to the Harbour! Here it is not a ghost that troubles us. It is the Rust.", de = "Willkommen im Hafen! Bei uns ist kein Geist das Problem, sondern der Rost." } },
+  { who = "right", say = { en = "Our programs still run, but they are slow, tangled and old. Nobody dares to touch them. That is how the Rust grows.", de = "Unsere Programme laufen noch, aber sie sind langsam, verworren und alt. Niemand traut sich, sie anzufassen. So wächst der Rost." } },
+  { who = "left", say = { en = "Then I will clean up. Did somebody who writes ghost programs pass by here?", de = "Dann räume ich auf. Kam hier mal jemand vorbei, der Geisterprogramme schreibt?" } },
+  { who = "right", say = { en = "Hm. In the warehouse there are old lists of passengers. First help us, then I will help you.", de = "Hm. Im Lagerhaus liegen alte Passagierlisten. Hilf erst uns, dann helfe ich dir." } },
+]
+
+[[scene]]
+when = "boss:racetrack"
+backdrop = "ski"
+left = "hero"
+left_name = "hero"
+right = "monster:Octopus"
+right_name = { en = "Rust", de = "Rost" }
+lines = [
+  { who = "right", say = { en = "Slooow ... down. I have rested here for twenty years.", de = "Laaangsam ... Ich ruhe hier seit zwanzig Jahren." } },
+  { who = "left", say = { en = "Your loop inside a loop took twenty years. A dictionary needs a second.", de = "Deine Schleife in der Schleife hat zwanzig Jahre gebraucht. Ein Dictionary braucht eine Sekunde." } },
+  { who = "right", say = { en = "Creeeak! That was my favourite loop!", de = "Knaaarz! Das war meine Lieblingsschleife!" } },
+]
+
+[[scene]]
+when = "boss:warehouse"
+backdrop = "factory"
+left = "hero"
+left_name = "hero"
+right = "Sultan"
+right_name = { en = "Aziz from the warehouse", de = "Aziz aus dem Lagerhaus" }
+lines = [
+  { who = "right", say = { en = "SELECT name FROM passengers WHERE luggage = 'ghost' ... one hit! A person called Mira went to the island.", de = "SELECT name FROM passengers WHERE luggage = 'ghost' ... ein Treffer! Eine Mira ist zur Insel gefahren." } },
+  { who = "left", say = { en = "Mira! So that is who wrote Glitch.", de = "Mira! Von ihr stammt also Glitch." } },
+  { who = "right", say = { en = "The ferry to the island only goes when the Harbour works again. The Rust sits in the machine.", de = "Die Fähre zur Insel fährt erst, wenn der Hafen wieder läuft. Der Rost sitzt in der Maschine." } },
+]
+
+[[scene]]
+when = "done:harbour"
+backdrop = "harbour"
+left = "hero"
+left_name = "hero"
+right = "monster:Octopus"
+right_name = { en = "Rust", de = "Rost" }
+music = "finale"
+lines = [
+  { who = "right", say = { en = "You read us, you tested us, you oiled us. There is no place left for me.", de = "Du hast uns gelesen, getestet und geölt. Für mich ist kein Platz mehr." } },
+  { who = "left", say = { en = "Everybody can stay who is looked after. Will you help me with the ferry to the island?", de = "Wer gepflegt wird, darf bleiben. Hilfst du mir mit der Fähre zur Insel?" } },
+  { who = "right", say = { en = "Creeeak ... well then. All aboard!", de = "Knaaarz ... na gut. Alle an Bord!" } },
+]
+
+[[scene]]
+when = "map:island"
+backdrop = "town"
+left = "monster:Spirit"
+left_name = { en = "Glitch", de = "Glitch" }
+right = "hero"
+right_name = "hero"
+lines = [
+  { who = "left", say = { en = "It smells of old keyboards here. Mira's house must be close!", de = "Hier riecht es nach alten Tastaturen. Miras Haus muss ganz nah sein!" } },
+  { who = "right", say = { en = "First we need a way through the maze, a window, a website ... and somebody who can read very old code.", de = "Erst brauchen wir einen Weg durchs Labyrinth, ein Fenster, eine Webseite ... und jemanden, der sehr alten Code lesen kann." } },
+  { who = "left", say = { en = "Whooo could that be? ... Oh. You!", de = "Weeer könnte das sein? ... Oh. Du!" } },
+]
+
+[[scene]]
+when = "done:island"
+backdrop = "night"
+left = "monster:Spirit"
+left_name = { en = "Glitch", de = "Glitch" }
+right = "OldWoman"
+right_name = { en = "Mira", de = "Mira" }
+music = "finale"
+lines = [
+  { who = "right", say = { en = "Glitch? Is that really you? I looked for you for years. I thought I had deleted you by mistake.", de = "Glitch? Bist du das wirklich? Ich habe dich jahrelang gesucht. Ich dachte, ich hätte dich aus Versehen gelöscht." } },
+  { who = "left", say = { en = "I broke things in the town so that somebody would read programs again. So that somebody would read me.", de = "Ich habe in der Stadt Sachen kaputt gemacht, damit wieder jemand Programme liest. Damit mich jemand liest." } },
+  { who = "right", say = { en = "And somebody did: {name} has understood every line, even my worst names. Now you have an end: return home.", de = "Und jemand hat es getan: {name} hat jede Zeile verstanden, sogar meine schlimmsten Namen. Jetzt hast du ein Ende: return home." } },
+  { who = "left", say = { en = "return home ... That is the most beautiful line I have. Thank you, {name}!", de = "return home ... Das ist die schönste Zeile, die ich habe. Danke, {name}!" } },
+]

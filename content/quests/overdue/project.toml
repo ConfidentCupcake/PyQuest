@@ -1,0 +1,26 @@
+title = { en = "Borrowed and forgotten", de = "Geliehen und vergessen" }
+map = "harbour"
+at = "warehouse"
+person = "OldWoman"
+after = ["observatory", "warehouse"]
+ask = { en = "People borrow my tools and forget to bring them back!", de = "Die Leute leihen mein Werkzeug und vergessen, es zurückzubringen!" }
+
+[task]
+en = """The table `loans` has the columns `person`, `tool`, `due` (a date such as `2030-05-01`) and `back` (0 or 1).
+
+Write `overdue(db, today)`. `db` is an open `sqlite3` connection. It returns a list of pairs `(person, number)`: everybody who has tools that were due **before** `today` and are not back. The person with most of them comes first; if two have the same number, the names are sorted.
+
+Use `?` for the date, never an f-string."""
+de = """Die Tabelle `loans` hat die Spalten `person`, `tool`, `due` (ein Datum wie `2030-05-01`) und `back` (0 oder 1).
+
+Schreibe `overdue(db, today)`. `db` ist eine offene `sqlite3`-Verbindung. Sie liefert eine Liste von Paaren `(person, Anzahl)`: alle, die Werkzeug haben, das **vor** `today` fällig war und nicht zurück ist. Wer am meisten hat, kommt zuerst; bei gleicher Anzahl zählt der Name.
+
+Benutze `?` für das Datum, niemals einen f-String."""
+
+[[hints]]
+en = "`SELECT person, COUNT(*) FROM loans WHERE ... GROUP BY person`"
+de = "`SELECT person, COUNT(*) FROM loans WHERE ... GROUP BY person`"
+
+[[hints]]
+en = "`ORDER BY COUNT(*) DESC, person`"
+de = "`ORDER BY COUNT(*) DESC, person`"

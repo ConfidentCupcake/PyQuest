@@ -1,0 +1,53 @@
+title = { en = "Coffee machine", de = "Kaffeemaschine" }
+files = ["drinks.py", "parts.py", "machine.py"]
+show = "coffee"
+[task]
+en = """Bring the café's machine to life, in three files (**F2** switches).
+
+**drinks.py**: a class `Drink` with `name`, `price` (in cents), `beans`, `water`, `milk`, `sugar`, and a list `MENU` with three drinks:
+
+`espresso    150   18   50    0  0`
+`latte       250   24  200  150  5`
+`cappuccino  300   24  250  100  5`
+
+**parts.py**: the errors `OutOfStock` and `NotEnoughMoney`, and a class `Stock` that keeps the ingredients.
+
+**machine.py**: the class `CoffeeMachine`. These names are fixed, everything behind them is your design:
+
+- a new machine has 100 beans, 1000 water, 500 milk, 30 sugar
+- `order(name, cents)` sells a drink and returns the change
+- it raises `NotEnoughMoney` or `OutOfStock`; then **nothing** is used up and no money is kept
+- an unknown name raises `ValueError`
+- `report()` returns a dictionary with `beans`, `water`, `milk`, `sugar` and `money`
+- `refill()` fills the ingredients up again, the money stays
+
+When all checks pass, press **F7**: the real machine in the café runs your code!"""
+de = """Erwecke die Maschine im Café zum Leben, in drei Dateien (**F2** wechselt).
+
+**drinks.py**: eine Klasse `Drink` mit `name`, `price` (in Cent), `beans`, `water`, `milk`, `sugar` und eine Liste `MENU` mit drei Getränken:
+
+`espresso    150   18   50    0  0`
+`latte       250   24  200  150  5`
+`cappuccino  300   24  250  100  5`
+
+**parts.py**: die Fehler `OutOfStock` und `NotEnoughMoney` und eine Klasse `Stock`, die die Zutaten verwaltet.
+
+**machine.py**: die Klasse `CoffeeMachine`. Diese Namen sind fest, alles dahinter entwirfst du selbst:
+
+- eine neue Maschine hat 100 Bohnen, 1000 Wasser, 500 Milch, 30 Zucker
+- `order(name, cents)` verkauft ein Getränk und gibt das Wechselgeld zurück
+- sie löst `NotEnoughMoney` oder `OutOfStock` aus; dann wird **nichts** verbraucht und kein Geld behalten
+- ein unbekannter Name löst `ValueError` aus
+- `report()` gibt ein Dictionary mit `beans`, `water`, `milk`, `sugar` und `money` zurück
+- `refill()` füllt die Zutaten wieder auf, das Geld bleibt
+
+Wenn alles bestanden ist, drück **F7**: Die echte Maschine im Café führt deinen Code aus!"""
+[[hints]]
+en = "Check everything first, change things afterwards. Then nothing can be half done."
+de = "Prüfe zuerst alles und ändere erst danach etwas. Dann kann nichts halb fertig sein."
+[[hints]]
+en = "`Stock` can keep a dictionary: `self.amounts = {\"beans\": 100, ...}`, with the methods `has(drink)` and `use(drink)`."
+de = "`Stock` kann ein Dictionary halten: `self.amounts = {\"beans\": 100, ...}`, mit den Methoden `has(drink)` und `use(drink)`."
+[[hints]]
+en = "`Drink` is a perfect data class: `@dataclass`, then one line per attribute."
+de = "`Drink` ist eine perfekte Datenklasse: `@dataclass`, dann eine Zeile pro Attribut."

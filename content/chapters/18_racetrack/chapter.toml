@@ -1,0 +1,16 @@
+id = "racetrack"
+order = 18
+map = "harbour"
+title = { en = "Racetrack: algorithms and speed", de = "Rennstrecke: Algorithmen und Tempo" }
+icon = "battle:52"
+backdrop = "ski"
+boss = "GiantFrog2"
+npc = "Eskimo"
+greeting = { en = "On my track the fastest computer does not win, but the smartest way. Two algorithms start. Which one do you bet on?", de = "Auf meiner Strecke gewinnt nicht der schnellste Computer, sondern der klügste Weg. Zwei Algorithmen starten. Auf welchen setzt du?" }
+after = "toyshop"
+projects = ["race", "pairs"]
+rules = [
+  { en = "O(n) means: twice as much data, twice as much work. O(n²): four times as much.", de = "O(n) heißt: doppelt so viele Daten, doppelt so viel Arbeit. O(n²): viermal so viel." },
+  { en = "Binary search needs a sorted list.", de = "Die binäre Suche braucht eine sortierte Liste." },
+  { en = "`x in a_list` looks at everything, `x in a_set` jumps straight to it.", de = "`x in liste` sieht alles durch, `x in menge` springt direkt hin." },
+]

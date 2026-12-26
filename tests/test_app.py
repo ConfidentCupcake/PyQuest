@@ -1,15 +1,13 @@
-"""Guide 01: the main loop, the state stack and the first two screens."""
+"""The main loop, the stack of screens, the title and the options."""
+
 import pygame
+from helpers import key, press
 
 from pyquest import settings
 from pyquest.states.base import State
-from pyquest.states.message import MessageState
+from pyquest.states.map import MapState
+from pyquest.states.options import OptionsState
 from pyquest.states.title import TitleState
-
-
-def key(code: int) -> pygame.event.Event:
-    """A key press, as pygame would deliver it."""
-    return pygame.event.Event(pygame.KEYDOWN, key=code)
 
 
 class Recorder(State):
@@ -17,7 +15,7 @@ class Recorder(State):
 
     def __init__(self, app):
         super().__init__(app)
-        self.events, self.times, self.draws = [], [], 0
+        self.events, self.times, self.draws, self.closed = [], [], 0, False
 
     def handle(self, event):
         self.events.append(event)
@@ -25,8 +23,11 @@ class Recorder(State):
     def update(self, dt):
         self.times.append(dt)
 
-    def draw(self, screen):
+    def draw_world(self, world):
         self.draws += 1
+
+    def close(self):
+        self.closed = True
 
 
 def test_only_the_top_state_is_active(app):
@@ -38,57 +39,50 @@ def test_only_the_top_state_is_active(app):
     assert bottom.events == [] and bottom.times == [] and bottom.draws == 0
 
 
-def test_long_frames_are_capped(app):
+def test_an_overlay_keeps_the_screen_below_visible(app):
+    bottom, top = Recorder(app), Recorder(app)
+    top.opaque = False
+    app.push(bottom)
+    app.push(top)
+    app.frame([], 0.016)
+    assert bottom.draws == 1 and bottom.times == []
+
+
+def test_a_very_long_frame_is_shortened(app):
     state = Recorder(app)
     app.push(state)
-    app.frame([], 2.5)
+    app.frame([], 5.0)
     assert state.times == [settings.MAX_FRAME_TIME]
 
 
-def test_popping_the_last_state_ends_the_game(app):
-    app.running = True
-    app.push(Recorder(app))
+def test_closing_the_last_screen_ends_the_game(app):
+    state = Recorder(app)
+    app.push(state)
     app.pop()
-    assert app.states == [] and not app.running
-    app.frame([key(pygame.K_a)], 0.016)      # nothing left to call; must not fail
-
-
-def test_the_close_button_ends_the_game(app):
-    app.running = True
-    app.push(Recorder(app))
-    app.frame([pygame.event.Event(pygame.QUIT)], 0.016)
-    assert not app.running
-
-
-def test_start_opens_a_message_and_esc_comes_back(app):
-    app.running = True
-    title = TitleState(app)
-    app.push(title)
-    app.frame([key(pygame.K_RETURN)], 0.016)           # "Start" is selected at first
-    assert isinstance(app.states[-1], MessageState)
-    app.frame([key(pygame.K_ESCAPE)], 0.016)
-    assert app.states == [title] and app.running
-
-
-def test_quit_in_the_menu_ends_the_game(app):
-    app.running = True
-    app.push(TitleState(app))
-    app.frame([key(pygame.K_DOWN), key(pygame.K_KP_ENTER)], 0.016)
-    assert not app.running
-
-
-def test_title_animation_follows_the_time(app):
-    title = TitleState(app)
-    app.push(title)
-    for _ in range(30):
-        app.frame([], 0.02)
-    assert abs(title.time - 0.6) < 1e-9
-
-
-def test_title_screen_draws_the_title(app):
-    app.push(TitleState(app))
     app.frame([], 0.016)
-    accent = pygame.Color(settings.ACCENT)
-    width = settings.WINDOW_SIZE[0]
-    hits = sum(app.screen.get_at((x, y)) == accent for x in range(0, width, 2) for y in range(110, 190, 2))
-    assert hits > 100
+    assert state.closed and not app.running
+
+
+def test_the_title_leads_to_the_map_and_the_options(app):
+    app.push(TitleState(app))
+    press(app, *[pygame.K_DOWN] * 3, pygame.K_RETURN)
+    assert isinstance(app.states[-1], OptionsState)
+    press(app, pygame.K_ESCAPE, *[pygame.K_UP] * 3, pygame.K_RETURN)
+    assert isinstance(app.states[-1], MapState)
+
+
+def test_the_language_changes_at_once(app):
+    app.push(OptionsState(app))
+    before = app.texts.t("settings")
+    press(app, pygame.K_RIGHT)
+    assert app.texts.t("settings") != before
+    press(app, pygame.K_RIGHT)
+    assert app.texts.t("settings") == before
+
+
+def test_every_window_size_works(app):
+    for size in ((480, 270), (1000, 700), (1920, 1080), (300, 200)):
+        app.screen = pygame.display.set_mode(size)
+        app.states = []
+        app.push(TitleState(app))
+        app.frame([], 0.016)

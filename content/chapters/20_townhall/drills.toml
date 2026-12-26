@@ -1,0 +1,180 @@
+[[q]]
+kind = "text"
+ask = { en = "Which git command saves the chosen changes as a step? `git ...`", de = "Welcher git-Befehl speichert die gewählten Änderungen als Schritt? `git ...`" }
+answer = "commit"
+accept = ["git commit"]
+why = { en = "add chooses, commit saves.", de = "add wählt aus, commit speichert." }
+[[q]]
+kind = "text"
+ask = { en = "Which git command shows what changed since the last step? `git ...`", de = "Welcher git-Befehl zeigt, was sich seit dem letzten Schritt geändert hat? `git ...`" }
+answer = "diff"
+accept = ["git diff"]
+why = { en = "log shows the steps, diff the changes.", de = "log zeigt die Schritte, diff die Änderungen." }
+[[q]]
+kind = "text"
+ask = { en = "Which file lists what git should not store?", de = "Welche Datei listet auf, was git nicht speichern soll?" }
+answer = ".gitignore"
+accept = ["gitignore"]
+why = { en = "It begins with a dot.", de = "Sie beginnt mit einem Punkt." }
+[[q]]
+kind = "text"
+ask = { en = "Error messages: `stdout` or `stderr`?", de = "Fehlermeldungen: `stdout` oder `stderr`?" }
+answer = "stderr"
+accept = ["sys.stderr"]
+level = 2
+why = { en = "Then they do not mix with the results.", de = "Dann mischen sie sich nicht mit den Ergebnissen." }
+[[q]]
+kind = "text"
+ask = { en = "Where does an API key belong: in the code or in an environment variable?", de = "Wohin gehört ein API-Schlüssel: in den Code oder in eine Umgebungsvariable?" }
+options = ["code", "environment variable"]
+answer = "environment variable"
+accept = ["environment", "umgebungsvariable", "variable"]
+level = 2
+why = { en = "Code ends up in git, and git forgets nothing.", de = "Code landet in git, und git vergisst nichts." }
+[[q]]
+kind = "text"
+ask = { en = "Which option does `argparse` add by itself?", de = "Welche Option fügt `argparse` von selbst hinzu?" }
+answer = "--help"
+accept = ["-h", "help"]
+level = 2
+why = { en = "It builds the help page from your descriptions.", de = "Es baut die Hilfeseite aus deinen Beschreibungen." }
+[[q]]
+kind = "text"
+ask = { en = "Which file describes name, version and dependencies of a Python project?", de = "Welche Datei beschreibt Name, Version und Abhängigkeiten eines Python-Projekts?" }
+answer = "pyproject.toml"
+level = 2
+why = { en = "pip reads it when it installs the project.", de = "pip liest sie, wenn es das Projekt installiert." }
+[[q]]
+kind = "prints"
+code = "import argparse\n\np = argparse.ArgumentParser()\np.add_argument(\"--top\", type=int, default=5)\nprint(p.parse_args([]).top)"
+answer = "5"
+level = 3
+why = { en = "Without the option, the default counts.", de = "Ohne die Option gilt der Standardwert." }
+[[q]]
+kind = "prints"
+code = "import argparse\n\np = argparse.ArgumentParser()\np.add_argument(\"--loud\", action=\"store_true\")\nprint(p.parse_args([\"--loud\"]).loud)"
+answer = "True"
+level = 2
+why = { en = "store_true makes a switch without a value.", de = "store_true macht einen Schalter ohne Wert." }
+[[q]]
+kind = "value"
+code = "import logging\nlogging.WARNING > logging.INFO"
+answer = "True"
+why = { en = "The levels are numbers: INFO 20, WARNING 30.", de = "Die Stufen sind Zahlen: INFO 20, WARNING 30." }
+[[q]]
+kind = "value"
+code = "import os\nos.environ.get(\"NO_SUCH_SETTING\", \"none\")"
+answer = "'none'"
+accept = ["none"]
+why = { en = "environ works like a dictionary.", de = "environ funktioniert wie ein Dictionary." }
+[[q]]
+kind = "type"
+code = "import sys\nsys.argv = [\"tool.py\", \"10\"]\nsys.argv[1]"
+answer = "str"
+why = { en = "Arguments are always texts.", de = "Argumente sind immer Texte." }
+[[q]]
+kind = "prints"
+code = "import argparse\n\np = argparse.ArgumentParser()\np.add_argument(\"name\")\nprint(p.parse_args([\"Mia\"]).name)"
+answer = "Mia"
+why = { en = "Without dashes, it is a required value.", de = "Ohne Striche ist es eine Pflichtangabe." }
+[[q]]
+kind = "prints"
+code = "import argparse\n\np = argparse.ArgumentParser()\np.add_argument(\"--n\", default=\"3\")\nprint(p.parse_args([]).n * 2)"
+answer = "33"
+level = 3
+why = { en = "Without type=int, the value stays text.", de = "Ohne type=int bleibt der Wert Text." }
+[[q]]
+kind = "prints"
+code = "import argparse\n\np = argparse.ArgumentParser()\np.add_argument(\"--dry-run\", action=\"store_true\")\nprint(p.parse_args([]).dry_run)"
+answer = "False"
+level = 3
+why = { en = "The minus becomes an underscore, and a missing switch is False.", de = "Aus dem Minus wird ein Unterstrich, und ein fehlender Schalter ist False." }
+[[q]]
+kind = "prints"
+code = "import argparse\n\np = argparse.ArgumentParser()\np.add_argument(\"files\", nargs=\"*\")\nprint(p.parse_args([\"a\", \"b\"]).files)"
+answer = "['a', 'b']"
+level = 2
+why = { en = "nargs=\"*\" collects any number of values.", de = "nargs=\"*\" sammelt beliebig viele Werte." }
+[[q]]
+kind = "prints"
+code = "import sys\n\ntry:\n    sys.exit(\"bad\")\nexcept SystemExit as e:\n    print(e.code)"
+answer = "bad"
+level = 3
+why = { en = "A text is shown as an error, and the exit code becomes 1.", de = "Ein Text wird als Fehler gezeigt, und der Exit-Code wird 1." }
+[[q]]
+kind = "prints"
+code = "import logging\n\nlevels = [logging.ERROR, logging.DEBUG, logging.INFO]\nprint(logging.getLevelName(min(levels)))"
+answer = "DEBUG"
+level = 2
+why = { en = "DEBUG has the smallest number.", de = "DEBUG hat die kleinste Zahl." }
+[[q]]
+kind = "prints"
+code = "config = {\"color\": \"red\"}\nuser = {\"color\": \"blue\"}\nprint({**config, **user}[\"color\"])"
+answer = "blue"
+level = 2
+why = { en = "The own setting beats the default.", de = "Die eigene Einstellung schlägt den Standard." }
+[[q]]
+kind = "prints"
+code = "import tomllib\n\ndata = tomllib.loads(\"[tool]\\nsize = 3\")\nprint(data[\"tool\"][\"size\"] + 1)"
+answer = "4"
+level = 2
+why = { en = "TOML knows numbers, so 3 is an int.", de = "TOML kennt Zahlen, also ist 3 ein int." }
+[[q]]
+kind = "value"
+code = "logging_level = 30\nlogging_level >= 20"
+answer = "True"
+level = 2
+why = { en = "WARNING (30) is more important than INFO (20).", de = "WARNING (30) ist wichtiger als INFO (20)." }
+[[q]]
+kind = "value"
+code = "\"1.10.0\".split(\".\") > \"1.9.0\".split(\".\")"
+answer = "False"
+level = 3
+why = { en = "As text, \"10\" comes before \"9\". Versions must be compared as numbers.", de = "Als Text kommt \"10\" vor \"9\". Versionen muss man als Zahlen vergleichen." }
+[[q]]
+kind = "value"
+code = "(1, 10, 0) > (1, 9, 0)"
+answer = "True"
+level = 2
+why = { en = "Numbers are compared one after the other.", de = "Zahlen werden der Reihe nach verglichen." }
+[[q]]
+kind = "error"
+code = "import sys\nsys.argv = [\"tool.py\"]\nsys.argv[1]"
+answer = "IndexError"
+why = { en = "Nothing was typed after the program name.", de = "Hinter dem Programmnamen wurde nichts getippt." }
+[[q]]
+kind = "error"
+code = "import os\nos.environ[\"NO_SUCH_SETTING\"]"
+answer = "KeyError"
+level = 2
+why = { en = "Square brackets need an existing setting.", de = "Eckige Klammern brauchen eine vorhandene Einstellung." }
+[[q]]
+kind = "text"
+ask = { en = "Which git command shows the list of all steps? `git ...`", de = "Welcher git-Befehl zeigt die Liste aller Schritte? `git ...`" }
+answer = "log"
+why = { en = "The newest stands at the top.", de = "Der neueste steht oben." }
+[[q]]
+kind = "text"
+ask = { en = "Which git command chooses files for the next commit? `git ...`", de = "Welcher git-Befehl wählt Dateien für den nächsten Commit? `git ...`" }
+answer = "add"
+why = { en = "git add main.py", de = "git add main.py" }
+[[q]]
+kind = "text"
+ask = { en = "Which git command shows what has changed and what is chosen? `git ...`", de = "Welcher git-Befehl zeigt, was geändert und was ausgewählt ist? `git ...`" }
+answer = "status"
+why = { en = "Use it before every commit.", de = "Benutze ihn vor jedem Commit." }
+[[q]]
+kind = "text"
+ask = { en = "What do you call a side line of the history in git?", de = "Wie heißt eine Seitenlinie der Geschichte in git?" }
+answer = "branch"
+why = { en = "Try things out there without breaking the main line.", de = "Dort probierst du aus, ohne die Hauptlinie zu stören." }
+[[q]]
+kind = "text"
+ask = { en = "Which logging level is meant for finding mistakes: DEBUG or ERROR?", de = "Welche logging-Stufe ist für die Fehlersuche: DEBUG oder ERROR?" }
+answer = "DEBUG"
+why = { en = "It is switched off in normal use.", de = "Im normalen Betrieb ist sie aus." }
+[[q]]
+kind = "text"
+ask = { en = "Exit code 0 or 1: which one means \"something went wrong\"?", de = "Exit-Code 0 oder 1: Welcher heißt \"etwas ging schief\"?" }
+answer = "1"
+why = { en = "Every number except 0 reports a problem.", de = "Jede Zahl außer 0 meldet ein Problem." }

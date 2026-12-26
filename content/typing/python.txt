@@ -1,0 +1,269 @@
+name = input("Your name: ")
+print("Hello,", name)
+print(f"Nice to meet you, {name}!")
+---
+price = 4.5
+count = 3
+total = price * count
+print(f"Total: {total:.2f} euros")
+---
+age = int(input("How old are you? "))
+if age < 6:
+    print("free")
+elif age < 18:
+    print("half price")
+else:
+    print("full price")
+---
+for number in range(1, 11):
+    print(number, number * number)
+---
+total = 0
+for value in [4, 8, 15, 16, 23, 42]:
+    total += value
+print("Sum:", total)
+---
+countdown = 10
+while countdown > 0:
+    print(countdown)
+    countdown -= 1
+print("Lift off!")
+---
+def greet(name, greeting="Hello"):
+    return f"{greeting}, {name}!"
+
+print(greet("Ada"))
+print(greet("Alan", "Good evening"))
+---
+def is_even(number):
+    return number % 2 == 0
+
+print([n for n in range(20) if is_even(n)])
+---
+def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+---
+def fibonacci(limit):
+    a, b = 0, 1
+    while a < limit:
+        print(a, end=" ")
+        a, b = b, a + b
+---
+fruits = ["apple", "pear", "plum"]
+fruits.append("cherry")
+fruits.sort()
+for number, fruit in enumerate(fruits, start=1):
+    print(number, fruit)
+---
+word = "python"
+print(word[0], word[-1])
+print(word[::-1])
+print(word[:3].upper())
+---
+ages = {"Anna": 31, "Ben": 27}
+ages["Cleo"] = 45
+for name, age in ages.items():
+    print(f"{name} is {age} years old")
+---
+text = "the cat and the dog and the bird"
+counts = {}
+for word in text.split():
+    counts[word] = counts.get(word, 0) + 1
+print(counts)
+---
+import random
+
+secret = random.randint(1, 100)
+guess = 0
+while guess != secret:
+    guess = int(input("Guess: "))
+    if guess < secret:
+        print("too low")
+    elif guess > secret:
+        print("too high")
+print("You got it!")
+---
+import random
+
+first = random.randint(1, 6)
+second = random.randint(1, 6)
+print(first, second)
+if first == second:
+    print("A pair!")
+---
+def read_number(question):
+    while True:
+        try:
+            return float(input(question))
+        except ValueError:
+            print("Please type a number.")
+---
+def largest(numbers):
+    best = numbers[0]
+    for number in numbers[1:]:
+        if number > best:
+            best = number
+    return best
+---
+def is_prime(n):
+    if n < 2:
+        return False
+    for divisor in range(2, int(n ** 0.5) + 1):
+        if n % divisor == 0:
+            return False
+    return True
+---
+squares = [n * n for n in range(10)]
+even = [n for n in squares if n % 2 == 0]
+print(sum(even), max(even))
+---
+names = ["Ada", "Grace", "Alan"]
+years = [1815, 1906, 1912]
+for name, year in zip(names, years):
+    print(name, year)
+---
+seen = set()
+for letter in "mississippi":
+    if letter not in seen:
+        seen.add(letter)
+print(sorted(seen))
+---
+with open("notes.txt", encoding="utf-8") as file:
+    for line in file:
+        print(line.strip())
+---
+from pathlib import Path
+
+for path in sorted(Path(".").glob("*.py")):
+    size = path.stat().st_size
+    print(path.name, size)
+---
+import json
+
+data = {"name": "Mia", "points": [12, 15, 9]}
+with open("save.json", "w") as file:
+    json.dump(data, file, indent=2)
+---
+class Dog:
+    def __init__(self, name):
+        self.name = name
+        self.tricks = []
+
+    def learn(self, trick):
+        self.tricks.append(trick)
+---
+class Account:
+    def __init__(self, balance=0):
+        self.balance = balance
+
+    def withdraw(self, amount):
+        if amount > self.balance:
+            raise ValueError("not enough money")
+        self.balance -= amount
+---
+class Animal:
+    def speak(self):
+        return "..."
+
+class Cat(Animal):
+    def speak(self):
+        return "Meow"
+---
+from dataclasses import dataclass
+
+@dataclass
+class Point:
+    x: float
+    y: float
+
+    def distance(self):
+        return (self.x ** 2 + self.y ** 2) ** 0.5
+---
+def countdown(start):
+    while start > 0:
+        yield start
+        start -= 1
+
+for number in countdown(5):
+    print(number)
+---
+people = [("Ben", 27), ("Anna", 31), ("Cleo", 19)]
+people.sort(key=lambda person: person[1])
+print(people[0])
+---
+from collections import Counter
+
+letters = Counter("banana")
+print(letters.most_common(2))
+---
+import time
+
+start = time.perf_counter()
+total = sum(range(1_000_000))
+print(total, time.perf_counter() - start)
+---
+def bubble_sort(items):
+    for end in range(len(items) - 1, 0, -1):
+        for i in range(end):
+            left, right = items[i], items[i + 1]
+            if left > right:
+                items[i], items[i + 1] = right, left
+    return items
+---
+def binary_search(items, wanted):
+    low, high = 0, len(items) - 1
+    while low <= high:
+        middle = (low + high) // 2
+        if items[middle] == wanted:
+            return middle
+        if items[middle] < wanted:
+            low = middle + 1
+        else:
+            high = middle - 1
+    return None
+---
+def caesar(text, shift):
+    result = ""
+    for char in text.lower():
+        if char.isalpha():
+            place = (ord(char) - 97 + shift) % 26
+            char = chr(place + 97)
+        result += char
+    return result
+---
+match command.split():
+    case ["go", direction]:
+        print("You walk", direction)
+    case ["quit"]:
+        print("Bye!")
+    case _:
+        print("I do not understand.")
+---
+def test_largest():
+    assert largest([3, 9, 2]) == 9
+    assert largest([-5, -2]) == -2
+    assert largest([7]) == 7
+---
+def twice(function):
+    def wrapper(*args):
+        function(*args)
+        return function(*args)
+    return wrapper
+
+@twice
+def knock(door):
+    print("Knock on", door)
+---
+import pygame
+
+pygame.init()
+screen = pygame.display.set_mode((640, 480))
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+    screen.fill("navy")
+    pygame.display.flip()

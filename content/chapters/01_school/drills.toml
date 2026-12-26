@@ -1,0 +1,208 @@
+[[q]]
+kind = "type"
+code = "3.0"
+answer = "float"
+why = { en = "The dot makes it a float, even when the value is whole.", de = "Der Punkt macht daraus einen float, auch wenn der Wert ganz ist." }
+[[q]]
+kind = "type"
+code = "\"42\""
+answer = "str"
+why = { en = "The quotes make it text.", de = "Die Anführungszeichen machen es zu Text." }
+[[q]]
+kind = "type"
+code = "False"
+answer = "bool"
+why = { en = "True and False are the two values of type bool.", de = "True und False sind die beiden Werte vom Typ bool." }
+[[q]]
+kind = "type"
+code = "-7"
+answer = "int"
+why = { en = "A whole number, negative or not, is an int.", de = "Eine ganze Zahl ist ein int, auch wenn sie negativ ist." }
+[[q]]
+kind = "type"
+code = "input_text = \"5\"\nint(input_text)"
+answer = "int"
+why = { en = "int() turns the text into a whole number.", de = "int() macht aus dem Text eine ganze Zahl." }
+[[q]]
+kind = "prints"
+code = "print(\"3\" + \"4\")"
+answer = "34"
+level = 2
+why = { en = "Both are texts, so + joins them.", de = "Beides sind Texte, also hängt + sie aneinander." }
+[[q]]
+kind = "prints"
+code = "print(\"a\", \"b\", sep=\"-\")"
+answer = "a-b"
+level = 2
+why = { en = "sep is what stands between the values.", de = "sep steht zwischen den Werten." }
+[[q]]
+kind = "prints"
+code = "x = 4\nx = x + 1\nx = x + 1\nprint(x)"
+answer = "6"
+level = 3
+why = { en = "Each line takes the old value and adds 1.", de = "Jede Zeile nimmt den alten Wert und addiert 1." }
+[[q]]
+kind = "prints"
+code = "print(\"no\" * 3)"
+answer = "nonono"
+level = 2
+why = { en = "* repeats a text.", de = "* wiederholt einen Text." }
+[[q]]
+kind = "prints"
+code = "print(len(\"a b\"))"
+answer = "3"
+why = { en = "The space counts as a character.", de = "Das Leerzeichen zählt als Zeichen." }
+[[q]]
+kind = "prints"
+code = "a = 1\nb = a\na = 5\nprint(b)"
+answer = "1"
+level = 2
+why = { en = "b got the value 1. Changing a later does not touch b.", de = "b bekam den Wert 1. Dass a sich später ändert, berührt b nicht." }
+[[q]]
+kind = "prints"
+code = "n = 7\nprint(f\"n is {n}\")"
+answer = "n is 7"
+level = 2
+why = { en = "The curly brackets are replaced by the value.", de = "Die geschweiften Klammern werden durch den Wert ersetzt." }
+[[q]]
+kind = "error"
+code = "print(\"age: \" + 12)"
+answer = "TypeError"
+level = 2
+why = { en = "A text and a number cannot be joined with +.", de = "Text und Zahl lassen sich nicht mit + verbinden." }
+[[q]]
+kind = "error"
+code = "int(\"three\")"
+answer = "ValueError"
+why = { en = "The type is right, but this text is not a number.", de = "Der Typ stimmt, aber dieser Text ist keine Zahl." }
+[[q]]
+kind = "error"
+code = "print(hello)"
+answer = "NameError"
+why = { en = "Without quotes, hello is a name that does not exist.", de = "Ohne Anführungszeichen ist hello ein Name, den es nicht gibt." }
+[[q]]
+kind = "text"
+ask = { en = "Which one is an allowed variable name?", de = "Welcher Variablenname ist erlaubt?" }
+options = ["2nd_name", "my name", "name_2"]
+answer = "name_2"
+level = 2
+why = { en = "No digit at the start, no spaces.", de = "Keine Ziffer am Anfang, keine Leerzeichen." }
+[[q]]
+kind = "text"
+ask = { en = "Which type does `input()` always return?", de = "Welchen Typ liefert `input()` immer?" }
+answer = "str"
+level = 3
+why = { en = "Even when somebody types a number.", de = "Auch wenn jemand eine Zahl tippt." }
+[[q]]
+kind = "type"
+code = "\"3.5\""
+answer = "str"
+why = { en = "The quotes make it text, whatever stands inside.", de = "Die Anführungszeichen machen Text daraus, egal was darin steht." }
+[[q]]
+kind = "type"
+code = "float(\"2\")"
+answer = "float"
+why = { en = "float() always gives a float.", de = "float() ergibt immer einen float." }
+[[q]]
+kind = "type"
+code = "str(12)"
+answer = "str"
+why = { en = "str() makes text out of everything.", de = "str() macht aus allem Text." }
+[[q]]
+kind = "type"
+code = "\"True\""
+answer = "str"
+why = { en = "In quotes, even True is only text.", de = "In Anführungszeichen ist auch True nur Text." }
+[[q]]
+kind = "prints"
+code = "print(\"5\" * 3)"
+answer = "555"
+why = { en = "The text is repeated. Nothing is calculated.", de = "Der Text wird wiederholt. Gerechnet wird nichts." }
+[[q]]
+kind = "prints"
+code = "print(5 * 3)"
+answer = "15"
+why = { en = "Without quotes, Python calculates.", de = "Ohne Anführungszeichen rechnet Python." }
+[[q]]
+kind = "prints"
+code = "print(\"a\" + \"b\" + \"c\")"
+answer = "abc"
+why = { en = "+ joins texts without a space.", de = "+ verbindet Texte ohne Leerzeichen." }
+[[q]]
+kind = "prints"
+code = "print(\"a\", \"b\", \"c\")"
+answer = "a b c"
+why = { en = "The comma puts a space between the values.", de = "Das Komma setzt ein Leerzeichen zwischen die Werte." }
+[[q]]
+kind = "prints"
+code = "print(\"1\\n2\")"
+answer = "1\n2"
+why = { en = "\\n starts a new line.", de = "\\n beginnt eine neue Zeile." }
+[[q]]
+kind = "prints"
+code = "print(\"one\", end=\"+\")\nprint(\"two\")"
+answer = "one+two"
+why = { en = "end replaces the line break.", de = "end ersetzt den Zeilenumbruch." }
+[[q]]
+kind = "prints"
+code = "a = 3\nb = a + 2\na = 10\nprint(b)"
+answer = "5"
+level = 2
+why = { en = "b was worked out when a was still 3.", de = "b wurde berechnet, als a noch 3 war." }
+[[q]]
+kind = "prints"
+code = "x = \"2\"\ny = 2\nprint(x * y)"
+answer = "22"
+level = 2
+why = { en = "A text times 2 is the text twice.", de = "Ein Text mal 2 ist der Text zweimal." }
+[[q]]
+kind = "prints"
+code = "x = \"7\"\nprint(int(x) + 1)"
+answer = "8"
+why = { en = "int() makes a number out of the text.", de = "int() macht aus dem Text eine Zahl." }
+[[q]]
+kind = "prints"
+code = "name = \"Mia\"\nprint(f\"{name} has {len(name)} letters\")"
+answer = "Mia has 3 letters"
+level = 2
+why = { en = "Both brackets are replaced by their values.", de = "Beide Klammern werden durch ihre Werte ersetzt." }
+[[q]]
+kind = "prints"
+code = "print(\"He said \\\"hi\\\"\")"
+answer = "He said \"hi\""
+level = 2
+why = { en = "\\\" is a quote inside the text.", de = "\\\" ist ein Anführungszeichen im Text." }
+[[q]]
+kind = "prints"
+code = "print(int(\"4\") + float(\"0.5\"))"
+answer = "4.5"
+level = 2
+why = { en = "4 + 0.5 is a float.", de = "4 + 0.5 ist ein float." }
+[[q]]
+kind = "prints"
+code = "a = \"x\"\nb = \"y\"\na = b\nb = \"z\"\nprint(a, b)"
+answer = "y z"
+level = 3
+why = { en = "a got the y. Changing b later does not matter.", de = "a hat das y bekommen. Dass sich b später ändert, ist egal." }
+[[q]]
+kind = "error"
+code = "print(\"Hi)"
+answer = "SyntaxError"
+why = { en = "The closing quote is missing.", de = "Das schließende Anführungszeichen fehlt." }
+[[q]]
+kind = "error"
+code = "x = 5\nprint(X)"
+answer = "NameError"
+why = { en = "Capitals matter: x and X are different names.", de = "Großbuchstaben zählen: x und X sind verschiedene Namen." }
+[[q]]
+kind = "error"
+code = "print(\"4\" * \"2\")"
+answer = "TypeError"
+level = 2
+why = { en = "A text can only be repeated by a whole number.", de = "Ein Text lässt sich nur mit einer ganzen Zahl wiederholen." }
+[[q]]
+kind = "error"
+code = "print(float(\"1,5\"))"
+answer = "ValueError"
+level = 2
+why = { en = "Python wants a dot, not a comma.", de = "Python will einen Punkt, kein Komma." }

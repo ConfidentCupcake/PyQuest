@@ -1,0 +1,21 @@
+title = { en = "Number guessing game", de = "Zahlenraten" }
+[task]
+en = """The computer thinks of a number from 1 to 100, you guess it.
+
+- At the top: the constants `EASY_TRIES = 10` and `HARD_TRIES = 5`.
+- `tries_for(level)` returns the number of tries for `"easy"` or `"hard"`.
+- `judge(guess, secret)` returns `"too high"`, `"too low"` or `"correct"`.
+- `main()` asks for the level, then for guesses. It prints the result of `judge` every time and stops when the number is found (`You win`) or no tries are left (`You lose`).
+
+First try it with a `global` variable for the remaining tries, to see how it feels. The checked version has **no** `global`: pass the values as arguments and return them."""
+de = """Der Computer denkt sich eine Zahl von 1 bis 100 aus, du rätst sie.
+
+- Ganz oben: die Konstanten `EASY_TRIES = 10` und `HARD_TRIES = 5`.
+- `tries_for(level)` gibt die Zahl der Versuche für `"easy"` oder `"hard"` zurück.
+- `judge(guess, secret)` gibt `"too high"` (zu hoch), `"too low"` (zu tief) oder `"correct"` zurück.
+- `main()` fragt nach dem Level, dann nach Tipps. Es gibt jedes Mal das Ergebnis von `judge` aus und endet, wenn die Zahl gefunden ist (`You win`) oder keine Versuche mehr übrig sind (`You lose`).
+
+Probier es zuerst mit einer `global`-Variablen für die übrigen Versuche, um zu merken, wie sich das anfühlt. Die geprüfte Version hat **kein** `global`: Übergib die Werte als Argumente und gib sie zurück."""
+[[hints]]
+en = "`secret = random.randint(1, 100)` and `for left in range(tries_for(level), 0, -1):`"
+de = "`secret = random.randint(1, 100)` und `for left in range(tries_for(level), 0, -1):`"

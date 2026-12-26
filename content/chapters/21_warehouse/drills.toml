@@ -1,0 +1,174 @@
+[[q]]
+kind = "text"
+ask = { en = "Which SQL word chooses rows by a condition?", de = "Welches SQL-Wort wählt Zeilen nach einer Bedingung aus?" }
+answer = "WHERE"
+why = { en = "SELECT chooses columns, WHERE rows.", de = "SELECT wählt Spalten, WHERE Zeilen." }
+[[q]]
+kind = "text"
+ask = { en = "Which SQL command adds a new row? (first word)", de = "Welcher SQL-Befehl fügt eine Zeile hinzu? (erstes Wort)" }
+answer = "INSERT"
+accept = ["INSERT INTO"]
+why = { en = "INSERT INTO table (columns) VALUES (...)", de = "INSERT INTO tabelle (spalten) VALUES (...)" }
+[[q]]
+kind = "text"
+ask = { en = "What does `DELETE FROM goods` delete, without `WHERE`?", de = "Was löscht `DELETE FROM goods` ohne `WHERE`?" }
+options = ["nothing", "the first row", "all rows"]
+answer = "all rows"
+accept = ["all", "alle", "alles", "alle zeilen", "everything"]
+why = { en = "Without a condition, every row is hit.", de = "Ohne Bedingung ist jede Zeile betroffen." }
+[[q]]
+kind = "text"
+ask = { en = "Which character is the placeholder for values in `sqlite3`?", de = "Welches Zeichen ist in `sqlite3` der Platzhalter für Werte?" }
+answer = "?"
+why = { en = "It keeps values and SQL apart.", de = "Es hält Werte und SQL getrennt." }
+[[q]]
+kind = "text"
+ask = { en = "What is the attack called in which typed text becomes part of an SQL command?", de = "Wie heißt der Angriff, bei dem getippter Text Teil eines SQL-Befehls wird?" }
+answer = "SQL injection"
+accept = ["injection", "sql-injection", "sqlinjection"]
+level = 2
+why = { en = "Placeholders prevent it.", de = "Platzhalter verhindern ihn." }
+[[q]]
+kind = "text"
+ask = { en = "Which word undoes all changes of a transaction?", de = "Welches Wort macht alle Änderungen einer Transaktion rückgängig?" }
+answer = "rollback"
+level = 2
+why = { en = "commit keeps them, rollback undoes them.", de = "commit behält sie, rollback macht sie rückgängig." }
+[[q]]
+kind = "value"
+code = "import sqlite3\nsqlite3.connect(\":memory:\").execute(\"SELECT 2 + 3\").fetchone()"
+answer = "(5,)"
+why = { en = "A row is always a tuple, even with one value.", de = "Eine Zeile ist immer ein Tupel, auch mit einem Wert." }
+[[q]]
+kind = "prints"
+code = "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE t (n INTEGER)\")\ndb.executemany(\"INSERT INTO t VALUES (?)\", [(5,), (2,), (9,)])\nprint(db.execute(\"SELECT MAX(n), COUNT(*) FROM t\").fetchone())"
+answer = "(9, 3)"
+level = 2
+why = { en = "The largest value, and the number of rows.", de = "Der größte Wert und die Anzahl der Zeilen." }
+[[q]]
+kind = "prints"
+code = "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE t (n INTEGER)\")\ndb.executemany(\"INSERT INTO t VALUES (?)\", [(5,), (2,), (9,)])\nprint(db.execute(\"SELECT n FROM t WHERE n > 100\").fetchone())"
+answer = "None"
+level = 3
+why = { en = "No row fits, so fetchone returns None.", de = "Keine Zeile passt, also liefert fetchone None." }
+[[q]]
+kind = "prints"
+code = "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE t (n INTEGER)\")\ndb.executemany(\"INSERT INTO t VALUES (?)\", [(5,), (2,)])\nprint(db.execute(\"SELECT n FROM t ORDER BY n DESC\").fetchall())"
+answer = "[(5,), (2,)]"
+level = 2
+why = { en = "DESC sorts from large to small.", de = "DESC sortiert von groß nach klein." }
+[[q]]
+kind = "error"
+code = "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"SELECT * FROM goods\")"
+answer = "OperationalError"
+accept = ["sqlite3.OperationalError"]
+why = { en = "The table does not exist yet.", de = "Die Tabelle gibt es noch nicht." }
+[[q]]
+kind = "error"
+code = "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE t (n INTEGER UNIQUE)\")\ndb.execute(\"INSERT INTO t VALUES (1), (1)\")"
+answer = "IntegrityError"
+accept = ["sqlite3.IntegrityError"]
+level = 2
+why = { en = "UNIQUE does not allow the same value twice.", de = "UNIQUE erlaubt denselben Wert nicht zweimal." }
+[[q]]
+kind = "value"
+code = "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"SELECT COUNT(*) FROM (SELECT 1 UNION SELECT 2)\").fetchone()[0]"
+answer = "2"
+level = 3
+why = { en = "COUNT(*) counts the rows.", de = "COUNT(*) zählt die Zeilen." }
+[[q]]
+kind = "value"
+code = "import sqlite3\nsqlite3.connect(\":memory:\").execute(\"SELECT 7 / 2\").fetchone()[0]"
+answer = "3"
+level = 3
+why = { en = "SQL divides two whole numbers like //.", de = "SQL teilt zwei ganze Zahlen wie //." }
+[[q]]
+kind = "value"
+code = "import sqlite3\nsqlite3.connect(\":memory:\").execute(\"SELECT upper(?)\", (\"tea\",)).fetchone()[0]"
+answer = "'TEA'"
+level = 2
+why = { en = "SQL has functions of its own.", de = "SQL hat eigene Funktionen." }
+[[q]]
+kind = "value"
+code = "import sqlite3\nsqlite3.connect(\":memory:\").execute(\"SELECT 'a' || 'b'\").fetchone()[0]"
+answer = "'ab'"
+level = 3
+why = { en = "|| joins texts in SQL.", de = "|| verbindet in SQL Texte." }
+[[q]]
+kind = "prints"
+code = "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE t (n)\")\ndb.executemany(\"INSERT INTO t VALUES (?)\", [(1,), (5,), (9,)])\nprint(db.execute(\"SELECT n FROM t WHERE n > 4\").fetchall())"
+answer = "[(5,), (9,)]"
+why = { en = "Two rows fit, and every row is a tuple.", de = "Zwei Zeilen passen, und jede Zeile ist ein Tupel." }
+[[q]]
+kind = "prints"
+code = "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE t (n)\")\ndb.executemany(\"INSERT INTO t VALUES (?)\", [(3,), (1,), (2,)])\nprint(db.execute(\"SELECT n FROM t ORDER BY n DESC LIMIT 1\").fetchone()[0])"
+answer = "3"
+level = 2
+why = { en = "Backwards sorted, only the first row.", de = "Rückwärts sortiert, nur die erste Zeile." }
+[[q]]
+kind = "prints"
+code = "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE t (n)\")\ndb.executemany(\"INSERT INTO t VALUES (?)\", [(1,), (2,), (3,)])\nprint(db.execute(\"DELETE FROM t WHERE n < 3\").rowcount)"
+answer = "2"
+level = 2
+why = { en = "rowcount says how many rows were affected.", de = "rowcount sagt, wie viele Zeilen betroffen waren." }
+[[q]]
+kind = "prints"
+code = "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE t (k, n)\")\ndb.executemany(\"INSERT INTO t VALUES (?, ?)\", [(\"a\", 1), (\"b\", 5), (\"a\", 2)])\nprint(db.execute(\"SELECT k, SUM(n) FROM t GROUP BY k\").fetchall())"
+answer = "[('a', 3), ('b', 5)]"
+level = 3
+why = { en = "One result row for every group.", de = "Eine Ergebniszeile für jede Gruppe." }
+[[q]]
+kind = "prints"
+code = "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE t (n)\")\ndb.commit()\ndb.execute(\"INSERT INTO t VALUES (1)\")\ndb.rollback()\nprint(db.execute(\"SELECT COUNT(*) FROM t\").fetchone()[0])"
+answer = "0"
+level = 3
+why = { en = "rollback takes back everything since the last commit.", de = "rollback nimmt alles seit dem letzten commit zurück." }
+[[q]]
+kind = "prints"
+code = "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE t (id INTEGER PRIMARY KEY, n)\")\ndb.execute(\"INSERT INTO t (n) VALUES ('x')\")\nprint(db.execute(\"SELECT id FROM t\").fetchone()[0])"
+answer = "1"
+level = 2
+why = { en = "The key is given out by itself, from 1.", de = "Der Schlüssel wird von selbst vergeben, ab 1." }
+[[q]]
+kind = "prints"
+code = "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.row_factory = sqlite3.Row\nrow = db.execute(\"SELECT 5 AS size\").fetchone()\nprint(row[\"size\"])"
+answer = "5"
+level = 3
+why = { en = "With Row, columns can be read by name.", de = "Mit Row liest man Spalten über ihren Namen." }
+[[q]]
+kind = "error"
+code = "import sqlite3\n\nsqlite3.connect(\":memory:\").execute(\"SELEC 1\")"
+answer = "OperationalError"
+why = { en = "The command is misspelled.", de = "Der Befehl ist falsch geschrieben." }
+[[q]]
+kind = "error"
+code = "import sqlite3\n\nsqlite3.connect(\":memory:\").execute(\"SELECT ?, ?\", (1,))"
+answer = "ProgrammingError"
+level = 2
+why = { en = "Two placeholders, but only one value.", de = "Zwei Platzhalter, aber nur ein Wert." }
+[[q]]
+kind = "text"
+ask = { en = "Which SQL word sorts the result? (two words)", de = "Welche SQL-Wörter sortieren das Ergebnis? (zwei Wörter)" }
+answer = "ORDER BY"
+why = { en = "DESC behind it sorts backwards.", de = "DESC dahinter sortiert rückwärts." }
+[[q]]
+kind = "text"
+ask = { en = "Which SQL command changes existing rows?", de = "Welcher SQL-Befehl ändert vorhandene Zeilen?" }
+answer = "UPDATE"
+why = { en = "Never forget the WHERE.", de = "Vergiss nie das WHERE." }
+[[q]]
+kind = "text"
+ask = { en = "Which SQL word connects two tables?", de = "Welches SQL-Wort verbindet zwei Tabellen?" }
+answer = "JOIN"
+why = { en = "ON says which columns belong together.", de = "ON sagt, welche Spalten zusammengehören." }
+[[q]]
+kind = "text"
+ask = { en = "Which sign stands for \"all columns\" after SELECT?", de = "Welches Zeichen steht hinter SELECT für \"alle Spalten\"?" }
+answer = "*"
+why = { en = "SELECT * FROM goods", de = "SELECT * FROM goods" }
+[[q]]
+kind = "text"
+ask = { en = "Which method saves the changes for good? `db. ...`", de = "Welche Methode speichert die Änderungen endgültig? `db. ...`" }
+answer = "commit"
+accept = ["commit()"]
+why = { en = "Without it, they are gone when the program ends.", de = "Ohne sie sind sie am Programmende weg." }

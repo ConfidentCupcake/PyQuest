@@ -1,0 +1,209 @@
+[[q]]
+kind = "prints"
+code = "def f(a, b=2):\n    return a * b\n\nprint(f(3), f(3, 5))"
+answer = "6 15"
+level = 3
+why = { en = "Without a second argument, b is 2.", de = "Ohne zweites Argument ist b gleich 2." }
+[[q]]
+kind = "prints"
+code = "def f(a, b):\n    return a - b\n\nprint(f(b=1, a=9))"
+answer = "8"
+level = 2
+why = { en = "The names decide, not the order.", de = "Die Namen entscheiden, nicht die Reihenfolge." }
+[[q]]
+kind = "prints"
+code = "def f(x):\n    x + 1\n\nprint(f(4))"
+answer = "None"
+level = 2
+why = { en = "There is no return, so the call gives None.", de = "Es gibt kein return, also liefert der Aufruf None." }
+[[q]]
+kind = "prints"
+code = "def f(x):\n    return x\n    print(\"after\")\n\nprint(f(1))"
+answer = "1"
+level = 2
+why = { en = "return ends the function. The line after it never runs.", de = "return beendet die Funktion. Die Zeile danach läuft nie." }
+[[q]]
+kind = "prints"
+code = "a, b, c = \"xyz\"\nprint(c + a)"
+answer = "zx"
+level = 2
+why = { en = "Unpacking works with every sequence, also with text.", de = "Entpacken klappt mit jeder Reihe, auch mit Text." }
+[[q]]
+kind = "prints"
+code = "x, y = 3, 4\nx, y = y, x + y\nprint(x, y)"
+answer = "4 7"
+level = 3
+why = { en = "The whole right side is worked out first.", de = "Zuerst wird die ganze rechte Seite ausgerechnet." }
+[[q]]
+kind = "value"
+code = "print() is None"
+answer = "True"
+why = { en = "print shows something, but returns None.", de = "print zeigt etwas, liefert aber None." }
+[[q]]
+kind = "value"
+code = "[1] is [1]"
+answer = "False"
+why = { en = "Equal, but two different objects.", de = "Gleich, aber zwei verschiedene Objekte." }
+[[q]]
+kind = "value"
+code = "ord(\"d\") - ord(\"a\")"
+answer = "3"
+why = { en = "d is three places after a.", de = "d steht drei Plätze nach a." }
+[[q]]
+kind = "value"
+code = "chr(ord(\"m\") + 1)"
+answer = "'n'"
+accept = ["n"]
+why = { en = "The next number is the next letter.", de = "Die nächste Nummer ist der nächste Buchstabe." }
+[[q]]
+kind = "value"
+code = "(24 + 3) % 26"
+answer = "1"
+why = { en = "The ring starts again after 25.", de = "Nach 25 beginnt der Ring von vorn." }
+[[q]]
+kind = "value"
+code = "\"secret\".find(\"x\")"
+answer = "-1"
+why = { en = "find returns -1 when nothing is found.", de = "find liefert -1, wenn nichts gefunden wird." }
+[[q]]
+kind = "value"
+code = "\"a1\".isalpha()"
+answer = "False"
+why = { en = "All characters must be letters, and 1 is not.", de = "Alle Zeichen müssen Buchstaben sein, die 1 ist keiner." }
+[[q]]
+kind = "error"
+code = "def f(a, b):\n    return a\n\nf(1, 2, 3)"
+answer = "TypeError"
+level = 2
+why = { en = "Three arguments for two parameters.", de = "Drei Argumente für zwei Parameter." }
+[[q]]
+kind = "text"
+ask = { en = "What does a function return if it has no `return`?", de = "Was liefert eine Funktion ohne `return`?" }
+answer = "None"
+level = 2
+why = { en = "None is Python's value for nothing.", de = "None ist Pythons Wert für nichts." }
+[[q]]
+kind = "prints"
+code = "def f(a, b=5):\n    return a + b\n\nprint(f(1), f(1, 1))"
+answer = "6 2"
+why = { en = "Only the first call uses the default value.", de = "Nur der erste Aufruf nimmt den Standardwert." }
+[[q]]
+kind = "prints"
+code = "def f(x):\n    if x:\n        return \"yes\"\n\nprint(f(0))"
+answer = "None"
+level = 3
+why = { en = "0 counts as false, and there is no other return.", de = "0 zählt als falsch, und es gibt kein weiteres return." }
+[[q]]
+kind = "prints"
+code = "def f():\n    return 1, 2\n\na, b = f()\nprint(b)"
+answer = "2"
+level = 2
+why = { en = "Two values come back as a tuple.", de = "Zwei Werte kommen als Tupel zurück." }
+[[q]]
+kind = "prints"
+code = "def f(a, items=[]):\n    items.append(a)\n    return items\n\nf(1)\nprint(f(2))"
+answer = "[1, 2]"
+level = 3
+why = { en = "The default list is made only once and is shared.", de = "Die Standardliste entsteht nur einmal und wird geteilt." }
+[[q]]
+kind = "prints"
+code = "def f(n: int) -> str:\n    return n * 2\n\nprint(f(\"ab\"))"
+answer = "abab"
+level = 3
+why = { en = "Type hints are not checked.", de = "Typhinweise werden nicht geprüft." }
+[[q]]
+kind = "prints"
+code = "a = 1\nb = 2\na, b = b, a\nprint(a, b)"
+answer = "2 1"
+level = 2
+why = { en = "The whole right side is worked out first.", de = "Zuerst wird die ganze rechte Seite berechnet." }
+[[q]]
+kind = "prints"
+code = "a, b = \"hi\"\nprint(b + a)"
+answer = "ih"
+level = 2
+why = { en = "Each name gets one letter.", de = "Jeder Name bekommt einen Buchstaben." }
+[[q]]
+kind = "prints"
+code = "text = \"abc\"\nnew = \"\"\nfor c in text:\n    new += chr(ord(c) + 1)\nprint(new)"
+answer = "bcd"
+level = 2
+why = { en = "Every letter moves one place on.", de = "Jeder Buchstabe rückt eine Stelle weiter." }
+[[q]]
+kind = "prints"
+code = "print(\"a-b-c\".replace(\"-\", \"\"))"
+answer = "abc"
+why = { en = "The minus signs are replaced by nothing.", de = "Die Striche werden durch nichts ersetzt." }
+[[q]]
+kind = "value"
+code = "\"abc\".upper().lower()"
+answer = "'abc'"
+why = { en = "First large, then small again.", de = "Erst groß, dann wieder klein." }
+[[q]]
+kind = "value"
+code = "\"Hello\".swapcase()"
+answer = "'hELLO'"
+level = 2
+why = { en = "Large becomes small, and the other way round.", de = "Aus groß wird klein und umgekehrt." }
+[[q]]
+kind = "value"
+code = "\"hello world\".title()"
+answer = "'Hello World'"
+why = { en = "Every word starts with a capital letter.", de = "Jedes Wort beginnt groß." }
+[[q]]
+kind = "value"
+code = "\"x\".join(\"abc\")"
+answer = "'axbxc'"
+level = 2
+why = { en = "The x goes between the letters.", de = "Das x kommt zwischen die Buchstaben." }
+[[q]]
+kind = "value"
+code = "\"file.txt\".endswith(\".txt\")"
+answer = "True"
+why = { en = "The ending fits.", de = "Die Endung passt." }
+[[q]]
+kind = "value"
+code = "\"abcabc\".find(\"c\")"
+answer = "2"
+level = 2
+why = { en = "find gives the first place.", de = "find nennt die erste Stelle." }
+[[q]]
+kind = "value"
+code = "(2 - 5) % 26"
+answer = "23"
+level = 3
+why = { en = "Python's remainder is never negative here: the ring closes.", de = "Pythons Rest ist hier nie negativ: Der Ring schließt sich." }
+[[q]]
+kind = "value"
+code = "\"7\".isdigit() and \"x\".isalpha()"
+answer = "True"
+why = { en = "Both are true.", de = "Beides ist wahr." }
+[[q]]
+kind = "value"
+code = "[1, 2] == [1, 2]"
+answer = "True"
+why = { en = "The contents are equal.", de = "Die Inhalte sind gleich." }
+[[q]]
+kind = "value"
+code = "\"a,b;c\".split(\";\")"
+answer = "['a,b', 'c']"
+level = 2
+why = { en = "Only the semicolon cuts.", de = "Nur das Semikolon trennt." }
+[[q]]
+kind = "error"
+code = "a, b = 1, 2, 3"
+answer = "ValueError"
+level = 2
+why = { en = "Three values do not fit into two names.", de = "Drei Werte passen nicht in zwei Namen." }
+[[q]]
+kind = "error"
+code = "def f(a=1, b):\n    return a"
+answer = "SyntaxError"
+level = 3
+why = { en = "Parameters without a default value must come first.", de = "Parameter ohne Standardwert müssen zuerst kommen." }
+[[q]]
+kind = "error"
+code = "\"abc\".index(\"x\")"
+answer = "ValueError"
+level = 2
+why = { en = "Unlike find, index raises an error.", de = "Anders als find löst index einen Fehler aus." }

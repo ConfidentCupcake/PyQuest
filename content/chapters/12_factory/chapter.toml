@@ -1,0 +1,15 @@
+id = "factory"
+order = 12
+map = "town"
+title = { en = "Factory: functional tools", de = "Fabrik: funktionale Werkzeuge" }
+icon = "factory:114"
+backdrop = "factory"
+boss = "GiantBamboo2"
+npc = "RobotGrey"
+greeting = { en = "BEEP. In this factory, data runs along conveyor belts. Every station does one small thing, and nothing piles up.", de = "PIEP. In dieser Fabrik laufen Daten über Fließbänder. Jede Station macht eine kleine Sache, und nichts staut sich." }
+projects = ["pipeline", "logbook"]
+rules = [
+  { en = "A generator only works when somebody asks for the next value.", de = "Ein Generator arbeitet nur, wenn jemand nach dem nächsten Wert fragt." },
+  { en = "A generator can be used up only once.", de = "Ein Generator lässt sich nur einmal verbrauchen." },
+  { en = "`key=` gets a function, without brackets.", de = "`key=` bekommt eine Funktion, ohne Klammern." },
+]

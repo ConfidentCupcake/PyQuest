@@ -1,0 +1,24 @@
+title = { en = "BMI calculator", de = "BMI-Rechner" }
+[task]
+en = """The body mass index compares weight and height:
+
+`bmi = weight / height ** 2`
+
+- Ask for the **weight** in kg, then the **height** in metres (such as `1.75`).
+- Print the BMI, **rounded to one decimal place**, as the last thing.
+
+For 70 kg and 1.75 m the result is `22.9`."""
+de = """Der Body-Mass-Index vergleicht Gewicht und Größe:
+
+`bmi = gewicht / größe ** 2`
+
+- Frage nach dem **Gewicht** in kg, dann nach der **Größe** in Metern (zum Beispiel `1.75`).
+- Gib den BMI am Ende aus, **auf eine Nachkommastelle gerundet**.
+
+Für 70 kg und 1.75 m ergibt sich `22.9`."""
+[[hints]]
+en = "Both values can have decimals, so convert them with `float()`."
+de = "Beide Werte können Kommazahlen sein. Wandle sie mit `float()` um."
+[[hints]]
+en = "`print(f\"BMI: {bmi:.1f}\")` rounds for the output."
+de = "`print(f\"BMI: {bmi:.1f}\")` rundet bei der Ausgabe."

@@ -1,0 +1,205 @@
+[[q]]
+kind = "value"
+code = "5 >= 5"
+answer = "True"
+why = { en = ">= means greater or equal.", de = ">= heißt größer oder gleich." }
+[[q]]
+kind = "value"
+code = "\"5\" == 5"
+answer = "False"
+why = { en = "A text and a number are never equal.", de = "Ein Text und eine Zahl sind nie gleich." }
+[[q]]
+kind = "value"
+code = "3 < 5 < 4"
+answer = "False"
+why = { en = "Both parts must be true, and 5 < 4 is not.", de = "Beide Teile müssen stimmen, und 5 < 4 stimmt nicht." }
+[[q]]
+kind = "value"
+code = "True and not False"
+answer = "True"
+why = { en = "not False is True, and True and True is True.", de = "not False ist True, und True and True ist True." }
+[[q]]
+kind = "value"
+code = "bool(\"0\")"
+answer = "True"
+why = { en = "Only the empty text counts as False.", de = "Nur der leere Text gilt als False." }
+[[q]]
+kind = "value"
+code = "bool(0.0)"
+answer = "False"
+why = { en = "Every kind of zero counts as False.", de = "Jede Art von Null gilt als False." }
+[[q]]
+kind = "value"
+code = "False or 3 != 4"
+answer = "True"
+why = { en = "3 != 4 is true, and or needs only one true side.", de = "3 != 4 ist wahr, und or braucht nur eine wahre Seite." }
+[[q]]
+kind = "prints"
+code = "x = 7\nif x > 5:\n    print(\"A\")\nelif x > 6:\n    print(\"B\")\nelse:\n    print(\"C\")"
+answer = "A"
+level = 3
+why = { en = "The first true branch wins.", de = "Der erste wahre Zweig gewinnt." }
+[[q]]
+kind = "prints"
+code = "x = 7\nif x > 5:\n    print(\"A\")\nif x > 6:\n    print(\"B\")"
+answer = "A\nB"
+level = 3
+why = { en = "Two separate ifs are both checked.", de = "Zwei einzelne ifs werden beide geprüft." }
+[[q]]
+kind = "prints"
+code = "x = 3\nif x > 5:\n    print(\"A\")\nprint(\"B\")"
+answer = "B"
+level = 2
+why = { en = "print(\"B\") is not indented, so it always runs.", de = "print(\"B\") ist nicht eingerückt und läuft immer." }
+[[q]]
+kind = "prints"
+code = "n = 8\nprint(\"even\" if n % 2 == 0 else \"odd\")"
+answer = "even"
+level = 2
+why = { en = "8 % 2 is 0.", de = "8 % 2 ist 0." }
+[[q]]
+kind = "prints"
+code = "word = \"\"\nif word:\n    print(\"yes\")\nelse:\n    print(\"no\")"
+answer = "no"
+level = 2
+why = { en = "The empty text counts as False.", de = "Der leere Text gilt als False." }
+[[q]]
+kind = "prints"
+code = "key = \"b\"\nmatch key:\n    case \"a\":\n        print(1)\n    case _:\n        print(2)"
+answer = "2"
+level = 2
+why = { en = "case _ catches everything that did not fit before.", de = "case _ fängt alles auf, was vorher nicht passte." }
+[[q]]
+kind = "error"
+code = "print(10 / 0)"
+answer = "ZeroDivisionError"
+why = { en = "Dividing by zero is not possible.", de = "Durch null kann man nicht teilen." }
+[[q]]
+kind = "text"
+ask = { en = "Which operator checks whether two values are equal?", de = "Welcher Operator prüft, ob zwei Werte gleich sind?" }
+answer = "=="
+level = 2
+why = { en = "A single = stores a value.", de = "Ein einzelnes = speichert einen Wert." }
+[[q]]
+kind = "text"
+ask = { en = "Which word does nothing and fills an empty block?", de = "Welches Wort tut nichts und füllt einen leeren Block?" }
+answer = "pass"
+level = 2
+why = { en = "Python does not allow an empty block.", de = "Python erlaubt keinen leeren Block." }
+[[q]]
+kind = "value"
+code = "4 != 4.0"
+answer = "False"
+why = { en = "The values are equal, so \"not equal\" is false.", de = "Die Werte sind gleich, also ist \"ungleich\" falsch." }
+[[q]]
+kind = "value"
+code = "\"a\" < \"b\""
+answer = "True"
+why = { en = "Texts are compared like in a dictionary.", de = "Texte werden wie im Wörterbuch verglichen." }
+[[q]]
+kind = "value"
+code = "\"Z\" < \"a\""
+answer = "True"
+level = 3
+why = { en = "All capital letters come before the small ones.", de = "Alle Großbuchstaben kommen vor den kleinen." }
+[[q]]
+kind = "value"
+code = "not 3 > 5"
+answer = "True"
+why = { en = "3 > 5 is false, and not turns it around.", de = "3 > 5 ist falsch, und not dreht es um." }
+[[q]]
+kind = "value"
+code = "True or False and False"
+answer = "True"
+level = 3
+why = { en = "and goes before or.", de = "and geht vor or." }
+[[q]]
+kind = "value"
+code = "not True or True"
+answer = "True"
+level = 2
+why = { en = "not goes first: False or True.", de = "not geht vor: False or True." }
+[[q]]
+kind = "value"
+code = "bool(-1)"
+answer = "True"
+level = 2
+why = { en = "Every number except 0 counts as true.", de = "Jede Zahl außer 0 zählt als wahr." }
+[[q]]
+kind = "value"
+code = "bool(\" \")"
+answer = "True"
+level = 2
+why = { en = "There is a space inside, so the text is not empty.", de = "Es steht ein Leerzeichen darin, der Text ist also nicht leer." }
+[[q]]
+kind = "value"
+code = "0 or 7"
+answer = "7"
+level = 3
+why = { en = "or gives the first true value.", de = "or gibt den ersten wahren Wert zurück." }
+[[q]]
+kind = "value"
+code = "1 < 2 < 3"
+answer = "True"
+why = { en = "Both parts are true.", de = "Beide Teile sind wahr." }
+[[q]]
+kind = "value"
+code = "True + True"
+answer = "2"
+level = 3
+why = { en = "True counts as 1.", de = "True zählt als 1." }
+[[q]]
+kind = "prints"
+code = "n = 5\nif n > 5:\n    print(\"big\")\nelse:\n    print(\"small\")"
+answer = "small"
+why = { en = "5 is not greater than 5.", de = "5 ist nicht größer als 5." }
+[[q]]
+kind = "prints"
+code = "n = 15\nif n % 3 == 0:\n    print(\"Fizz\")\nif n % 5 == 0:\n    print(\"Buzz\")"
+answer = "Fizz\nBuzz"
+level = 2
+why = { en = "Two separate ifs, and both are true.", de = "Zwei einzelne ifs, und beide sind wahr." }
+[[q]]
+kind = "prints"
+code = "age = 9\nticket = 3 if age < 12 else 7\nprint(ticket)"
+answer = "3"
+why = { en = "The condition is true, so the first value counts.", de = "Die Bedingung ist wahr, also gilt der erste Wert." }
+[[q]]
+kind = "prints"
+code = "a = 4\nb = 9\nif a > b:\n    a = b\nprint(a)"
+answer = "4"
+why = { en = "4 > 9 is false, so a stays as it is.", de = "4 > 9 ist falsch, also bleibt a, wie es ist." }
+[[q]]
+kind = "prints"
+code = "x = 10\nif x > 5:\n    if x > 20:\n        print(\"A\")\n    else:\n        print(\"B\")\nelse:\n    print(\"C\")"
+answer = "B"
+level = 2
+why = { en = "The outer condition is true, the inner one is not.", de = "Die äußere Bedingung ist wahr, die innere nicht." }
+[[q]]
+kind = "prints"
+code = "x = 3\nif x == 1 or x == 2:\n    print(\"low\")\nelif x < 4:\n    print(\"middle\")\nelse:\n    print(\"high\")"
+answer = "middle"
+level = 2
+why = { en = "Neither 1 nor 2, but smaller than 4.", de = "Weder 1 noch 2, aber kleiner als 4." }
+[[q]]
+kind = "prints"
+code = "name = \"Mia\"\nif name == \"mia\":\n    print(\"yes\")\nprint(\"end\")"
+answer = "end"
+level = 2
+why = { en = "M and m are different letters.", de = "M und m sind verschiedene Buchstaben." }
+[[q]]
+kind = "prints"
+code = "day = 6\nmatch day:\n    case 6 | 7:\n        print(\"free\")\n    case _:\n        print(\"work\")"
+answer = "free"
+level = 2
+why = { en = "| means or: 6 or 7.", de = "| bedeutet oder: 6 oder 7." }
+[[q]]
+kind = "error"
+code = "if \"3\" > 2:\n    print(\"yes\")"
+answer = "TypeError"
+why = { en = "A text and a number have no order.", de = "Zwischen Text und Zahl gibt es keine Reihenfolge." }
+[[q]]
+kind = "error"
+code = "if 3 > 2:\nprint(\"yes\")"
+answer = "IndentationError"
+why = { en = "The block must be indented.", de = "Der Block muss eingerückt sein." }

@@ -1,0 +1,141 @@
+[[stack]]
+code = "def value(node):\n    if isinstance(node, int):\n        return node\n    left, operator, right = node\n    if operator == \"+\":\n        return value(left) + value(right)\n    return value(left) * value(right)"
+call = "value((2, \"+\", (3, \"*\", 4)))"
+function = "value"
+rules = [
+  { en = "The left side is worked out completely before the right side begins.", de = "Die linke Seite wird ganz ausgerechnet, bevor die rechte beginnt." },
+  { en = "A number returns itself: that is the base case.", de = "Eine Zahl gibt sich selbst zurück: Das ist der Basisfall." },
+  { en = "Type tuples as they are, for example `(3, '*', 4)`.", de = "Tippe Tupel so, wie sie sind, zum Beispiel `(3, '*', 4)`." },
+]
+[[trace]]
+code = "tokens = [\"8\", \"-\", \"3\", \"-\", \"1\"]\nvalue = int(tokens.pop(0))\nwhile tokens:\n    tokens = tokens[1:]\n    value -= int(tokens[0])\n    tokens = tokens[1:]\nprint(value)"
+rules = [
+  { en = "`tokens[1:]` is everything except the first token.", de = "`tokens[1:]` ist alles außer dem ersten Token." },
+  { en = "`pop(0)` changes the list and hands out its first element.", de = "`pop(0)` ändert die Liste und gibt ihr erstes Element heraus." },
+]
+[[trap]]
+module = "calc"
+task = { en = "`calculate(text)` works out `+`, `-`, `*`, `/` and brackets. Catch every broken calculator.", de = "`calculate(text)` rechnet mit `+`, `-`, `*`, `/` und Klammern. Fang jeden kaputten Rechner." }
+starter = "from calc import calculate\n\n\ndef test_simple():\n    assert calculate(\"2 + 3\") == 5\n"
+solution = "from calc import calculate\n\n\ndef test_order():\n    assert calculate(\"2 + 3\") == 5\n    assert calculate(\"2 + 3 * 4\") == 14\n    assert calculate(\"(2 + 3) * 4\") == 20\n\n\ndef test_left_to_right():\n    assert calculate(\"10 - 4 - 3\") == 3\n    assert calculate(\"24 / 4 / 2\") == 3\n    assert calculate(\"7 / 2\") == 3.5\n"
+right = "def calculate(text):\n    return eval(text)"
+copies = [
+  { code = "def calculate(text):\n    tokens = text.replace(\"(\", \" \").replace(\")\", \" \").split()\n    return eval(\"\".join(tokens))", hint = { en = "brackets", de = "Klammern" } },
+  { code = "def calculate(text):\n    parts = text.split()\n    if len(parts) == 5 and parts[1] == \"-\" == parts[3]:\n        a, _, b, _, c = parts\n        return float(a) - (float(b) - float(c))\n    return eval(text)", hint = { en = "two minus signs in a row of numbers", de = "zwei Minuszeichen hintereinander" } },
+  { code = "def calculate(text):\n    return eval(text.replace(\"/\", \"//\"))", hint = { en = "a division that is not whole", de = "eine Division, die nicht aufgeht" } },
+  { code = "def calculate(text):\n    parts = text.split()\n    if \"(\" in text:\n        return eval(text)\n    value = float(parts[0])\n    for op, n in zip(parts[1::2], parts[2::2]):\n        value = eval(f\"{value}{op}{n}\")\n    return value", hint = { en = "times after plus", de = "Mal nach Plus" } },
+]
+rules = [
+  { en = "Precedence, brackets, and the direction from left to right: every rule needs a test.", de = "Rangfolge, Klammern und die Richtung von links nach rechts: Jede Regel braucht einen Test." },
+]
+[[bug]]
+title = { en = "The backwards clock", de = "Die Uhr, die rückwärts geht" }
+task = { en = "This small parser should calculate `10-4-3` as `3`, but it prints `9`.", de = "Dieser kleine Parser soll für `10-4-3` den Wert `3` ausgeben, es kommt aber `9` heraus." }
+hint = { en = "The recursion calculates the right side first. A loop keeps the result so far on the left.", de = "Die Rekursion rechnet die rechte Seite zuerst aus. Eine Schleife behält das bisherige Ergebnis links." }
+code = "tokens = [\"10\", \"-\", \"4\", \"-\", \"3\"]\n\n\ndef difference():\n    value = int(tokens.pop(0))\n    if tokens:\n        tokens.pop(0)\n        return value - difference()\n    return value\n\n\nprint(difference())\n"
+fixed = "tokens = [\"10\", \"-\", \"4\", \"-\", \"3\"]\n\n\ndef difference():\n    value = int(tokens.pop(0))\n    while tokens:\n        tokens.pop(0)\n        value -= int(tokens.pop(0))\n    return value\n\n\nprint(difference())\n"
+expect = "3"
+
+# --- Error Trainer ---
+[[errors]]
+code = "tree = (\"+\", 2, 3)\nop, left = tree\nprint(left)"
+fixes = [
+  "op, left, right = tree",
+  "op, left = tree[0]",
+  "op = left = tree",
+]
+output = "2"
+why = { en = "The tree has three parts: the operator, the left side and the right side.", de = "Der Baum hat drei Teile: den Operator, die linke und die rechte Seite." }
+[[errors]]
+code = "def f(n):\n    return f(n[1]) + f(n[2])\n\nprint(f((\"+\", 2, 3)))"
+fixes = [
+  "    return f(n[1]) + f(n[2]) if type(n) is tuple else n",
+  "    return f(n) + f(n)",
+  "    return n[1] + f(n[2])",
+]
+output = "5"
+why = { en = "At the leaves there are plain numbers. They have no parts and are returned directly.", de = "An den Blättern stehen einfache Zahlen. Sie haben keine Teile und werden direkt zurückgegeben." }
+[[errors]]
+code = "text = \"2 + 3\"\nresult = text + 1\nprint(result)"
+fixes = [
+  "result = 2 + 3 + 1",
+  "result = text + \"1\"",
+  "result = int(text) + 1",
+]
+output = "6"
+why = { en = "The text only looks like a calculation. Python does not work it out by itself.", de = "Der Text sieht nur aus wie eine Rechnung. Python rechnet ihn nicht von selbst aus." }
+
+# --- tree ---
+[[tree]]
+expressions = ["2 + 3 * 4", "(2 + 3) * 4", "10 - 4 - 3", "2 * 3 + 4 * 5"]
+rules = [
+  { en = "An operation can be built when both sides are finished.", de = "Eine Rechnung lässt sich bauen, wenn beide Seiten fertig sind." },
+  { en = "Brackets first, then `**`, then `* / // %`, then `+ -`.", de = "Erst Klammern, dann `**`, dann `* / // %`, dann `+ -`." },
+  { en = "With equal rank, the left one comes first. Only `**` goes from right to left.", de = "Bei gleichem Rang kommt links zuerst. Nur `**` geht von rechts nach links." },
+]
+
+[[tree]]
+expressions = ["8 / 4 / 2", "2 ** 3 ** 2", "1 + 2 * 3 ** 2", "(1 + 2) * (3 + 4)"]
+
+[[tree]]
+expressions = ["9 - 2 * 3 + 1", "7 % 4 * 2 + 1", "2 * (3 + 4) - 5", "(8 - 2) // (1 + 2)"]
+
+# --- stack ---
+[[stack]]
+code = "def depth(node):\n    if isinstance(node, int):\n        return 0\n    left, sign, right = node\n    return 1 + max(depth(left), depth(right))"
+call = "depth((1, '+', (2, '*', 3)))"
+function = "depth"
+
+[[stack]]
+code = "def text(node):\n    if isinstance(node, int):\n        return str(node)\n    left, sign, right = node\n    return \"(\" + text(left) + sign + text(right) + \")\""
+call = "text(((1, '+', 2), '*', 3))"
+function = "text"
+
+# --- trace ---
+[[trace]]
+code = "stack = [3, 4]\nb, a = stack.pop(), stack.pop()\nstack.append(a + b)\nstack.append(2)\nb, a = stack.pop(), stack.pop()\nstack.append(a * b)\nprint(stack)"
+
+[[trace]]
+code = "ranks = {\"+\": 1, \"*\": 2}\nsigns = [\"+\", \"*\"]\nfirst = max(signs, key=ranks.get)\nplace = signs.index(first)\nvalue = 4 * 5\nvalue += 2\nprint(first, place, value)"
+
+# --- trap ---
+[[trap]]
+module = "calc2"
+task = { en = "`calculate(text)` works out numbers with `-` only, from left to right: `\"9 - 3 - 2\"` is 4. Spaces do not matter.", de = "`calculate(text)` rechnet nur mit `-`, von links nach rechts: `\"9 - 3 - 2\"` ist 4. Leerzeichen sind egal." }
+starter = "from calc2 import calculate\n\n\ndef test_simple():\n    assert calculate(\"5 - 2\") == 3\n"
+solution = "from calc2 import calculate\n\n\ndef test_all():\n    assert calculate(\"9 - 3 - 2\") == 4\n    assert calculate(\"7\") == 7\n    assert calculate(\"8-3\") == 5\n    assert calculate(\"12 - 10\") == 2\n"
+right = "def calculate(text):\n    first, *rest = [int(n) for n in text.split(\"-\")]\n    return first - sum(rest)"
+copies = [
+  { code = "def calculate(text):\n    first, *rest = [int(n) for n in text.split(\"-\")]\n    return first - calculate(\"-\".join(map(str, rest))) if rest else first", hint = { en = "three numbers: which pair comes first?", de = "drei Zahlen: Welches Paar kommt zuerst?" } },
+  { code = "def calculate(text):\n    first, *rest = text.split()\n    return int(first) - sum(int(n) for n in rest if n != \"-\")", hint = { en = "no spaces", de = "keine Leerzeichen" } },
+  { code = "def calculate(text):\n    first, second, *rest = [int(n) for n in text.split(\"-\")]\n    return first - second - sum(rest)", hint = { en = "one single number", de = "eine einzelne Zahl" } },
+]
+
+[[trap]]
+module = "grouping"
+task = { en = "`outer(text)` says whether one pair of brackets encloses the whole expression: `\"(1 + 2)\"` yes, `\"(1) + (2)\"` no.", de = "`outer(text)` sagt, ob ein Klammerpaar den ganzen Ausdruck umschließt: `\"(1 + 2)\"` ja, `\"(1) + (2)\"` nein." }
+starter = "from grouping import outer\n\n\ndef test_simple():\n    assert outer(\"(1 + 2)\")\n"
+solution = "from grouping import outer\n\n\ndef test_all():\n    assert outer(\"((1) + 2)\")\n    assert not outer(\"(1) + (2)\")\n    assert not outer(\"1 + (2)\")\n    assert not outer(\"(1) + 2\")\n    assert not outer(\"\")\n"
+right = "def outer(text):\n    depth = 0\n    for place, sign in enumerate(text):\n        depth += (sign == \"(\") - (sign == \")\")\n        if not depth:\n            return place == len(text) - 1 and place > 0\n    return False"
+copies = [
+  { code = "def outer(text):\n    return text.startswith(\"(\") and text.endswith(\")\")", hint = { en = "two pairs side by side", de = "zwei Paare nebeneinander" } },
+  { code = "def outer(text):\n    return text.startswith(\"(\")", hint = { en = "something behind the bracket", de = "etwas hinter der Klammer" } },
+  { code = "def outer(text):\n    return text.startswith(\"(\") and text.endswith(\")\") and text.count(\"(\") == 1", hint = { en = "brackets inside the brackets", de = "Klammern in den Klammern" } },
+]
+
+# --- bug ---
+[[bug]]
+title = { en = "Dots before dashes", de = "Punkt vor Strich" }
+task = { en = "`(left, sign, right)` is a tree. The program should print `14` for 2 + 3 * 4.", de = "`(left, sign, right)` ist ein Baum. Das Programm soll für 2 + 3 * 4 `14` ausgeben." }
+hint = { en = "Which calculation belongs at the root?", de = "Welche Rechnung gehört an die Wurzel?" }
+code = "def value(node):\n    if isinstance(node, int):\n        return node\n    left, sign, right = node\n    if sign == \"+\":\n        return value(left) + value(right)\n    return value(left) * value(right)\n\n\nprint(value(((2, \"+\", 3), \"*\", 4)))\n"
+fixed = "def value(node):\n    if isinstance(node, int):\n        return node\n    left, sign, right = node\n    if sign == \"+\":\n        return value(left) + value(right)\n    return value(left) * value(right)\n\n\nprint(value((2, \"+\", (3, \"*\", 4))))\n"
+expect = "14"
+
+[[bug]]
+title = { en = "The clock without a zero", de = "Division durch null" }
+task = { en = "The program should print `undefined` when somebody divides by zero.", de = "Das Programm soll `undefined` ausgeben, wenn jemand durch null teilt." }
+hint = { en = "Which error happens here, and who catches it?", de = "Welcher Fehler passiert hier, und wer fängt ihn?" }
+code = "def divide(a, b):\n    try:\n        return a / b\n    except ValueError:\n        return \"undefined\"\n\n\nprint(divide(4, 0))\n"
+fixed = "def divide(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return \"undefined\"\n\n\nprint(divide(4, 0))\n"
+expect = "undefined"

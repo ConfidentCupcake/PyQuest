@@ -1,0 +1,188 @@
+[[q]]
+kind = "value"
+code = "import keyword\nkeyword.iskeyword(\"while\")"
+answer = "True"
+why = { en = "while is a fixed word of the language.", de = "while ist ein festes Wort der Sprache." }
+[[q]]
+kind = "value"
+code = "import keyword\nkeyword.iskeyword(\"print\")"
+answer = "False"
+why = { en = "print is a built-in function, not a keyword.", de = "print ist eine eingebaute Funktion, kein Schlüsselwort." }
+[[q]]
+kind = "value"
+code = "import keyword\nkeyword.iskeyword(\"None\")"
+answer = "True"
+why = { en = "True, False and None are keywords too.", de = "Auch True, False und None sind Schlüsselwörter." }
+[[q]]
+kind = "value"
+code = "import builtins\nhasattr(builtins, \"len\")"
+answer = "True"
+why = { en = "All built-in functions are in this module.", de = "In diesem Modul stehen alle eingebauten Funktionen." }
+[[q]]
+kind = "value"
+code = "{\"number\": \"orange\"}.get(\"plain\", \"white\")"
+answer = "'white'"
+accept = ["white"]
+why = { en = "An unknown kind gets the default colour.", de = "Eine unbekannte Art bekommt die Standardfarbe." }
+[[q]]
+kind = "value"
+code = "import io\nlen(io.StringIO(\"a\\nb\").readline())"
+answer = "2"
+level = 2
+why = { en = "readline keeps the line break.", de = "readline behält den Zeilenumbruch." }
+[[q]]
+kind = "value"
+code = "import io, tokenize\nnext(tokenize.generate_tokens(io.StringIO(\"ab = 1\").readline)).end"
+answer = "(1, 2)"
+level = 2
+why = { en = "Row 1, and the end column is not included.", de = "Zeile 1, und die Endspalte ist nicht mehr dabei." }
+[[q]]
+kind = "value"
+code = "issubclass(IndentationError, SyntaxError)"
+answer = "True"
+why = { en = "So except SyntaxError catches both.", de = "Deshalb fängt except SyntaxError beide." }
+[[q]]
+kind = "prints"
+code = "def f():\n    yield 1\n    raise ValueError\n\nfound = []\ntry:\n    for n in f():\n        found.append(n)\nexcept ValueError:\n    print(found)"
+answer = "[1]"
+level = 3
+why = { en = "What came before the error is kept.", de = "Was vor dem Fehler kam, bleibt erhalten." }
+[[q]]
+kind = "text"
+ask = { en = "Which kind of token is `# note` for `tokenize`? (one word, capitals)", de = "Welche Art Token ist `# note` für `tokenize`? (ein Wort, Großbuchstaben)" }
+answer = "COMMENT"
+level = 2
+why = { en = "Python itself throws comments away, tokenize keeps them.", de = "Python selbst wirft Kommentare weg, tokenize behält sie." }
+[[q]]
+kind = "text"
+ask = { en = "With which number does `tokenize` begin to count rows?", de = "Mit welcher Zahl beginnt `tokenize`, die Zeilen zu zählen?" }
+answer = "1"
+level = 2
+why = { en = "Columns, on the other hand, start at 0.", de = "Spalten beginnen dagegen bei 0." }
+[[q]]
+kind = "text"
+ask = { en = "What does an editor do best with code after an open quote?", de = "Was macht ein Editor am besten mit dem Code nach einem offenen Anführungszeichen?" }
+options = ["crash", "leave it plain", "delete it"]
+answer = "leave it plain"
+accept = ["plain"]
+level = 2
+why = { en = "Half-finished code is the normal case while typing.", de = "Halb fertiger Code ist beim Tippen der Normalfall." }
+[[q]]
+kind = "value"
+code = "import keyword\nkeyword.iskeyword(\"if\")"
+answer = "True"
+why = { en = "if is a fixed word of the language.", de = "if ist ein festes Wort der Sprache." }
+[[q]]
+kind = "value"
+code = "import keyword\nkeyword.iskeyword(\"If\")"
+answer = "False"
+level = 2
+why = { en = "Keywords are written small.", de = "Schlüsselwörter schreibt man klein." }
+[[q]]
+kind = "value"
+code = "import keyword\nkeyword.issoftkeyword(\"match\")"
+answer = "True"
+level = 3
+why = { en = "match is only a keyword in the right place. You may use it as a name.", de = "match ist nur an der richtigen Stelle ein Schlüsselwort. Als Name ist es erlaubt." }
+[[q]]
+kind = "value"
+code = "import builtins\nhasattr(builtins, \"prnt\")"
+answer = "False"
+why = { en = "There is no built-in with this name.", de = "Unter diesem Namen ist nichts eingebaut." }
+[[q]]
+kind = "value"
+code = "\"for\".isidentifier()"
+answer = "True"
+level = 3
+why = { en = "It looks like a name, although it is a keyword.", de = "Es sieht aus wie ein Name, obwohl es ein Schlüsselwort ist." }
+[[q]]
+kind = "value"
+code = "\"2x\".isidentifier()"
+answer = "False"
+why = { en = "Names must not begin with a digit.", de = "Namen dürfen nicht mit einer Ziffer beginnen." }
+[[q]]
+kind = "value"
+code = "import io\nio.StringIO(\"a\\nb\\n\").readlines()"
+answer = "['a\\n', 'b\\n']"
+level = 2
+why = { en = "Every line keeps its line break.", de = "Jede Zeile behält ihren Zeilenumbruch." }
+[[q]]
+kind = "value"
+code = "\"x = 5  # five\".split(\"#\")[0].rstrip()"
+answer = "'x = 5'"
+level = 2
+why = { en = "Works here, but not if a # stands inside a text.", de = "Hier klappt es, aber nicht, wenn ein # in einem Text steht." }
+[[q]]
+kind = "value"
+code = "\"    x = 1\"[:4].isspace()"
+answer = "True"
+why = { en = "The indentation consists of four spaces.", de = "Die Einrückung besteht aus vier Leerzeichen." }
+[[q]]
+kind = "value"
+code = "len(\"\\tx\".expandtabs(4))"
+answer = "5"
+level = 3
+why = { en = "The tab becomes four spaces.", de = "Aus dem Tab werden vier Leerzeichen." }
+[[q]]
+kind = "prints"
+code = "import io\nimport tokenize\n\ntokens = tokenize.generate_tokens(io.StringIO(\"a+1\").readline)\nprint([t.string for t in tokens][:3])"
+answer = "['a', '+', '1']"
+level = 2
+why = { en = "Name, sign, number.", de = "Name, Zeichen, Zahl." }
+[[q]]
+kind = "prints"
+code = "import io\nimport tokenize\n\ntokens = list(tokenize.generate_tokens(io.StringIO(\"ab = 1\").readline))\nprint(tokens[1].start)"
+answer = "(1, 3)"
+level = 3
+why = { en = "Row 1, column 3: columns begin at 0.", de = "Zeile 1, Spalte 3: Spalten beginnen bei 0." }
+[[q]]
+kind = "prints"
+code = "colors = {\"NUMBER\": \"blue\"}\nfor kind in [\"NAME\", \"NUMBER\"]:\n    print(colors.get(kind, \"grey\"), end=\" \")"
+answer = "grey blue"
+why = { en = "Names have no colour of their own here.", de = "Namen haben hier keine eigene Farbe." }
+[[q]]
+kind = "prints"
+code = "code = \"if x:\\n    y\"\nfor line in code.split(\"\\n\"):\n    print(len(line) - len(line.lstrip()))"
+answer = "0\n4"
+level = 2
+why = { en = "The second line begins with 4 spaces.", de = "Die zweite Zeile beginnt mit 4 Leerzeichen." }
+[[q]]
+kind = "prints"
+code = "text = \"'abc\"\nopen_quote = text.count(\"'\") % 2 == 1\nprint(open_quote)"
+answer = "True"
+level = 2
+why = { en = "One quote is odd, so the text is still open.", de = "Ein Anführungszeichen ist ungerade, also ist der Text noch offen." }
+[[q]]
+kind = "prints"
+code = "pieces = [(\"if\", 0), (\"x\", 3)]\nline = \"\"\nfor text, column in pieces:\n    line = line.ljust(column) + text\nprint(line)"
+answer = "if x"
+level = 3
+why = { en = "The column says where a piece begins.", de = "Die Spalte sagt, wo ein Stück beginnt." }
+[[q]]
+kind = "error"
+code = "import io\nimport tokenize\n\nlist(tokenize.generate_tokens(io.StringIO(\"x = (1\").readline))"
+answer = "TokenError"
+level = 3
+why = { en = "The bracket is still open at the end.", de = "Am Ende ist die Klammer noch offen." }
+[[q]]
+kind = "error"
+code = "compile(\"x = = 1\", \"f\", \"exec\")"
+answer = "SyntaxError"
+why = { en = "Two equal signs with a space make no sense.", de = "Zwei Gleichheitszeichen mit Lücke ergeben keinen Sinn." }
+[[q]]
+kind = "text"
+ask = { en = "What does an editor call colouring code? `syntax ...`", de = "Wie heißt das Färben von Code im Editor? `syntax ...`" }
+answer = "highlighting"
+why = { en = "It shows the kinds of words at a glance.", de = "Es zeigt die Arten der Wörter auf einen Blick." }
+[[q]]
+kind = "text"
+ask = { en = "With which number does `tokenize` begin to count columns?", de = "Mit welcher Zahl beginnt `tokenize` die Spalten zu zählen?" }
+answer = "0"
+accept = ["null", "zero"]
+why = { en = "Rows from 1, columns from 0.", de = "Zeilen ab 1, Spalten ab 0." }
+[[q]]
+kind = "text"
+ask = { en = "Is `len` a keyword or a built-in name?", de = "Ist `len` ein Schlüsselwort oder ein eingebauter Name?" }
+answer = "built-in name"
+accept = ["built-in", "builtin", "eingebauter name", "eingebaut", "ein eingebauter name", "name"]
+why = { en = "You could even give it another value.", de = "Man könnte ihm sogar einen anderen Wert geben." }

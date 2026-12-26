@@ -1,0 +1,35 @@
+title = { en = "The code doctor", de = "Die Code-Ärztin" }
+
+[task]
+en = """A program that examines programs. All functions in `main.py` get the source code as a **text** and use `ast` from the clock tower:
+
+- `outline(source)` returns a list of `(line, name)` for every function and class, in the order of the lines. Methods count as well.
+- `long_functions(source, limit)` returns the names of all functions with more than `limit` lines, from `def` to the last line, in the order of the lines.
+- `short_names(source)` returns a sorted list, without duplicates, of all variables, parameters and functions with a name of one letter. `_` does not count.
+- `magic_numbers(source)` returns a sorted list, without duplicates, of all numbers except 0, 1 and 2 that do **not** belong to an assignment to a name in capital letters such as `LIMIT = 30`.
+
+`main.py` then examines the file `patient.py` and prints a small report.
+
+**Extra:** `without_docstring(source)` returns the names of all functions that have no docstring."""
+de = """Ein Programm, das Programme untersucht. Alle Funktionen in `main.py` bekommen den Quelltext als **Text** und benutzen `ast` aus dem Uhrturm:
+
+- `outline(source)` gibt eine Liste aus `(zeile, name)` für jede Funktion und Klasse zurück, in der Reihenfolge der Zeilen. Methoden zählen mit.
+- `long_functions(source, limit)` gibt die Namen aller Funktionen mit mehr als `limit` Zeilen zurück, von `def` bis zur letzten Zeile, in der Reihenfolge der Zeilen.
+- `short_names(source)` gibt eine sortierte Liste ohne Doppelte zurück: alle Variablen, Parameter und Funktionen, deren Name aus einem Buchstaben besteht. `_` zählt nicht.
+- `magic_numbers(source)` gibt eine sortierte Liste ohne Doppelte zurück: alle Zahlen außer 0, 1 und 2, die **nicht** zu einer Zuweisung an einen Namen in Großbuchstaben gehören, etwa `LIMIT = 30`.
+
+`main.py` untersucht danach die Datei `patient.py` und gibt einen kleinen Bericht aus.
+
+**Extra:** `without_docstring(source)` gibt die Namen aller Funktionen ohne Docstring zurück."""
+
+[[hints]]
+en = "`ast.walk(ast.parse(source))` visits everything. Functions are `ast.FunctionDef`, with `lineno`, `end_lineno` and `name`."
+de = "`ast.walk(ast.parse(source))` besucht alles. Funktionen sind `ast.FunctionDef`, mit `lineno`, `end_lineno` und `name`."
+
+[[hints]]
+en = "Variables are `ast.Name` (`.id`), parameters are `ast.arg` (`.arg`)."
+de = "Variablen sind `ast.Name` (`.id`), Parameter sind `ast.arg` (`.arg`)."
+
+[[hints]]
+en = "For the magic numbers: first collect all constants that lie inside a good assignment, then leave these out. `isinstance(True, int)` is true, so throw out `bool`."
+de = "Für die magischen Zahlen: Sammle zuerst alle Konstanten, die in einer guten Zuweisung liegen, und lass diese dann weg. `isinstance(True, int)` ist wahr, wirf also `bool` hinaus."

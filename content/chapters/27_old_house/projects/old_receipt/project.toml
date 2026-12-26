@@ -1,0 +1,41 @@
+title = { en = "Mira's old receipt", de = "Miras alte Quittung" }
+
+[task]
+en = """Mira wrote this program thirty years ago, and it still works. But nobody dares to change it any more. Make it readable **without** changing what it does.
+
+What the checks look at:
+
+- `receipt(d)` still returns exactly the same text for every input. (The parameter may be called something else.)
+- No function has more than **15** lines.
+- No names of only **one** letter.
+- No line appears twice (short lines do not count).
+- No more than **three** blocks inside each other.
+
+A good order: read, understand, then one small step after the other. Press F6 after every step. The first check has to stay green all the time!
+
+**Extra:** no more magic numbers: the discounts stand in a table at the top, with a name in capital letters."""
+de = """Dieses Programm hat Mira vor dreißig Jahren geschrieben, und es läuft noch. Aber niemand traut sich mehr, es zu ändern. Mach es lesbar, **ohne** zu ändern, was es tut.
+
+Darauf achten die Prüfungen:
+
+- `receipt(d)` gibt für jede Eingabe weiterhin genau denselben Text zurück. (Der Parameter darf anders heißen.)
+- Keine Funktion hat mehr als **15** Zeilen.
+- Keine Namen aus nur **einem** Buchstaben.
+- Keine Zeile kommt doppelt vor (kurze Zeilen zählen nicht).
+- Höchstens **drei** Blöcke stecken ineinander.
+
+Eine gute Reihenfolge: lesen, verstehen, dann ein kleiner Schritt nach dem anderen. Drück nach jedem Schritt F6. Die erste Prüfung muss die ganze Zeit grün bleiben!
+
+**Extra:** keine magischen Zahlen mehr: Die Rabatte stehen oben in einer Tabelle, mit einem Namen in Großbuchstaben."""
+
+[[hints]]
+en = "Begin with the names: `x` are the lines, `n` is the name of the goods, `a` the amount, `b` the price and `c` the cost."
+de = "Fang mit den Namen an: `x` sind die Zeilen, `n` ist der Name der Ware, `a` die Anzahl, `b` der Preis und `c` die Kosten."
+
+[[hints]]
+en = "The three blocks differ only in the discount. Write `cost(name, amount, price)`, then a single block is enough."
+de = "Die drei Blöcke unterscheiden sich nur im Rabatt. Schreib `cost(name, amount, price)`, dann reicht ein einziger Block."
+
+[[hints]]
+en = "`continue` throws out empty lines and amounts of 0 or less. That saves two levels."
+de = "`continue` wirft leere Zeilen und Anzahlen von 0 oder weniger hinaus. Das spart zwei Ebenen."

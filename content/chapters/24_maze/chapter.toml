@@ -1,0 +1,16 @@
+id = "maze"
+order = 24
+map = "island"
+title = { en = "Maze: data structures", de = "Labyrinth: Datenstrukturen" }
+icon = "farm:42"
+backdrop = "farm"
+boss = "GiantRacoon"
+npc = "Hunter"
+greeting = { en = "Welcome to the Island! I have been gardening here for thirty years, and I still get lost. Unless I search like a computer.", de = "Willkommen auf der Insel! Seit dreißig Jahren gärtnere ich hier und verlaufe mich immer noch. Außer ich suche wie ein Computer." }
+projects = ["undo_box", "route_planner"]
+rules = [
+  { en = "Stack: `append` and `pop`. Queue: a `deque` with `append` and `popleft`.", de = "Stapel: `append` und `pop`. Warteschlange: ein `deque` mit `append` und `popleft`." },
+  { en = "A graph is a dictionary with the neighbours of every node.", de = "Ein Graph ist ein Dictionary mit den Nachbarn jedes Knotens." },
+  { en = "Always remember what you have already **seen**.", de = "Merk dir immer, was du schon **gesehen** hast." },
+  { en = "The fewest steps: BFS. The shortest roads: Dijkstra with a `heapq`.", de = "Die wenigsten Schritte: BFS. Die kürzesten Straßen: Dijkstra mit einem `heapq`." },
+]

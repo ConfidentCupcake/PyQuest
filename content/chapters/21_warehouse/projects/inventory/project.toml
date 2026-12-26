@@ -1,0 +1,43 @@
+title = { en = "Harbour inventory", de = "Hafeninventar" }
+[task]
+en = """The warehouse gets a database, in `inventory.py`.
+
+- `connect(path)` opens the database and creates the tables `goods` and `movements`, if they are missing. It returns the connection.
+- `add_goods(db, name)` adds a new product. The same name twice raises `ValueError`.
+- `move(db, name, amount)` stores a movement: a positive amount arrives, a negative one leaves.
+- `stock(db, name)` returns how much is there: the sum of all movements.
+- `stock_report(db)` returns a list of `(name, stock)`, sorted by name. Products without movements have the stock 0.
+
+Rules:
+
+- A movement that would make the stock negative raises `ValueError`, and **nothing** is changed.
+- An unknown product raises `ValueError`.
+- Everything is still there after closing and opening the file again.
+- Any text is allowed as a name, even `x'); DROP TABLE goods;--`.
+
+**Extra:** `move_all(db, moves)` gets a list of `(name, amount)` and carries out all of them, or none."""
+de = """Das Lagerhaus bekommt eine Datenbank, in `inventory.py`.
+
+- `connect(path)` öffnet die Datenbank und legt die Tabellen `goods` und `movements` an, falls sie fehlen. Die Funktion gibt die Verbindung zurück.
+- `add_goods(db, name)` legt eine neue Ware an. Derselbe Name zweimal löst `ValueError` aus.
+- `move(db, name, amount)` speichert eine Bewegung: Eine positive Menge kommt an, eine negative geht hinaus.
+- `stock(db, name)` gibt zurück, wie viel da ist: die Summe aller Bewegungen.
+- `stock_report(db)` gibt eine Liste aus `(name, bestand)` zurück, nach Namen sortiert. Waren ohne Bewegung haben den Bestand 0.
+
+Regeln:
+
+- Eine Bewegung, die den Bestand negativ machen würde, löst `ValueError` aus, und **nichts** ändert sich.
+- Eine unbekannte Ware löst `ValueError` aus.
+- Nach dem Schließen und erneuten Öffnen der Datei ist alles noch da.
+- Als Name ist jeder Text erlaubt, auch `x'); DROP TABLE goods;--`.
+
+**Extra:** `move_all(db, moves)` bekommt eine Liste aus `(name, menge)` und führt alle aus oder keine."""
+[[hints]]
+en = "`CREATE TABLE IF NOT EXISTS` does not complain if the table is already there."
+de = "`CREATE TABLE IF NOT EXISTS` beschwert sich nicht, wenn es die Tabelle schon gibt."
+[[hints]]
+en = "`with db:` around the `INSERT` saves at the end and undoes everything after an error."
+de = "`with db:` um das `INSERT` speichert am Ende und macht nach einem Fehler alles rückgängig."
+[[hints]]
+en = "For the report you need a `LEFT JOIN` with `COALESCE(SUM(...), 0)`, as in the lesson."
+de = "Für die Übersicht brauchst du ein `LEFT JOIN` mit `COALESCE(SUM(...), 0)`, wie in der Lektion."

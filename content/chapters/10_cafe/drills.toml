@@ -1,0 +1,188 @@
+[[q]]
+kind = "prints"
+code = "class A:\n    def __init__(self, x):\n        self.x = x\n\na = A(3)\nb = A(5)\nprint(a.x + b.x)"
+answer = "8"
+level = 3
+why = { en = "Every object has its own x.", de = "Jedes Objekt hat sein eigenes x." }
+[[q]]
+kind = "prints"
+code = "class A:\n    def __init__(self):\n        self.n = 0\n    def up(self):\n        self.n += 1\n\na = A()\na.up(), a.up()\nprint(a.n)"
+answer = "2"
+level = 3
+why = { en = "The object remembers n between the calls.", de = "Das Objekt merkt sich n zwischen den Aufrufen." }
+[[q]]
+kind = "prints"
+code = "class A:\n    n = []\n\nA().n.append(1)\nA().n.append(2)\nprint(len(A().n))"
+answer = "2"
+level = 2
+why = { en = "The list belongs to the class, so all objects share it.", de = "Die Liste gehört zur Klasse, also teilen sie alle Objekte." }
+[[q]]
+kind = "prints"
+code = "class A:\n    def __init__(self):\n        self.x = 1\n\na = A()\nb = a\nb.x = 9\nprint(a.x)"
+answer = "9"
+level = 2
+why = { en = "a and b are two names for one object.", de = "a und b sind zwei Namen für ein Objekt." }
+[[q]]
+kind = "prints"
+code = "class A:\n    def hi(self):\n        return \"A\"\n\nclass B(A):\n    pass\n\nprint(B().hi())"
+answer = "A"
+level = 2
+why = { en = "B inherits hi from A.", de = "B erbt hi von A." }
+[[q]]
+kind = "prints"
+code = "class A:\n    def hi(self):\n        return \"A\"\n\nclass B(A):\n    def hi(self):\n        return \"B\" + super().hi()\n\nprint(B().hi())"
+answer = "BA"
+level = 2
+why = { en = "super() calls the version of the parent class.", de = "super() ruft die Version der Elternklasse auf." }
+[[q]]
+kind = "prints"
+code = "class A:\n    def __str__(self):\n        return \"cup\"\n\nprint(A())"
+answer = "cup"
+why = { en = "print uses __str__.", de = "print benutzt __str__." }
+[[q]]
+kind = "prints"
+code = "from dataclasses import dataclass\n\n@dataclass\nclass P:\n    x: int\n\nprint(P(1) == P(1))"
+answer = "True"
+level = 2
+why = { en = "A data class compares the values.", de = "Eine Datenklasse vergleicht die Werte." }
+[[q]]
+kind = "error"
+code = "class A:\n    def __init__(self, x):\n        self.x = x\n\nA()"
+answer = "TypeError"
+why = { en = "The value for x is missing.", de = "Der Wert für x fehlt." }
+[[q]]
+kind = "error"
+code = "class A:\n    pass\n\nprint(A().size)"
+answer = "AttributeError"
+why = { en = "The object has no attribute size.", de = "Das Objekt hat kein Attribut size." }
+[[q]]
+kind = "error"
+code = "raise ValueError(\"no milk\")"
+answer = "ValueError"
+why = { en = "raise reports exactly this error.", de = "raise meldet genau diesen Fehler." }
+[[q]]
+kind = "text"
+ask = { en = "Which method runs when an object is created?", de = "Welche Methode läuft, wenn ein Objekt entsteht?" }
+answer = "__init__"
+why = { en = "Two underscores on each side.", de = "Zwei Unterstriche auf jeder Seite." }
+[[q]]
+kind = "text"
+ask = { en = "What is the first parameter of a method called?", de = "Wie heißt der erste Parameter einer Methode?" }
+answer = "self"
+why = { en = "It is the object itself.", de = "Es ist das Objekt selbst." }
+[[q]]
+kind = "text"
+ask = { en = "A car and its engine: `is a` or `has a`?", de = "Ein Auto und sein Motor: `is a` (ist ein) oder `has a` (hat ein)?" }
+options = ["is a", "has a"]
+answer = "has a"
+why = { en = "The engine is a part of the car.", de = "Der Motor ist ein Teil des Autos." }
+[[q]]
+kind = "text"
+ask = { en = "From which class does your own error inherit?", de = "Von welcher Klasse erbt dein eigener Fehler?" }
+answer = "Exception"
+level = 2
+why = { en = "class OutOfStock(Exception)", de = "class OutOfStock(Exception)" }
+[[q]]
+kind = "prints"
+code = "class Cup:\n    size = 3\n\nprint(Cup().size)"
+answer = "3"
+why = { en = "Every cup finds the size in its class.", de = "Jede Tasse findet die Größe in ihrer Klasse." }
+[[q]]
+kind = "prints"
+code = "class Cup:\n    size = 3\n\na = Cup()\na.size = 5\nprint(a.size, Cup().size)"
+answer = "5 3"
+level = 3
+why = { en = "Only the object a gets its own size.", de = "Nur das Objekt a bekommt eine eigene Größe." }
+[[q]]
+kind = "prints"
+code = "class Dog:\n    def __init__(self, name=\"Rex\"):\n        self.name = name\n\nprint(Dog().name)"
+answer = "Rex"
+why = { en = "Without an argument, the default value counts.", de = "Ohne Argument gilt der Standardwert." }
+[[q]]
+kind = "prints"
+code = "class Tank:\n    def __init__(self):\n        self.n = 1\n    def fill(self, more):\n        self.n += more\n        return self\n\nprint(Tank().fill(2).fill(3).n)"
+answer = "6"
+level = 3
+why = { en = "fill returns the object, so calls can be chained.", de = "fill gibt das Objekt zurück, also kann man weiter aufrufen." }
+[[q]]
+kind = "prints"
+code = "class A:\n    def __init__(self):\n        self.x = 1\n\nclass B(A):\n    def __init__(self):\n        super().__init__()\n        self.x += 1\n\nprint(B().x)"
+answer = "2"
+level = 3
+why = { en = "First the parent class sets 1, then B adds 1.", de = "Erst setzt die Elternklasse 1, dann zählt B 1 dazu." }
+[[q]]
+kind = "prints"
+code = "class A:\n    pass\n\na = A()\nb = A()\nprint(a is b)"
+answer = "False"
+why = { en = "Two calls make two objects.", de = "Zwei Aufrufe machen zwei Objekte." }
+[[q]]
+kind = "prints"
+code = "class A:\n    pass\n\nclass B(A):\n    pass\n\nprint(isinstance(B(), A))"
+answer = "True"
+level = 2
+why = { en = "A B is also an A.", de = "Ein B ist auch ein A." }
+[[q]]
+kind = "prints"
+code = "class A:\n    def __repr__(self):\n        return \"<A>\"\n\nprint([A(), A()])"
+answer = "[<A>, <A>]"
+level = 3
+why = { en = "Lists show their elements with __repr__.", de = "Listen zeigen ihre Elemente mit __repr__." }
+[[q]]
+kind = "prints"
+code = "from dataclasses import dataclass\n\n@dataclass\nclass P:\n    x: int\n    y: int = 0\n\nprint(P(3))"
+answer = "P(x=3, y=0)"
+level = 2
+why = { en = "A data class makes a readable text by itself.", de = "Eine Datenklasse macht selbst einen lesbaren Text." }
+[[q]]
+kind = "prints"
+code = "from enum import Enum\n\nclass Size(Enum):\n    S = 1\n    L = 2\n\nprint(Size.L.name)"
+answer = "L"
+level = 2
+why = { en = "name is the name, value is the 2.", de = "name ist der Name, value ist die 2." }
+[[q]]
+kind = "prints"
+code = "class Order:\n    def __init__(self):\n        self.items = []\n\na = Order()\nb = Order()\na.items.append(\"tea\")\nprint(len(b.items))"
+answer = "0"
+level = 2
+why = { en = "Every order gets a list of its own.", de = "Jede Bestellung bekommt eine eigene Liste." }
+[[q]]
+kind = "prints"
+code = "class E(Exception):\n    pass\n\ntry:\n    raise E(\"hot\")\nexcept Exception as e:\n    print(e)"
+answer = "hot"
+level = 3
+why = { en = "E is an Exception, so it is caught.", de = "E ist eine Exception, also wird es abgefangen." }
+[[q]]
+kind = "prints"
+code = "class A:\n    def f(self):\n        return self.g()\n    def g(self):\n        return 7\n\nprint(A().f())"
+answer = "7"
+level = 2
+why = { en = "Through self, one method calls another one.", de = "Über self ruft eine Methode eine andere auf." }
+[[q]]
+kind = "error"
+code = "class A:\n    def f():\n        return 1\n\nA().f()"
+answer = "TypeError"
+level = 2
+why = { en = "self is missing in the brackets of f.", de = "In den Klammern von f fehlt self." }
+[[q]]
+kind = "error"
+code = "class A:\n    def __init__(self):\n        x = 1\n\nA().x"
+answer = "AttributeError"
+level = 2
+why = { en = "Without self, x is only a local variable.", de = "Ohne self ist x nur eine lokale Variable." }
+[[q]]
+kind = "error"
+code = "class A:\n    def f(self):\n        return g()\n    def g(self):\n        return 1\n\nA().f()"
+answer = "NameError"
+level = 3
+why = { en = "It must be self.g().", de = "Es muss self.g() heißen." }
+[[q]]
+kind = "error"
+code = "from enum import Enum\n\nclass Size(Enum):\n    S = 1\n\nSize.M"
+answer = "AttributeError"
+level = 2
+why = { en = "There is no M among the choices.", de = "Unter der Auswahl gibt es kein M." }
+[[q]]
+kind = "text"
+ask = { en = "Which word stands in front of the name of a new class?", de = "Welches Wort steht vor dem Namen einer neuen Klasse?" }
+answer = "class"
+why = { en = "class Name:", de = "class Name:" }

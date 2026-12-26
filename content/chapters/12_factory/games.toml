@@ -1,0 +1,173 @@
+[[trace]]
+code = "def machine(items):\n    for item in items:\n        yield item * 10\n\nbelt = machine([1, 2, 3])\nfirst = next(belt)\nsecond = next(belt)\nrest = list(belt)\nempty = list(belt)\nprint(first + second, rest, empty)"
+rules = [
+  { en = "Every `next()` continues where the generator paused.", de = "Jedes `next()` macht dort weiter, wo der Generator Pause gemacht hat." },
+  { en = "What was taken out is gone.", de = "Was herausgenommen wurde, ist weg." },
+]
+[[trace]]
+code = "words = [\"oil\", \"oven\", \"belt\"]\nby_last = sorted(words, key=lambda w: w[-1])\nlengths = {len(w) for w in words}\nlongest = max(words, key=len)\nprint(by_last[0], len(lengths), longest)"
+
+[[lines]]
+code = "def evens(numbers):\n    for n in numbers:\n        if n % 2 == 0:\n            yield n\nfound = evens([3, 4, 8, 5])\nprint(list(found))"
+output = "[4, 8]"
+rules = [
+  { en = "`yield` belongs to the place where the value is ready.", de = "`yield` gehört dorthin, wo der Wert fertig ist." },
+]
+
+[[trap]]
+module = "batches"
+task = { en = "`batches(items, size)` is a generator that yields lists of `size` items. The last list may be shorter, but it is never empty: `batches([1, 2, 3], 2)` yields `[1, 2]` and `[3]`.", de = "`batches(items, size)` ist ein Generator, der Listen mit `size` Elementen liefert. Die letzte Liste darf kürzer sein, aber nie leer: `batches([1, 2, 3], 2)` liefert `[1, 2]` und `[3]`." }
+starter = "from batches import batches\n\n\ndef test_even():\n    assert list(batches([1, 2, 3, 4], 2)) == [[1, 2], [3, 4]]\n"
+solution = "from batches import batches\n\n\ndef test_even():\n    assert list(batches([1, 2, 3, 4], 2)) == [[1, 2], [3, 4]]\n\n\ndef test_rest():\n    assert list(batches([1, 2, 3], 2)) == [[1, 2], [3]]\n\n\ndef test_empty():\n    assert list(batches([], 2)) == []\n\n\ndef test_lazy():\n    def endless():\n        n = 0\n        while n < 100:\n            yield n\n            n += 1\n        raise ValueError(\"too far\")\n    assert next(batches(endless(), 3)) == [0, 1, 2]\n"
+right = "def batches(items, size):\n    batch = []\n    for item in items:\n        batch.append(item)\n        if len(batch) == size:\n            yield batch\n            batch = []\n    if batch:\n        yield batch"
+copies = [
+  { code = "def batches(items, size):\n    batch = []\n    for item in items:\n        batch.append(item)\n        if len(batch) == size:\n            yield batch\n            batch = []", hint = { en = "items left over at the end", de = "übrige Elemente am Ende" } },
+  { code = "def batches(items, size):\n    batch = []\n    for item in items:\n        batch.append(item)\n        if len(batch) == size:\n            yield batch\n            batch = []\n    yield batch", hint = { en = "an empty list, or no rest", de = "eine leere Liste oder kein Rest" } },
+  { code = "def batches(items, size):\n    batch = []\n    for item in items:\n        batch.append(item)\n        if len(batch) == size:\n            yield batch\n            batch.clear()\n    if batch:\n        yield batch", hint = { en = "whether the batches are independent lists", de = "ob die Portionen unabhängige Listen sind" } },
+  { code = "def batches(items, size):\n    items = list(items)\n    for start in range(0, len(items), size):\n        yield items[start:start + size]", hint = { en = "whether it reads more than it needs (an endless source)", de = "ob mehr gelesen wird als nötig (eine endlose Quelle)" } },
+]
+rules = [
+  { en = "Compare whole results: `list(batches(...)) == [...]`.", de = "Vergleiche ganze Ergebnisse: `list(batches(...)) == [...]`." },
+  { en = "A lazy generator takes only what is needed. How could a test notice that?", de = "Ein fauler Generator nimmt nur, was nötig ist. Wie könnte ein Test das merken?" },
+]
+
+[[bug]]
+title = { en = "The empty second belt", de = "Das leere zweite Band" }
+task = { en = "The program should print `3 parts, 60 kg`. It prints `3 parts, 0 kg`.", de = "Das Programm soll `3 parts, 60 kg` ausgeben. Es kommt `3 parts, 0 kg` heraus." }
+hint = { en = "How often can you walk through a generator?", de = "Wie oft kann man einen Generator durchlaufen?" }
+code = "weights = (n * 10 for n in [1, 2, 3])\ncount = len(list(weights))\ntotal = sum(weights)\nprint(f\"{count} parts, {total} kg\")\n"
+fixed = "weights = [n * 10 for n in [1, 2, 3]]\ncount = len(weights)\ntotal = sum(weights)\nprint(f\"{count} parts, {total} kg\")\n"
+expect = "3 parts, 60 kg"
+
+# --- Error Trainer ---
+[[errors]]
+code = "numbers = (n for n in [1, 2])\nprint(numbers[0])"
+fixes = [
+  "print(next(numbers))",
+  "print(numbers.next())",
+  "print(numbers(0))",
+]
+output = "1"
+why = { en = "A generator has no places. `next` gives its next value.", de = "Ein Generator hat keine Plätze. `next` gibt seinen nächsten Wert." }
+[[errors]]
+code = "box = iter([1])\nprint(next(box))\nprint(next(box))"
+fixes = [
+  "print(next(box, 0))",
+  "print(box.next())",
+  "print(next(box)[0])",
+]
+output = "1\n0"
+why = { en = "The iterator is empty. The second value of `next` is a replacement.", de = "Der Iterator ist leer. Der zweite Wert von `next` ist ein Ersatz." }
+[[errors]]
+code = "import re\nfound = re.search(r\"\\d+\", \"no digits\")\nprint(found.group())"
+fixes = [
+  "print(found.group() if found else \"-\")",
+  "print(found[0])",
+  "print(found.group(1))",
+]
+output = "-"
+why = { en = "Without a match, `search` returns `None`, and `None` has no `group`.", de = "Ohne Treffer gibt `search` `None` zurück, und `None` hat kein `group`." }
+
+# --- pipe ---
+[[pipe]]
+data = [1, 2, 3, 4, 5, 6]
+wheels = [
+  ["n", "n * 2", "n ** 2", "-n"],
+  ["n % 2 == 0", "n > 3", "n < 3", "n != 4"],
+]
+tasks = [
+  { right = [1, 1] },
+  { right = [2, 0] },
+  { right = [3, 2] },
+  { right = [0, 3] },
+]
+rules = [
+  { en = "The right half chooses, the left half changes.", de = "Die rechte Hälfte wählt aus, die linke verändert." },
+  { en = "The choice looks at the old value.", de = "Die Auswahl sieht den alten Wert." },
+]
+
+[[pipe]]
+data = ["oil", "belt", "gear", "nut"]
+wheels = [
+  ["n.upper()", "len(n)", "n[0]", "n[::-1]"],
+  ["len(n) == 3", "len(n) > 3", "n[-1] == 't'", "n < 'h'"],
+]
+tasks = [
+  { right = [0, 0] },
+  { right = [1, 2] },
+  { right = [2, 3] },
+  { right = [3, 0] },
+]
+
+[[pipe]]
+data = [
+  [1, 2],
+  [3],
+  [],
+  [4, 5, 6],
+]
+wheels = [
+  ["sum(n)", "len(n)", "n[0]", "n + [0]"],
+  ["n", "len(n) > 1", "sum(n) > 3", "not n"],
+]
+tasks = [
+  { right = [0, 1] },
+  { right = [1, 2] },
+  { right = [2, 0] },
+  { right = [3, 3] },
+]
+
+# --- trace ---
+[[trace]]
+code = "from collections import Counter\nparts = [\"nut\", \"bolt\", \"nut\"]\nmost, times = Counter(parts).most_common(1)[0]\nsquares = [n * n for n in range(4) if n % 2]\nprint(most, times, squares)"
+
+# --- lines ---
+[[lines]]
+code = "def chunks(items, size):\n    for start in range(0, len(items), size):\n        yield items[start:start + size]\nfor part in chunks(\"abcde\", 2):\n    print(part)"
+output = "ab\ncd\ne"
+
+[[lines]]
+code = "import re\ntext = \"bolt 12, nut 7\"\nnumbers = re.findall(r\"\\d+\", text)\ntotal = sum(int(n) for n in numbers)\nprint(total)"
+output = "19"
+
+# --- trap ---
+[[trap]]
+module = "counting"
+task = { en = "`top(words, n)` gives the n most frequent words, the most frequent first. If two are equally frequent, the alphabet decides.", de = "`top(words, n)` liefert die n häufigsten Wörter, das häufigste zuerst. Sind zwei gleich häufig, entscheidet das Alphabet." }
+starter = "from counting import top\n\n\ndef test_simple():\n    assert top([\"a\", \"a\", \"b\"], 1) == [\"a\"]\n"
+solution = "from counting import top\n\n\ndef test_all():\n    assert top([\"b\", \"a\", \"a\"], 2) == [\"a\", \"b\"]\n    assert top([\"b\", \"a\"], 1) == [\"a\"]\n    assert top([\"z\", \"z\", \"a\"], 2) == [\"z\", \"a\"]\n    assert top([\"a\"], 5) == [\"a\"]\n"
+right = "def top(words, n):\n    return sorted(set(words), key=lambda w: (-words.count(w), w))[:n]"
+copies = [
+  { code = "def top(words, n):\n    return sorted(set(words))[:n]", hint = { en = "a frequent word at the end of the alphabet", de = "ein häufiges Wort am Ende des Alphabets" } },
+  { code = "def top(words, n):\n    seen = list(dict.fromkeys(words))\n    return sorted(seen, key=lambda w: -words.count(w))[:n]", hint = { en = "two words that are equally frequent", de = "zwei gleich häufige Wörter" } },
+  { code = "def top(words, n):\n    best = sorted(set(words), key=lambda w: (-words.count(w), w))\n    return [best[i] for i in range(n)]", hint = { en = "a larger n than there are words", de = "ein größeres n, als es Wörter gibt" } },
+]
+
+[[trap]]
+module = "running"
+task = { en = "`running(numbers)` is a generator that yields the sum so far after every number: `[1, 2, 3]` becomes 1, 3, 6.", de = "`running(numbers)` ist ein Generator, der nach jeder Zahl die bisherige Summe liefert: Aus `[1, 2, 3]` wird 1, 3, 6." }
+starter = "from running import running\n\n\ndef test_one():\n    assert list(running([5])) == [5]\n"
+solution = "from running import running\n\n\ndef test_all():\n    assert list(running([1, 2, 3])) == [1, 3, 6]\n    assert list(running([])) == []\n    assert list(running([4, -4, 2])) == [4, 0, 2]\n    assert next(running(iter([7]))) == 7\n"
+right = "def running(numbers):\n    total = 0\n    for n in numbers:\n        total += n\n        yield total"
+copies = [
+  { code = "def running(numbers):\n    yield from numbers", hint = { en = "more than one number", de = "mehr als eine Zahl" } },
+  { code = "def running(numbers):\n    total = 0\n    for n in numbers:\n        total += abs(n)\n        yield total", hint = { en = "negative numbers", de = "negative Zahlen" } },
+  { code = "def running(numbers):\n    total = 0\n    for n in numbers:\n        total += n\n        yield total\n    if not total:\n        yield 0", hint = { en = "no numbers at all", de = "gar keine Zahlen" } },
+]
+
+# --- bug ---
+[[bug]]
+title = { en = "The filter that changes", de = "Der Filter, der verändert" }
+task = { en = "The program should print only the even numbers: `[4, 8]`.", de = "Das Programm soll nur die geraden Zahlen ausgeben: `[4, 8]`." }
+hint = { en = "What stands on the left side of a comprehension, and what at its end?", de = "Was steht links in einer Comprehension, und was am Ende?" }
+code = "numbers = [3, 4, 8, 5]\nprint([n % 2 == 0 for n in numbers])\n"
+fixed = "numbers = [3, 4, 8, 5]\nprint([n for n in numbers if n % 2 == 0])\n"
+expect = "[4, 8]"
+
+[[bug]]
+title = { en = "The late lambda", de = "Das späte Lambda" }
+task = { en = "The three machines should print `[10, 20, 30]`.", de = "Die drei Maschinen sollen `[10, 20, 30]` ausgeben." }
+hint = { en = "When does a lambda look for the value of `n`?", de = "Wann schlägt ein Lambda den Wert von `n` nach?" }
+code = "machines = [lambda x: x * n for n in [1, 2, 3]]\nprint([machine(10) for machine in machines])\n"
+fixed = "machines = [lambda x, n=n: x * n for n in [1, 2, 3]]\nprint([machine(10) for machine in machines])\n"
+expect = "[10, 20, 30]"

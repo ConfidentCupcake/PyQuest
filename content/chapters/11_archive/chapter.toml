@@ -1,0 +1,15 @@
+id = "archive"
+order = 11
+map = "town"
+title = { en = "Archive: files and data", de = "Archiv: Dateien und Daten" }
+icon = "Paper"
+backdrop = "dungeon"
+boss = "DemonCyclop"
+npc = "OldWoman"
+greeting = { en = "Variables forget everything when a program ends. My shelves do not. Downstairs: files and formats. Upstairs: tools for data.", de = "Variablen vergessen alles, wenn ein Programm endet. Meine Regale nicht. Unten: Dateien und Formate. Oben: Werkzeuge für Daten." }
+projects = ["weather", "weather_pandas", "diary"]
+rules = [
+  { en = "`with open(...)` closes the file by itself, even after an error.", de = "`with open(...)` schließt die Datei von selbst, auch nach einem Fehler." },
+  { en = "Everything you read from a text file or CSV is a `str`.", de = "Alles, was du aus einer Textdatei oder CSV liest, ist ein `str`." },
+  { en = "Catch only the errors that you expect, never with a bare `except:`.", de = "Fang nur Fehler ab, die du erwartest, nie mit einem nackten `except:`." },
+]

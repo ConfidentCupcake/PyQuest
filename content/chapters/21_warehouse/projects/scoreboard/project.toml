@@ -1,0 +1,22 @@
+title = { en = "The scoreboard", de = "Die Bestenliste" }
+optional = true
+
+[task]
+en = """A game saves its scores in SQLite. Write:
+
+- `open_db(path)`: opens the database and creates the table `scores` if it is missing
+- `add(db, player, points)`: saves a score for good. The name may contain anything, even `'`
+- `top(db, count)`: a list of `(player, points)` with the best score of each player, best first; with equal points, by name"""
+de = """Ein Spiel speichert seine Punkte in SQLite. Schreib:
+
+- `open_db(path)`: öffnet die Datenbank und legt die Tabelle `scores` an, wenn sie fehlt
+- `add(db, player, points)`: speichert ein Ergebnis dauerhaft. Der Name darf alles enthalten, auch `'`
+- `top(db, count)`: eine Liste aus `(player, points)` mit dem besten Ergebnis jeder Person, das beste zuerst; bei Gleichstand nach dem Namen"""
+
+[[hints]]
+en = "`CREATE TABLE IF NOT EXISTS` never complains."
+de = "`CREATE TABLE IF NOT EXISTS` beschwert sich nie."
+
+[[hints]]
+en = "`GROUP BY player` with `MAX(points)` finds the best score of everybody."
+de = "`GROUP BY player` mit `MAX(points)` findet das beste Ergebnis jeder Person."

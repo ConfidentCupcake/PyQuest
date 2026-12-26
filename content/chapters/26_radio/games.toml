@@ -1,0 +1,151 @@
+# --- routes ---
+[[routes]]
+routes = [
+  ["/", "GET", "home"],
+  ["/songs", "GET", "songs"],
+  ["/song/<int:number>", "GET", "song"],
+  ["/hello/<name>", "GET", "hello"],
+]
+asks = [
+  "GET /",
+  "GET /songs",
+  "GET /song/7",
+  "GET /song/seven",
+  "GET /hello/mia",
+  "GET /hello",
+  "GET /song",
+  "POST /songs",
+  "GET /hello/7",
+]
+rules = [
+  { en = "On the left are the functions, above each one its address. A request arrives on the right.", de = "Links stehen die Funktionen, über jeder ihre Adresse. Rechts kommt eine Anfrage an." },
+  { en = "`<name>` takes any text between two slashes, `<int:n>` only a whole number.", de = "`<name>` nimmt jeden Text zwischen zwei Schrägstrichen, `<int:n>` nur eine ganze Zahl." },
+  { en = "No address fits: `404`. The address fits, but not the method: `405`.", de = "Keine Adresse passt: `404`. Die Adresse passt, aber nicht die Methode: `405`." },
+]
+
+[[routes]]
+routes = [
+  ["/guests", "GET", "show_guests"],
+  ["/guests", "POST", "add_guest"],
+  ["/guests/<int:number>", "GET", "one_guest"],
+  ["/guests/<int:number>/delete", "POST", "delete_guest"],
+]
+asks = [
+  "GET /guests",
+  "POST /guests",
+  "GET /guests/3",
+  "POST /guests/3/delete",
+  "GET /guests/3/delete",
+  "GET /guests/mia",
+  "POST /guests/3",
+  "GET /",
+  "GET /guests/12",
+]
+
+[[routes]]
+routes = [
+  ["/shop", "GET", "shop"],
+  ["/shop/new", "GET POST", "new_item"],
+  ["/shop/<name>", "GET", "item"],
+  ["/shop/<name>/<int:page>", "GET", "reviews"],
+]
+asks = [
+  "GET /shop",
+  "GET /shop/tea",
+  "GET /shop/new",
+  "POST /shop/new",
+  "POST /shop/tea",
+  "GET /shop/tea/2",
+  "GET /shop/tea/two",
+  "GET /shop/7",
+  "GET /tea",
+]
+
+[[routes]]
+routes = [
+  ["/search", "GET", "search"],
+  ["/login", "GET", "login_page"],
+  ["/login", "POST", "login"],
+  ["/user/<name>", "GET", "profile"],
+]
+asks = [
+  "GET /search",
+  "GET /search?q=tea",
+  "GET /login",
+  "POST /login",
+  "GET /user/ann",
+  "POST /user/ann",
+  "GET /user/ann/photos",
+  "GET /users/ann",
+  "GET /user/login",
+]
+
+# --- trace ---
+[[trace]]
+code = "request = \"GET /song/7\"\nmethod, path = request.split(\" \")\nparts = path.split(\"/\")\nnumber = int(parts[2])\nstatus = 200 if number < 9 else 404\nprint(status)"
+rules = [
+  { en = "What happens inside a server with one request?", de = "Was passiert im Server mit einer Anfrage?" },
+]
+
+[[trace]]
+code = "body = \"name=Mia&stars=4\"\nform = {}\nfor pair in body.split(\"&\"):\n    key, value = pair.split(\"=\")\n    form[key] = value\nprint(form[\"stars\"])"
+
+# --- lines ---
+[[lines]]
+code = "routes = {}\ndef route(path):\n    def remember(function):\n        routes[path] = function\n        return function\n    return remember\n@route(\"/\")\ndef home():\n    return \"Hi\"\nprint(routes[\"/\"]())"
+output = "Hi"
+rules = [
+  { en = "The decorator has to exist before it is used.", de = "Den Dekorator muss es geben, bevor er benutzt wird." },
+]
+
+[[lines]]
+code = "from html import escape\ndef page(text):\n    text = escape(text)\n    return f\"<p>{text}</p>\"\nprint(page(\"1 < 2\"))"
+output = "<p>1 &lt; 2</p>"
+
+[[lines]]
+code = "from urllib.parse import parse_qs\nbody = \"stars=4\"\nform = parse_qs(body)\nstars = int(form[\"stars\"][0])\nprint(\"*\" * stars)"
+output = "****"
+
+# --- errors ---
+[[errors]]
+code = "from urllib.parse import parse_qs\nform = parse_qs(\"name=Mia\")\nage = form[\"age\"][0]\nprint(age)"
+fixes = ["age = form.get(\"age\", [\"?\"])[0]", "age = form[\"age\"]", "age = form[\"name\"][1]"]
+output = "?"
+why = { en = "The field is missing in the form. `get` has a value ready.", de = "Das Feld fehlt im Formular. `get` hat einen Wert bereit." }
+
+[[errors]]
+code = "def song(number):\n    return SONGS[number]\n\nSONGS = [\"Rain\", \"Sun\"]\nprint(song(int(\"2\")))"
+fixes = [
+  "    return SONGS[number] if number < len(SONGS) else \"404\"",
+  "    return SONGS[int(number)]",
+  "    return SONGS[number + 1]",
+]
+output = "404"
+why = { en = "There are only the songs 0 and 1. A server has to expect every number.", de = "Es gibt nur die Lieder 0 und 1. Ein Server muss mit jeder Zahl rechnen." }
+
+[[errors]]
+code = "from urllib.parse import parse_qs\nform = parse_qs(\"stars=4\")\nstars = form[\"stars\"] + 1\nprint(stars)"
+fixes = [
+  "stars = int(form[\"stars\"][0]) + 1",
+  "stars = int(form[\"stars\"]) + 1",
+  "stars = form[\"stars\"][0] + 1",
+]
+output = "5"
+why = { en = "Every value is a list of texts.", de = "Jeder Wert ist eine Liste aus Texten." }
+
+# --- bug ---
+[[bug]]
+title = { en = "The open guest book", de = "Das offene Gästebuch" }
+task = { en = "A visitor has written a script into the guest book. The page should show it as harmless text. Everything the visitor wrote has to be escaped.", de = "Jemand hat ein Skript ins Gästebuch geschrieben. Die Seite soll es als harmlosen Text zeigen. Alles, was von außen kommt, muss entschärft werden." }
+hint = { en = "The message is escaped already. What else did the visitor type?", de = "Die Nachricht ist schon entschärft. Was hat die Person noch getippt?" }
+code = "from html import escape\n\nentries = [(\"Mia\", \"I <3 radio\"), (\"<script>\", \"hi\")]\n\n\ndef page(entries):\n    lines = []\n    for name, message in entries:\n        lines.append(f\"<li>{name}: {escape(message)}</li>\")\n    return \"\\n\".join(lines)\n\n\nprint(page(entries))\n"
+fixed = "from html import escape\n\nentries = [(\"Mia\", \"I <3 radio\"), (\"<script>\", \"hi\")]\n\n\ndef page(entries):\n    lines = []\n    for name, message in entries:\n        lines.append(f\"<li>{escape(name)}: {escape(message)}</li>\")\n    return \"\\n\".join(lines)\n\n\nprint(page(entries))\n"
+expect = "<li>Mia: I &lt;3 radio</li>\n<li>&lt;script&gt;: hi</li>"
+
+[[bug]]
+title = { en = "Everybody lands at home", de = "Alle landen auf der Startseite" }
+task = { en = "`/tea` should print `Green or black?`, but every address leads to the start page.", de = "`/tea` soll `Green or black?` ausgeben, aber jede Adresse führt zur Startseite." }
+hint = { en = "With which text does every address begin?", de = "Mit welchem Text beginnt jede Adresse?" }
+code = "routes = {\"/\": \"Welcome\", \"/tea\": \"Green or black?\"}\n\n\ndef answer(path):\n    for rule, page in routes.items():\n        if path.startswith(rule):\n            return page\n    return \"404\"\n\n\nprint(answer(\"/tea\"))\nprint(answer(\"/cats\"))\n"
+fixed = "routes = {\"/\": \"Welcome\", \"/tea\": \"Green or black?\"}\n\n\ndef answer(path):\n    for rule, page in routes.items():\n        if path == rule:\n            return page\n    return \"404\"\n\n\nprint(answer(\"/tea\"))\nprint(answer(\"/cats\"))\n"
+expect = "Green or black?\n404"

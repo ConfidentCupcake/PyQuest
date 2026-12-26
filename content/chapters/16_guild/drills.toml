@@ -1,0 +1,199 @@
+[[q]]
+kind = "prints"
+code = "def add(n):\n    def inner(x):\n        return x + n\n    return inner\n\nprint(add(3)(4))"
+answer = "7"
+level = 2
+why = { en = "add(3) returns a function, which is then called with 4.", de = "add(3) liefert eine Funktion, die dann mit 4 aufgerufen wird." }
+[[q]]
+kind = "prints"
+code = "def f(*args):\n    return len(args)\n\nprint(f(1, 2, 3), f([1, 2, 3]))"
+answer = "3 1"
+level = 2
+why = { en = "The list is a single argument.", de = "Die Liste ist ein einziges Argument." }
+[[q]]
+kind = "prints"
+code = "def f(a, b):\n    return a - b\n\nprint(f(*[9, 4]))"
+answer = "5"
+level = 2
+why = { en = "The star unpacks the list into two arguments.", de = "Der Stern packt die Liste in zwei Argumente aus." }
+[[q]]
+kind = "prints"
+code = "def f(**kwargs):\n    return kwargs\n\nprint(f(x=1))"
+answer = "{'x': 1}"
+why = { en = "Named arguments arrive as a dictionary.", de = "Benannte Argumente kommen als Dictionary an." }
+[[q]]
+kind = "prints"
+code = "def twice(f):\n    def wrapper(x):\n        return f(f(x))\n    return wrapper\n\n@twice\ndef add_one(x):\n    return x + 1\n\nprint(add_one(5))"
+answer = "7"
+level = 3
+why = { en = "The decorator calls the original two times.", de = "Der Dekorator ruft das Original zweimal auf." }
+[[q]]
+kind = "prints"
+code = "def loud(f):\n    def wrapper():\n        f()\n    return wrapper\n\n@loud\ndef number():\n    return 5\n\nprint(number())"
+answer = "None"
+level = 2
+why = { en = "The wrapper forgets to return the result.", de = "Der Wrapper vergisst, das Ergebnis zurückzugeben." }
+[[q]]
+kind = "prints"
+code = "def f():\n    n = 1\n    def g():\n        nonlocal n\n        n += 5\n    g()\n    return n\n\nprint(f())"
+answer = "6"
+level = 2
+why = { en = "nonlocal lets g change the n of f.", de = "Mit nonlocal darf g das n von f ändern." }
+[[q]]
+kind = "prints"
+code = "first, *rest = [1, 2, 3]\nprint(rest)"
+answer = "[2, 3]"
+why = { en = "The star collects what is left over, as a list.", de = "Der Stern sammelt den Rest, als Liste." }
+[[q]]
+kind = "error"
+code = "def f(a, *, b):\n    return a + b\n\nf(1, 2)"
+answer = "TypeError"
+why = { en = "b can only be given by name.", de = "b lässt sich nur mit Namen angeben." }
+[[q]]
+kind = "error"
+code = "def f():\n    n = 0\n    def g():\n        n += 1\n    g()\n\nf()"
+answer = "UnboundLocalError"
+accept = ["NameError"]
+level = 2
+why = { en = "Without nonlocal, n is a new local variable without a value.", de = "Ohne nonlocal ist n eine neue lokale Variable ohne Wert." }
+[[q]]
+kind = "text"
+ask = { en = "`@timer` above `def f()` is short for: `f = ...`", de = "`@timer` über `def f()` ist kurz für: `f = ...`" }
+answer = "timer(f)"
+accept = ["f = timer(f)", "f=timer(f)"]
+why = { en = "The function is passed on and replaced by the result.", de = "Die Funktion wird übergeben und durch das Ergebnis ersetzt." }
+[[q]]
+kind = "text"
+ask = { en = "Which method does `with` call at the end, also after an error?", de = "Welche Methode ruft `with` am Ende auf, auch nach einem Fehler?" }
+answer = "__exit__"
+accept = ["exit"]
+why = { en = "That is why with is good for cleaning up.", de = "Deshalb eignet sich with zum Aufräumen." }
+[[q]]
+kind = "text"
+ask = { en = "Which decorator from `functools` keeps the name of a wrapped function?", de = "Welcher Dekorator aus `functools` erhält den Namen der verpackten Funktion?" }
+answer = "wraps"
+accept = ["functools.wraps", "@wraps"]
+why = { en = "Without it, the function would be called wrapper.", de = "Ohne ihn hieße die Funktion wrapper." }
+[[q]]
+kind = "prints"
+code = "def hi():\n    return \"hi\"\n\nf = hi\nprint(f())"
+answer = "hi"
+why = { en = "f is a second name for the function.", de = "f ist ein zweiter Name für die Funktion." }
+[[q]]
+kind = "prints"
+code = "tools = {\"double\": lambda n: n * 2, \"half\": lambda n: n / 2}\nprint(tools[\"half\"](5))"
+answer = "2.5"
+level = 2
+why = { en = "First look up the function, then call it.", de = "Erst die Funktion nachschlagen, dann aufrufen." }
+[[q]]
+kind = "prints"
+code = "def apply(f, x):\n    return f(x)\n\nprint(apply(len, \"abc\"))"
+answer = "3"
+why = { en = "len is handed over without brackets.", de = "len wird ohne Klammern übergeben." }
+[[q]]
+kind = "prints"
+code = "def make():\n    n = 0\n    def step():\n        nonlocal n\n        n += 1\n        return n\n    return step\na, b = make(), make()\na()\nprint(a(), b())"
+answer = "2 1"
+level = 3
+why = { en = "Every call of make has its own n.", de = "Jeder Aufruf von make hat sein eigenes n." }
+[[q]]
+kind = "prints"
+code = "fs = [lambda: n for n in range(3)]\nprint(fs[0]())"
+answer = "2"
+level = 3
+why = { en = "All three share the same n, and at the end it is 2.", de = "Alle drei teilen dasselbe n, und am Ende ist es 2." }
+[[q]]
+kind = "prints"
+code = "fs = [lambda n=n: n for n in range(3)]\nprint(fs[0]())"
+answer = "0"
+level = 3
+why = { en = "The default value keeps the n of its round.", de = "Der Standardwert behält das n seiner Runde." }
+[[q]]
+kind = "prints"
+code = "def f(a, *rest):\n    return a, rest\n\nprint(f(1, 2, 3))"
+answer = "(1, (2, 3))"
+level = 2
+why = { en = "a takes the first, rest takes all others.", de = "a nimmt das erste, rest alle anderen." }
+[[q]]
+kind = "prints"
+code = "def f(**kw):\n    return sorted(kw)\n\nprint(f(b=1, a=2))"
+answer = "['a', 'b']"
+level = 2
+why = { en = "kw is a dictionary, and sorted goes through its keys.", de = "kw ist ein Dictionary, und sorted geht durch seine Schlüssel." }
+[[q]]
+kind = "prints"
+code = "def f(a, b, c):\n    return a + b + c\n\nprint(f(1, **{\"c\": 3, \"b\": 2}))"
+answer = "6"
+level = 3
+why = { en = "** spreads the dictionary over the parameters.", de = "** verteilt das Dictionary auf die Parameter." }
+[[q]]
+kind = "prints"
+code = "def bold(f):\n    return lambda: \"*\" + f() + \"*\"\ndef line(f):\n    return lambda: \"_\" + f() + \"_\"\n@bold\n@line\ndef hi():\n    return \"hi\"\nprint(hi())"
+answer = "*_hi_*"
+level = 3
+why = { en = "The lower decorator is applied first.", de = "Der untere Dekorator wirkt zuerst." }
+[[q]]
+kind = "prints"
+code = "def deco(f):\n    print(\"A\", end=\"\")\n    return f\n\n@deco\ndef g():\n    print(\"B\", end=\"\")\n\nprint(\"C\")"
+answer = "AC"
+level = 3
+why = { en = "The decorator runs at once, g is never called.", de = "Der Dekorator läuft sofort, g wird nie aufgerufen." }
+[[q]]
+kind = "prints"
+code = "from functools import partial\n\ndouble = partial(lambda a, b: a * b, 2)\nprint(double(7))"
+answer = "14"
+level = 2
+why = { en = "partial fills in the first argument in advance.", de = "partial füllt das erste Argument schon vorher aus." }
+[[q]]
+kind = "prints"
+code = "from functools import lru_cache\n\n@lru_cache\ndef f(n):\n    print(\"work\", end=\" \")\n    return n\n\nprint(f(1) + f(1))"
+answer = "work 2"
+level = 3
+why = { en = "The second call takes the stored result.", de = "Der zweite Aufruf nimmt das gespeicherte Ergebnis." }
+[[q]]
+kind = "prints"
+code = "class Door:\n    def __enter__(self):\n        print(\"in\", end=\" \")\n    def __exit__(self, *error):\n        print(\"out\")\n\nwith Door():\n    print(\"work\", end=\" \")"
+answer = "in work out"
+level = 2
+why = { en = "__enter__ before the block, __exit__ after it.", de = "__enter__ vor dem Block, __exit__ danach." }
+[[q]]
+kind = "prints"
+code = "from contextlib import contextmanager\n\n@contextmanager\ndef box():\n    print(\"[\", end=\"\")\n    yield \"x\"\n    print(\"]\")\n\nwith box() as b:\n    print(b, end=\"\")"
+answer = "[x]"
+level = 3
+why = { en = "The block runs at the place of yield.", de = "Der Block läuft an der Stelle von yield." }
+[[q]]
+kind = "prints"
+code = "a, *b, c = [1, 2, 3, 4]\nprint(b)"
+answer = "[2, 3]"
+level = 2
+why = { en = "The star takes everything in between.", de = "Der Stern nimmt alles dazwischen." }
+[[q]]
+kind = "value"
+code = "[*range(3), *\"ab\"]"
+answer = "[0, 1, 2, 'a', 'b']"
+level = 2
+why = { en = "The star unpacks both rows into one list.", de = "Der Stern packt beide Reihen in eine Liste aus." }
+[[q]]
+kind = "value"
+code = "{**{\"a\": 1}, **{\"a\": 2, \"b\": 3}}"
+answer = "{'a': 2, 'b': 3}"
+level = 2
+why = { en = "For the same key, the last value counts.", de = "Beim selben Schlüssel gilt der letzte Wert." }
+[[q]]
+kind = "error"
+code = "def f(*args):\n    return args[0]\n\nf()"
+answer = "IndexError"
+level = 2
+why = { en = "Without arguments, args is empty.", de = "Ohne Argumente ist args leer." }
+[[q]]
+kind = "error"
+code = "def deco(f):\n    f()\n\n@deco\ndef g():\n    return 1\n\ng()"
+answer = "TypeError"
+level = 3
+why = { en = "deco returns nothing, so g is now None.", de = "deco gibt nichts zurück, also ist g jetzt None." }
+[[q]]
+kind = "text"
+ask = { en = "What do you call an inner function that remembers outer variables?", de = "Wie heißt eine innere Funktion, die sich äußere Variablen merkt?" }
+answer = "closure"
+why = { en = "It keeps the variables alive.", de = "Sie hält die Variablen am Leben." }

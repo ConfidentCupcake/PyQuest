@@ -1,0 +1,22 @@
+title = { en = "The factory log", de = "Das Fabrikprotokoll" }
+optional = true
+
+[task]
+en = """Every line of the log looks like `08:15 ERROR belt: too hot`. Write:
+
+- `parse(line)`: a tuple `(time, level, machine, message)`, or `None` for any other line
+- `errors(lines)`: a **generator** that yields the parsed lines with the level `ERROR`
+- `worst(lines)`: the machine with the most errors, or `None`"""
+de = """Jede Zeile des Protokolls sieht aus wie `08:15 ERROR belt: too hot`. Schreib:
+
+- `parse(line)`: ein Tupel `(time, level, machine, message)` oder `None` bei jeder anderen Zeile
+- `errors(lines)`: ein **Generator**, der die zerlegten Zeilen mit der Stufe `ERROR` liefert
+- `worst(lines)`: die Maschine mit den meisten Fehlern oder `None`"""
+
+[[hints]]
+en = "`re.fullmatch(...)` with four groups in brackets does the work of `parse`."
+de = "`re.fullmatch(...)` mit vier Gruppen in Klammern erledigt `parse`."
+
+[[hints]]
+en = "`Counter(...).most_common(1)` gives a list, which can be empty."
+de = "`Counter(...).most_common(1)` liefert eine Liste, und die kann leer sein."

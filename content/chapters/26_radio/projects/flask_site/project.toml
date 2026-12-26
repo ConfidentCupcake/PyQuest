@@ -1,0 +1,41 @@
+title = { en = "The song site with Flask", de = "Die Liederseite mit Flask" }
+optional = true
+needs = ["flask"]
+
+[task]
+en = """Now with the real library. This project is optional, because Flask has to be installed first, in the terminal: `pip install flask`.
+
+Write a website in `main.py` with `app = Flask(__name__)` and a list `songs` that holds dictionaries `{"title": ..., "votes": ...}`:
+
+- `GET /` shows all songs, the one with the most votes first. Titles must be escaped.
+- `POST /songs` with the field `title` adds a song with 0 votes and redirects to `/`. An empty title gives status `400`.
+- `POST /songs/<int:number>/vote` gives the song with this place in the list one more vote and redirects to `/`. If there is no such song: `404`.
+- `GET /api/songs` returns `{"songs": [...]}` as JSON, in the order of the list.
+
+`render_template_string` takes a template as text, so that everything stays in one file.
+
+**Extra:** a title that is already there (in capital or small letters) is not added again, the status is `409`."""
+de = """Jetzt mit der echten Bibliothek. Dieses Projekt ist freiwillig, weil Flask zuerst installiert werden muss, im Terminal: `pip install flask`.
+
+Schreib in `main.py` eine Website mit `app = Flask(__name__)` und einer Liste `songs` aus Dictionarys `{"title": ..., "votes": ...}`:
+
+- `GET /` zeigt alle Lieder, das mit den meisten Stimmen zuerst. Titel müssen entschärft sein.
+- `POST /songs` mit dem Feld `title` fügt ein Lied mit 0 Stimmen hinzu und leitet zu `/` weiter. Ein leerer Titel ergibt Status `400`.
+- `POST /songs/<int:number>/vote` gibt dem Lied an dieser Stelle der Liste eine Stimme mehr und leitet zu `/` weiter. Gibt es das Lied nicht: `404`.
+- `GET /api/songs` gibt `{"songs": [...]}` als JSON zurück, in der Reihenfolge der Liste.
+
+`render_template_string` nimmt eine Vorlage als Text, so bleibt alles in einer Datei.
+
+**Extra:** Ein Titel, den es schon gibt (egal ob groß oder klein geschrieben), kommt nicht noch einmal dazu, der Status ist `409`."""
+
+[[hints]]
+en = """`request.form.get("title", "").strip()` reads the field."""
+de = """`request.form.get("title", "").strip()` liest das Feld."""
+
+[[hints]]
+en = "For the page you sort, but the numbers of the votes belong to the list. `enumerate` before sorting keeps both."
+de = "Für die Seite sortierst du, aber die Nummern zum Abstimmen gehören zur Liste. `enumerate` vor dem Sortieren bewahrt beides."
+
+[[hints]]
+en = "A dictionary as the return value becomes JSON."
+de = "Ein Dictionary als Rückgabewert wird zu JSON."

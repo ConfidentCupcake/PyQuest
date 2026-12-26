@@ -1,0 +1,145 @@
+# --- tidy ---
+[[tidy]]
+title = { en = "The café bill", de = "Die Rechnung im Café" }
+code = "def bill(l):\n    s = 0\n    for x in l:\n        s = s + x[0] * x[1]\n    if s > 20:\n        return s - 2\n    else:\n        return s\n\nprint(bill([(3, 2), (5, 4)]))\nprint(bill([(3, 1)]))"
+rules = [
+  { en = "The program works, and its test is green. Improve the red lines with one of the suggestions.", de = "Das Programm läuft, und sein Test ist grün. Verbessere die roten Zeilen mit einem der Vorschläge." },
+  { en = "Some suggestions break the program. Others work, but do not make it better.", de = "Manche Vorschläge machen das Programm kaputt. Andere laufen, machen es aber nicht besser." },
+  { en = "Read every line: is it really the same?", de = "Lies jede Zeile: Ist es wirklich dasselbe?" },
+]
+changes = [
+  { old = "    for x in l:\n        s = s + x[0] * x[1]", new = "    for price, count in l:\n        s = s + price * count", others = [
+  { code = "    for x, y in l:\n        s = s + x * y", note = { en = "The program still works, but `x` and `y` say as little as before.", de = "Das Programm läuft noch, aber `x` und `y` sagen so wenig wie vorher." } },
+  { code = "    for price, count in l:\n        s = s + price + count" },
+], why = { en = "Unpacking gives both parts a name. Nobody has to know what `[0]` was.", de = "Beim Entpacken bekommen beide Teile einen Namen. Niemand muss wissen, was `[0]` war." } },
+  { old = "    if s > 20:\n        return s - 2\n    else:\n        return s", new = "    if s > 20:\n        return s - 2\n    return s", others = [
+  { code = "    if s >= 20:\n        return s - 2\n    return s", note = { en = "The test stays green, but at exactly 20 the result is different now. The test lacks this case!", de = "Der Test bleibt grün, aber bei genau 20 kommt jetzt etwas anderes heraus. Dem Test fehlt dieser Fall!" } },
+  { code = "    if s > 20:\n        return 2\n    return s" },
+], why = { en = "After a `return`, no `else` is needed.", de = "Nach einem `return` braucht es kein `else`." } },
+  { old = "def bill(l):\n    s = 0\n    for price, count in l:\n        s = s + price * count\n    if s > 20:\n        return s - 2\n    return s", new = "def bill(orders):\n    total = 0\n    for price, count in orders:\n        total += price * count\n    if total > 20:\n        return total - 2\n    return total", others = [
+  { code = "def bill(list):\n    sum = 0\n    for price, count in list:\n        sum += price * count\n    if sum > 20:\n        return sum - 2\n    return sum", note = { en = "It works, but `list` and `sum` now cover up Python's own functions.", de = "Es läuft, aber `list` und `sum` verdecken jetzt Pythons eigene Funktionen." } },
+], why = { en = "`orders` and `total` say what they are. And `+=` is shorter.", de = "`orders` und `total` sagen, was sie sind. Und `+=` ist kürzer." } },
+]
+
+[[tidy]]
+title = { en = "The exam", de = "Die Prüfung" }
+code = "def show(name, points):\n    if points >= 90:\n        print(name + \": very good\")\n    if points >= 50 and points < 90:\n        print(name + \": passed\")\n    if points < 50:\n        print(name + \": try again\")\n\nshow(\"Ann\", 95)\nshow(\"Bob\", 50)\nshow(\"Cy\", 12)"
+changes = [
+  { old = "    if points >= 50 and points < 90:\n        print(name + \": passed\")\n    if points < 50:", new = "    elif points >= 50:\n        print(name + \": passed\")\n    else:", others = [
+  { code = "    elif points > 50:\n        print(name + \": passed\")\n    else:" },
+  { code = "    if points >= 50:\n        print(name + \": passed\")\n    else:" },
+], why = { en = "With `elif` it is clear that only one of them can happen, and nothing is checked twice.", de = "Mit `elif` ist klar, dass nur eins davon passieren kann, und nichts wird doppelt geprüft." } },
+  { old = "    if points >= 90:\n        print(name + \": very good\")\n    elif points >= 50:\n        print(name + \": passed\")\n    else:\n        print(name + \": try again\")", new = "    if points >= 90:\n        text = \"very good\"\n    elif points >= 50:\n        text = \"passed\"\n    else:\n        text = \"try again\"\n    print(f\"{name}: {text}\")", others = [
+  { code = "    if points >= 90:\n        text = \"very good\"\n    elif points >= 50:\n        text = \"passed\"\n    else:\n        text = \"try again\"\n        print(f\"{name}: {text}\")" },
+], why = { en = "What is equal in all branches stands only once: the output.", de = "Was in allen Zweigen gleich ist, steht nur einmal da: die Ausgabe." } },
+  { old = "show(\"Ann\", 95)\nshow(\"Bob\", 50)\nshow(\"Cy\", 12)", new = "results = {\"Ann\": 95, \"Bob\": 50, \"Cy\": 12}\nfor name, points in results.items():\n    show(name, points)", others = [
+  { code = "results = {\"Ann\": 95, \"Bob\": 50, \"Cy\": 12}\nfor n in results:\n    show(n, results[n])", note = { en = "It works, but `items()` hands you both parts with a name.", de = "Es läuft, aber `items()` gibt dir beide Teile mit Namen." } },
+  { code = "results = {\"Ann\": 95, \"Bob\": 50, \"Cy\": 12}\nfor name in results:\n    show(name, results)" },
+], why = { en = "Code becomes data. A fourth person is only one more entry.", de = "Aus Code werden Daten. Eine vierte Person ist nur ein Eintrag mehr." } },
+]
+
+[[tidy]]
+title = { en = "The guest list", de = "Die Gästeliste" }
+code = "def find(names, w):\n    f = False\n    for i in range(len(names)):\n        if names[i] == w:\n            f = True\n    if f == True:\n        return \"found\"\n    else:\n        return \"not found\"\n\nprint(find([\"Ann\", \"Bob\"], \"Bob\"))\nprint(find([\"Ann\", \"Bob\"], \"Cy\"))"
+changes = [
+  { old = "    for i in range(len(names)):\n        if names[i] == w:", new = "    for name in names:\n        if name == w:", others = [
+  { code = "    for name in names:\n        if names[name] == w:" },
+  { code = "    for i in names:\n        if i == w:", note = { en = "It works, but `i` sounds like a number. It is a name.", de = "Es läuft, aber `i` klingt nach einer Zahl. Es ist ein Name." } },
+], why = { en = "A `for` loop gives you the things themselves. The numbers were a detour.", de = "Eine `for`-Schleife gibt dir die Dinge selbst. Die Nummern waren ein Umweg." } },
+  { old = "    f = False\n    for name in names:\n        if name == w:\n            f = True", new = "    f = w in names", others = [
+  { code = "    f = names in w" },
+  { code = "    f = names == w" },
+], why = { en = "Python has a word for that already: `in`.", de = "Dafür hat Python schon ein Wort: `in`." } },
+  { old = "    if f == True:\n        return \"found\"\n    else:\n        return \"not found\"", new = "    return \"found\" if f else \"not found\"", others = [
+  { code = "    return \"found\" if not f else \"not found\"" },
+  { code = "    return f or \"not found\"" },
+], why = { en = "`f` is already True or False. `== True` says nothing new.", de = "`f` ist schon True oder False. `== True` sagt nichts Neues." } },
+  { old = "def find(names, w):\n    f = w in names\n    return \"found\" if f else \"not found\"", new = "def find(names, wanted):\n    is_there = wanted in names\n    return \"found\" if is_there else \"not found\"", others = [
+  { code = "def find(names, wanted):\n    is_there = w in names\n    return \"found\" if is_there else \"not found\"" },
+  { code = "def find(n, w):\n    return \"found\" if w in n else \"not found\"", note = { en = "Shorter is not always better: `n` and `w` have to be guessed.", de = "Kürzer ist nicht immer besser: `n` und `w` muss man erraten." } },
+], why = { en = "Now you can read it aloud: found, if wanted is in names.", de = "Jetzt kannst du es laut vorlesen: found, if wanted is in names." } },
+]
+
+[[tidy]]
+title = { en = "The weather station", de = "Die Wetterstation" }
+code = "def avg(t):\n    # t = t[1:]\n    x = 0\n    for i in t:\n        x += i\n    return round(x / len(t), 1)\n\ndef avg2(t):\n    x = 0\n    for i in t:\n        x += i\n    return round(x / len(t), 1)\n\nprint(avg([18, 21, 24]), avg2([7, 9]))"
+changes = [
+  { old = "    # t = t[1:]\n    x = 0", new = "    x = 0", others = [
+  { code = "    t = t[1:]\n    x = 0" },
+  { code = "    # old code, do not touch\n    x = 0", note = { en = "Now nobody even knows what it was. Old versions are kept by git.", de = "Jetzt weiß erst recht niemand, was das war. Alte Fassungen bewahrt git auf." } },
+], why = { en = "Code in comments only confuses. git remembers it if somebody needs it again.", de = "Code in Kommentaren verwirrt nur. git merkt ihn sich, falls ihn noch einmal jemand braucht." } },
+  { old = "def avg2(t):\n    x = 0\n    for i in t:\n        x += i\n    return round(x / len(t), 1)\n\nprint(avg([18, 21, 24]), avg2([7, 9]))", new = "print(avg([18, 21, 24]), avg([7, 9]))", others = [
+  { code = "print(avg([18, 21, 24]), avg2([7, 9]))" },
+  { code = "def avg2(t):\n    return avg(t)\n\nprint(avg([18, 21, 24]), avg2([7, 9]))", note = { en = "It works, but a second name for the same thing only raises questions.", de = "Es läuft, aber ein zweiter Name für dasselbe wirft nur Fragen auf." } },
+], why = { en = "Two equal functions: one of them is enough.", de = "Zwei gleiche Funktionen: Eine davon reicht." } },
+  { old = "    x = 0\n    for i in t:\n        x += i\n    return round(x / len(t), 1)", new = "    return round(sum(t) / len(t), 1)", others = [
+  { code = "    return round(sum(t / len(t)), 1)" },
+  { code = "    return sum(t) // len(t)" },
+], why = { en = "`sum` is part of Python. Three lines less that may contain a mistake.", de = "`sum` gehört zu Python. Drei Zeilen weniger, in denen ein Fehler stecken kann." } },
+  { old = "def avg(t):\n    return round(sum(t) / len(t), 1)\n\nprint(avg([18, 21, 24]), avg([7, 9]))", new = "def average(values):\n    return round(sum(values) / len(values), 1)\n\nprint(average([18, 21, 24]), average([7, 9]))", others = [
+  { code = "def average(values):\n    return round(sum(values) / len(values), 1)\n\nprint(avg([18, 21, 24]), avg([7, 9]))" },
+], why = { en = "Whoever renames a function has to change every place that calls it. Editors can do that for you.", de = "Wer eine Funktion umbenennt, muss jede Stelle ändern, die sie aufruft. Editoren können das für dich." } },
+]
+
+# --- trace ---
+[[trace]]
+code = "def f(l):\n    r = 0\n    for x in l:\n        r = max(r, x)\n    return r\nnumbers = [4, 9, 2]\nfirst = f(numbers)\nnumbers.remove(first)\nsecond = f(numbers)\nprint(first - second)"
+rules = [
+  { en = "Strange names on purpose. Find out what `f` does.", de = "Absichtlich seltsame Namen. Finde heraus, was `f` tut." },
+]
+
+[[trace]]
+code = "t = \"a-b-c\"\nr = \"\"\nfor c in t:\n    if c != \"-\":\n        r = c + r\nprint(r)"
+
+# --- lines ---
+[[lines]]
+code = "LIMIT = 10\ndef price(count):\n    if count < 1:\n        return 0\n    if count > LIMIT:\n        return count * 2\n    return count * 3\nprint(price(20), price(0))"
+output = "40 0"
+rules = [
+  { en = "Guard clauses first, the normal case last.", de = "Erst die Wächterklauseln, der normale Fall zuletzt." },
+]
+
+[[lines]]
+code = "def old(n):\n    return n + n\ndef new(n):\n    return n * 2\nfor n in range(3):\n    assert old(n) == new(n)\nprint(\"no difference\")"
+output = "no difference"
+
+# --- errors ---
+[[errors]]
+code = "def total(prices):\n    result = sum(prices)\n    return s\n\nprint(total([2, 3]))"
+fixes = ["    return result", "    return prices", "    return results"]
+output = "5"
+why = { en = "When renaming, one place was forgotten.", de = "Beim Umbenennen wurde eine Stelle vergessen." }
+
+[[errors]]
+code = "def middle(numbers):\n    ordered = numbers.sort()\n    return ordered[len(ordered) // 2]\n\nprint(middle([9, 1, 5]))"
+at = 2
+fixes = ["    ordered = sorted(numbers)", "    ordered = numbers.sorted()", "    ordered = sort(numbers)"]
+output = "5"
+why = { en = "`sort()` sorts the list itself and returns `None`. Besides, the caller's list should not change.", de = "`sort()` sortiert die Liste selbst und gibt `None` zurück. Außerdem soll sich die Liste des Aufrufers nicht ändern." }
+
+[[errors]]
+code = "SOUNDS = {\"cat\": \"meow\", \"dog\": \"woof\"}\n\ndef sound(animal):\n    return SOUNDS[animal]\n\nprint(sound(\"fish\"))"
+fixes = [
+  "    return SOUNDS.get(animal, \"...\")",
+  "    return SOUNDS.get[animal]",
+  "    return SOUNDS[animal, \"...\"]",
+]
+output = "..."
+why = { en = "The old chain of `elif` had an `else`. The table needs one, too.", de = "Die alte `elif`-Kette hatte ein `else`. Die Tabelle braucht auch eins." }
+
+# --- bug ---
+[[bug]]
+title = { en = "The forgotten copy", de = "Die vergessene Kopie" }
+task = { en = "Copied three times, changed twice. The program should print `12 20 32`.", de = "Dreimal kopiert, zweimal geändert. Das Programm soll `12 20 32` ausgeben." }
+hint = { en = "Look at the numbers in the last line, or better: write a function.", de = "Sieh dir die Zahlen in der letzten Zeile an, oder besser: Schreib eine Funktion." }
+code = "width1, height1 = 3, 4\nwidth2, height2 = 4, 5\nwidth3, height3 = 4, 8\n\narea1 = width1 * height1\narea2 = width2 * height2\narea3 = width3 * height2\nprint(area1, area2, area3)\n"
+fixed = "width1, height1 = 3, 4\nwidth2, height2 = 4, 5\nwidth3, height3 = 4, 8\n\narea1 = width1 * height1\narea2 = width2 * height2\narea3 = width3 * height3\nprint(area1, area2, area3)\n"
+expect = "12 20 32"
+
+[[bug]]
+title = { en = "The list that remembers", de = "Die Liste, die sich erinnert" }
+task = { en = "Every call should start with an empty basket. The program should print `['tea']` and `['cake']`.", de = "Jeder Aufruf soll mit einem leeren Korb beginnen. Das Programm soll `['tea']` und `['cake']` ausgeben." }
+hint = { en = "When is the value after `basket=` created?", de = "Wann entsteht der Wert hinter `basket=`?" }
+code = "def add(item, basket=[]):\n    basket.append(item)\n    return basket\n\n\nprint(add(\"tea\"))\nprint(add(\"cake\"))\n"
+fixed = "def add(item, basket=None):\n    basket = basket or []\n    basket.append(item)\n    return basket\n\n\nprint(add(\"tea\"))\nprint(add(\"cake\"))\n"
+expect = "['tea']\n['cake']"

@@ -1,0 +1,41 @@
+title = { en = "Code runner", de = "Code-Starter" }
+[task]
+en = """Build the heart of a code editor: a function that starts a Python program and shows its output live.
+
+`run_code(path, limit, on_line)` in `runner.py`:
+
+- starts the file with the same Python that runs your program (`sys.executable`)
+- calls `on_line(text)` for **every line at once**, while the program is still running, without the line break
+- error messages (`stderr`) arrive in the same way
+- returns the exit code when the program ends
+- after `limit` seconds it **stops** the program and returns `None`
+
+The folder contains `demo.py` for trying it out.
+
+Afterwards, read the game's own runner, `pyquest/runner/process.py`. You now know every idea in it.
+
+**Extra:** an endless program that prints without a pause is stopped in time as well."""
+de = """Bau das Herz eines Code-Editors: eine Funktion, die ein Python-Programm startet und seine Ausgabe live zeigt.
+
+`run_code(path, limit, on_line)` in `runner.py`:
+
+- startet die Datei mit demselben Python, das dein Programm ausführt (`sys.executable`)
+- ruft `on_line(text)` für **jede Zeile sofort** auf, während das Programm noch läuft, ohne den Zeilenumbruch
+- Fehlermeldungen (`stderr`) kommen genauso an
+- gibt den Exit-Code zurück, wenn das Programm endet
+- **stoppt** das Programm nach `limit` Sekunden und gibt `None` zurück
+
+Im Ordner liegt `demo.py` zum Ausprobieren.
+
+Lies danach den Starter des Spiels, `pyquest/runner/process.py`. Du kennst jetzt jede Idee darin.
+
+**Extra:** Auch ein endloses Programm, das ohne Pause etwas ausgibt, wird rechtzeitig gestoppt."""
+[[hints]]
+en = "`subprocess.Popen([sys.executable, \"-u\", path], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)` puts both kinds of output into one stream."
+de = "`subprocess.Popen([sys.executable, \"-u\", path], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)` legt beide Ausgaben in einen Strom."
+[[hints]]
+en = "A thread reads the lines. Meanwhile the main function calls `process.wait(timeout=limit)`, which raises `subprocess.TimeoutExpired`."
+de = "Ein Thread liest die Zeilen. Die Hauptfunktion ruft inzwischen `process.wait(timeout=limit)` auf, das `subprocess.TimeoutExpired` auslöst."
+[[hints]]
+en = "After `process.kill()`, call `process.wait()` and `thread.join()`, so that nothing is left over."
+de = "Ruf nach `process.kill()` noch `process.wait()` und `thread.join()` auf, damit nichts übrig bleibt."

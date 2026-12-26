@@ -1,0 +1,16 @@
+id = "telegraph"
+order = 22
+map = "harbour"
+title = { en = "Telegraph office: web APIs", de = "Telegrafenamt: Web-APIs" }
+icon = "Talk"
+backdrop = "night"
+boss = "GiantSpirit"
+npc = "RobotGreen"
+greeting = { en = "Messages from all over the world! Some come late, some come broken, some never. A good program expects that.", de = "Nachrichten aus aller Welt! Manche kommen spät, manche kaputt, manche nie. Ein gutes Programm rechnet damit." }
+after = "station"
+projects = ["board", "addresses"]
+rules = [
+  { en = "Status 200 is fine, 404 not found, 5xx a problem of the server.", de = "Status 200 ist gut, 404 nicht gefunden, 5xx ein Problem des Servers." },
+  { en = "Always set a timeout. Otherwise your program may wait for ever.", de = "Setz immer einen Timeout. Sonst wartet dein Programm vielleicht ewig." },
+  { en = "The network can fail at any moment. Expect it.", de = "Das Netz kann jederzeit ausfallen. Rechne damit." },
+]

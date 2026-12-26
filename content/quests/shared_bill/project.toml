@@ -1,0 +1,30 @@
+title = { en = "Who pays what?", de = "Wer zahlt was?" }
+map = "town"
+at = "cafe"
+person = "Woman"
+after = ["workshop", "cafe"]
+ask = { en = "Four friends, one bill, and everybody only had cake!", de = "Vier Freunde, eine Rechnung, und alle hatten nur Kuchen!" }
+
+[task]
+en = """Write the class `Table`.
+
+- `Table()` begins with nothing on it.
+- `order(person, price)` notes what a person has ordered. Prices are whole cents.
+- `total()` returns the sum of all orders.
+- `share(person)` returns what one person ordered, or 0 if they ordered nothing.
+- `split(count)` divides the total fairly among `count` people and returns a list of cents. Nobody pays more than one cent more than the others, and the bigger parts come first: 100 cents for 3 people are `[34, 33, 33]`."""
+de = """Schreibe die Klasse `Table`.
+
+- `Table()` beginnt leer.
+- `order(person, price)` merkt sich, was jemand bestellt hat. Preise sind ganze Cent.
+- `total()` liefert die Summe aller Bestellungen.
+- `share(person)` liefert, was eine Person bestellt hat, oder 0, wenn sie nichts bestellt hat.
+- `split(count)` teilt die Summe fair auf `count` Personen auf und liefert eine Liste von Cent. Niemand zahlt mehr als einen Cent mehr als die anderen, und die größeren Teile kommen zuerst: 100 Cent für 3 Personen sind `[34, 33, 33]`."""
+
+[[hints]]
+en = "A dictionary in `self` holds the sum of every person."
+de = "Ein Dictionary in `self` hält die Summe jeder Person."
+
+[[hints]]
+en = "`divmod(100, 3)` is `(33, 1)`: everybody pays 33, and one person pays a cent more."
+de = "`divmod(100, 3)` ist `(33, 1)`: Alle zahlen 33, und eine Person zahlt einen Cent mehr."

@@ -1,0 +1,15 @@
+id = "toyshop"
+order = 17
+map = "harbour"
+title = { en = "Toy shop: objects like built-ins", de = "Spielzeugladen: Objekte wie eingebaut" }
+icon = "Dice6"
+backdrop = "town"
+boss = "GiantRacoon"
+npc = "EggGirl"
+greeting = { en = "My toys can be added, compared and counted like numbers. They only need the right double underscores.", de = "Meine Spielsachen kann man addieren, vergleichen und zählen wie Zahlen. Sie brauchen nur die richtigen doppelten Unterstriche." }
+projects = ["money", "chest"]
+rules = [
+  { en = "`a + b` calls `a.__add__(b)`, `len(a)` calls `a.__len__()`.", de = "`a + b` ruft `a.__add__(b)` auf, `len(a)` ruft `a.__len__()`." },
+  { en = "Equal objects need the same hash, otherwise sets and dictionaries go wrong.", de = "Gleiche Objekte brauchen denselben Hash, sonst irren sich Mengen und Dictionaries." },
+  { en = "Return `NotImplemented` for types you do not know. Python then raises a `TypeError`.", de = "Gib bei unbekannten Typen `NotImplemented` zurück. Python löst dann einen `TypeError` aus." },
+]

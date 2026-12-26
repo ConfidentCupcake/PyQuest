@@ -1,0 +1,36 @@
+title = { en = "Bao's shopping list", de = "Baos Einkaufszettel" }
+map = "town"
+at = "market"
+person = "Villager5"
+after = ["market", "bank"]
+ask = { en = "My shopping list is a mess. Can you sort it for me?", de = "Mein Einkaufszettel ist ein Durcheinander. Kannst du ihn sortieren?" }
+
+[task]
+en = """Bao types one thing after the other. An **empty line** ends the list.
+
+Then print every thing on its own line, **sorted**, with `- ` in front. Things that were typed twice appear only once.
+
+For `tea`, `bread`, `tea` and an empty line:
+
+```
+- bread
+- tea
+```"""
+de = """Bao tippt eine Sache nach der anderen. Eine **leere Zeile** beendet die Liste.
+
+Gib dann jede Sache in einer eigenen Zeile aus, **sortiert** und mit `- ` davor. Was doppelt getippt wurde, erscheint nur einmal.
+
+Bei `tea`, `bread`, `tea` und einer leeren Zeile:
+
+```
+- bread
+- tea
+```"""
+
+[[hints]]
+en = "`while` with `break`: stop as soon as the line is empty."
+de = "`while` mit `break`: Hör auf, sobald die Zeile leer ist."
+
+[[hints]]
+en = "`if thing not in things` keeps doubles out."
+de = "`if thing not in things` hält Doppeltes draußen."

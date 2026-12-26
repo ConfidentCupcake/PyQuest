@@ -1,0 +1,37 @@
+title = { en = "Undo and Redo", de = "Rückgängig und Wiederholen" }
+
+[task]
+en = """Every good editor has it. Write the class `Editor` in `main.py`:
+
+- `Editor()` starts with an empty text in the attribute `text`.
+- `write(more)` adds text at the end.
+- `delete(count)` removes the last `count` letters.
+- `undo()` takes back the last change. If there is none, nothing happens.
+- `redo()` brings a change back that was undone. If there is none, nothing happens.
+
+After a **new** change, nothing can be redone any more: that way is gone.
+
+**Extra:** `Editor(limit=3)` remembers only the last 3 changes."""
+de = """Jeder gute Editor kann das. Schreib die Klasse `Editor` in `main.py`:
+
+- `Editor()` beginnt mit einem leeren Text im Attribut `text`.
+- `write(more)` hängt Text ans Ende an.
+- `delete(count)` entfernt die letzten `count` Buchstaben.
+- `undo()` nimmt die letzte Änderung zurück. Gibt es keine, passiert nichts.
+- `redo()` holt eine zurückgenommene Änderung wieder. Gibt es keine, passiert nichts.
+
+Nach einer **neuen** Änderung lässt sich nichts mehr wiederholen: Dieser Weg ist weg.
+
+**Extra:** `Editor(limit=3)` merkt sich nur die letzten 3 Änderungen."""
+
+[[hints]]
+en = "You need two stacks: one for `undo`, one for `redo`."
+de = "Du brauchst zwei Stapel: einen für `undo`, einen für `redo`."
+
+[[hints]]
+en = "Before every change, put the old text on the undo stack and empty the redo stack."
+de = "Leg vor jeder Änderung den alten Text auf den Undo-Stapel und leere den Redo-Stapel."
+
+[[hints]]
+en = "`text[:-0]` is empty! Work out the new length with `len(self.text) - count`, and do not let it fall below 0."
+de = "`text[:-0]` ist leer! Rechne die neue Länge mit `len(self.text) - count` aus und lass sie nicht unter 0 fallen."

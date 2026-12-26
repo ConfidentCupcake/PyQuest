@@ -1,0 +1,21 @@
+title = { en = "BMI 2.0 with categories", de = "BMI 2.0 mit Kategorien" }
+[task]
+en = """Extend your BMI calculator. Print the BMI with one decimal, then the category:
+
+- below 18.5: `underweight`
+- from 18.5, below 25: `normal`
+- from 25, below 30: `overweight`
+- from 30: `obese`
+
+Decide with the exact value, not with the rounded one. The BMI is only a rough guide for adults; it says nothing about muscles or health."""
+de = """Erweitere deinen BMI-Rechner. Gib den BMI mit einer Nachkommastelle aus, dann die Kategorie:
+
+- unter 18.5: `underweight` (Untergewicht)
+- ab 18.5, unter 25: `normal`
+- ab 25, unter 30: `overweight` (Übergewicht)
+- ab 30: `obese` (stark übergewichtig)
+
+Entscheide mit dem genauen Wert, nicht mit dem gerundeten. Der BMI ist nur ein grober Anhaltspunkt für Erwachsene; über Muskeln oder Gesundheit sagt er nichts."""
+[[hints]]
+en = "In an `elif` chain you only need the upper border: whoever arrives at the second branch already has at least 18.5."
+de = "In einer `elif`-Kette brauchst du nur die obere Grenze: Wer beim zweiten Zweig ankommt, hat schon mindestens 18.5."

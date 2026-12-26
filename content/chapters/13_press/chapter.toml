@@ -1,0 +1,15 @@
+id = "press"
+order = 13
+map = "town"
+title = { en = "Printing press: a lexer", de = "Druckerei: ein Lexer" }
+icon = "Stamp"
+backdrop = "factory"
+boss = "SquidRed"
+npc = "OldMan2"
+greeting = { en = "Before a sentence can be printed, it is taken apart into letters and words. Programming languages start in the same way.", de = "Bevor ein Satz gedruckt wird, zerlegt man ihn in Buchstaben und Wörter. Programmiersprachen beginnen genauso." }
+projects = ["lexer", "csvline"]
+rules = [
+  { en = "A lexer turns characters into tokens. It does not check whether the order makes sense.", de = "Ein Lexer macht aus Zeichen Tokens. Ob die Reihenfolge Sinn ergibt, prüft er nicht." },
+  { en = "Patterns are tried from left to right; the first one that fits wins.", de = "Muster werden von links nach rechts probiert; das erste passende gewinnt." },
+  { en = "`+`, `*`, `(` and `.` need a backslash to mean themselves.", de = "`+`, `*`, `(` und `.` brauchen einen Backslash, um sich selbst zu meinen." },
+]

@@ -1,0 +1,33 @@
+title = { en = "Weather log", de = "Wetterbuch" }
+[task]
+en = """The archive has a file `weather.csv` with one year of temperatures. Some rows are broken: a missing value, a word instead of a number, an impossible date.
+
+A day is a tuple `(date, temperature)`, with a real `datetime.date` and a `float`.
+
+- `load(path)` returns **two** values: the list of good days, and how many rows were skipped.
+- `warmest(days)` returns the warmest day.
+- `monthly_average(days)` returns a dictionary: month number (`1` to `12`) → average.
+- `days_above(days, limit)` returns how many days were warmer than the limit.
+- `save_summary(days, skipped, path)` writes a JSON file with the keys `"skipped"`, `"warmest"` (the date as text, such as `"2025-07-14"`), `"hot_days"` (above 25) and `"months"`.
+
+**Extra:** `coldest_week(days)` returns the first date of the seven days in a row (in the list) with the lowest average."""
+de = """Im Archiv liegt eine Datei `weather.csv` mit den Temperaturen eines Jahres. Einige Zeilen sind kaputt: ein fehlender Wert, ein Wort statt einer Zahl, ein unmögliches Datum.
+
+Ein Tag ist ein Tupel `(datum, temperatur)`, mit einem echten `datetime.date` und einem `float`.
+
+- `load(path)` gibt **zwei** Werte zurück: die Liste der guten Tage und die Anzahl der übersprungenen Zeilen.
+- `warmest(days)` gibt den wärmsten Tag zurück.
+- `monthly_average(days)` gibt ein Dictionary zurück: Monatszahl (`1` bis `12`) → Durchschnitt.
+- `days_above(days, limit)` gibt zurück, wie viele Tage wärmer als die Grenze waren.
+- `save_summary(days, skipped, path)` schreibt eine JSON-Datei mit den Schlüsseln `"skipped"`, `"warmest"` (das Datum als Text, etwa `"2025-07-14"`), `"hot_days"` (über 25) und `"months"`.
+
+**Extra:** `coldest_week(days)` gibt das erste Datum der sieben aufeinanderfolgenden Tage (in der Liste) mit dem kleinsten Durchschnitt zurück."""
+[[hints]]
+en = "Both `float(\"n/a\")` and `date.fromisoformat(\"2025-07-32\")` raise a `ValueError`. One `try` per row is enough."
+de = "`float(\"n/a\")` und `date.fromisoformat(\"2025-07-32\")` lösen beide einen `ValueError` aus. Ein `try` pro Zeile reicht."
+[[hints]]
+en = "For `monthly_average`, first collect a list of temperatures for every month in a dictionary."
+de = "Sammle für `monthly_average` zuerst in einem Dictionary pro Monat eine Liste mit Temperaturen."
+[[hints]]
+en = "JSON has no dates: `str(day)` turns a date into `\"2025-07-14\"`."
+de = "JSON kennt kein Datum: `str(day)` macht aus einem Datum `\"2025-07-14\"`."

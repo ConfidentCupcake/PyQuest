@@ -1,0 +1,97 @@
+[[weight]]
+expressions = ["2 + 3 * 4", "(2 + 3) * 4", "7 // 2", "7 / 2", "17 % 5", "2 * 3 ** 2", "20 // 3 * 2", "10 - 6 / 4"]
+rules = [
+  { en = "The result is rarely on one plate. For 14, put on 10, 2 and 2.", de = "Das Ergebnis steht selten auf einer Scheibe. Für 14 legst du 10, 2 und 2 auf." },
+  { en = "You can put the same plate on more than once.", de = "Du kannst dieselbe Scheibe mehrmals auflegen." },
+  { en = "`2 + 3 * 4` is 14: `*` goes before `+`.", de = "`2 + 3 * 4` ist 14: `*` geht vor `+`." },
+  { en = "`7 // 2` is 3, but `7 / 2` is 3.5. That is what the half plate is for.", de = "`7 // 2` ist 3, aber `7 / 2` ist 3.5. Dafür gibt es die halbe Scheibe." },
+  { en = "Three failed lifts and the training is over.", de = "Nach drei Fehlversuchen ist das Training vorbei." },
+]
+
+[[sorter]]
+values = ["9.0", "3", "\"3 + 4\"", "True", "3.50", "12", "'%'", "0.25", "False", "\"2 ** 3\"", "4096", "1e-2"]
+rules = [
+  { en = "Look at the dot: `9.0` is a `float`, `9` an `int`.", de = "Achte auf den Punkt: `9.0` ist ein `float`, `9` ein `int`." },
+  { en = "`1e-2` is another way to write `0.01`, so it is a `float`.", de = "`1e-2` ist eine andere Schreibweise für `0.01`, also ein `float`." },
+  { en = "A calculation inside quotes is only text.", de = "Eine Rechnung in Anführungszeichen ist nur Text." },
+]
+
+[[trace]]
+code = "x = 7\ny = x // 2\nx = x % 4\ny += x\nprint(x * y)"
+rules = [
+  { en = "Only one line runs at a time. Everything else stays as it is.", de = "Es läuft immer nur eine Zeile. Alles andere bleibt, wie es ist." },
+  { en = "The right side of `=` is worked out first.", de = "Zuerst wird die rechte Seite von `=` ausgerechnet." },
+]
+[[trace]]
+code = "a = 3\nb = a * 2\na += 1\nb = b - a\nprint(a, b)"
+[[trace]]
+code = "total = 10\nshare = total / 4\ntotal -= 4\nrest = total % 4\nprint(share + rest)"
+
+[[bug]]
+title = { en = "The wrong average", de = "Der falsche Durchschnitt" }
+task = { en = "The average of 4, 6 and 11 is `7.0`, but the program prints something else. There is no error message: the program does exactly what it says, just not what was meant.", de = "Der Durchschnitt von 4, 6 und 11 ist `7.0`, doch das Programm gibt etwas anderes aus. Es gibt keine Fehlermeldung: Das Programm tut genau, was dort steht, nur nicht das Gemeinte." }
+hint = { en = "Which operator runs first, `+` or `/`?", de = "Welcher Operator kommt zuerst dran, `+` oder `/`?" }
+code = "a = 4\nb = 6\nc = 11\naverage = a + b + c / 3\nprint(average)\n"
+fixed = "a = 4\nb = 6\nc = 11\naverage = (a + b + c) / 3\nprint(average)\n"
+expect = "7.0"
+
+# --- Error Trainer ---
+[[errors]]
+code = "total = 12\npeople = 0\nprint(total / people)"
+at = 2
+fixes = [
+  "people = 3",
+  "people = 0.0",
+  "people = \"3\"",
+]
+output = "4.0"
+why = { en = "Python stops in line 3, but the cause is in line 2: nobody can divide by 0.", de = "Python hält in Zeile 3 an, aber die Ursache steht in Zeile 2: Durch 0 kann niemand teilen." }
+[[errors]]
+code = "width = 4\narea = width * height\nprint(area)"
+fixes = [
+  "area = width * 3",
+  "area = width * \"3\"",
+  "area = width * high",
+]
+output = "12"
+why = { en = "`height` never got a value.", de = "`height` hat nie einen Wert bekommen." }
+[[errors]]
+code = "sweets = 7\nkids = \"2\"\nprint(sweets % kids)"
+fixes = [
+  "print(sweets % int(kids))",
+  "print(sweets % str(kids))",
+  "print(sweets / kids)",
+]
+output = "1"
+why = { en = "`kids` is a text. `int()` makes a number out of it.", de = "`kids` ist ein Text. `int()` macht eine Zahl daraus." }
+
+# --- sorter ---
+[[sorter]]
+values = ["3.5", "3", "8", "'222'", "True", "'9'", "2.0", "'False'"]
+
+[[sorter]]
+values = ["2", "3.0", "'ab'", "False", "1000", "0.1", "'3.9'", "-7.0", "-7"]
+
+# --- weight ---
+[[weight]]
+expressions = ["(4 + 8) // 5", "2 ** 4 - 3", "18 % 7 * 2", "30 / 4", "5 + 3 * 2 - 1"]
+
+[[weight]]
+expressions = ["2 * (3 + 4) / 4", "45 // 6 + 0.5", "3 ** 2 + 17 % 5", "-4 + 6 * 3", "100 // 8 - 2 ** 2"]
+
+# --- bug ---
+[[bug]]
+title = { en = "The missing rest", de = "Der fehlende Rest" }
+task = { en = "17 sweets for 5 children. The program should print `3 2`: how many everybody gets, and how many are left.", de = "17 Bonbons für 5 Kinder. Das Programm soll `3 2` ausgeben: wie viele jedes Kind bekommt und wie viele übrig sind." }
+hint = { en = "Which operator gives the rest?", de = "Welcher Operator liefert den Rest?" }
+code = "sweets = 17\nchildren = 5\nprint(sweets // children, sweets / children)\n"
+fixed = "sweets = 17\nchildren = 5\nprint(sweets // children, sweets % children)\n"
+expect = "3 2"
+
+[[bug]]
+title = { en = "The price tag", de = "Das Preisschild" }
+task = { en = "The program should print `Price: 3.50`.", de = "Das Programm soll `Price: 3.50` ausgeben." }
+hint = { en = "How many places does `.1f` show?", de = "Wie viele Stellen zeigt `.1f`?" }
+code = "price = 3.5\nprint(f\"Price: {price:.1f}\")\n"
+fixed = "price = 3.5\nprint(f\"Price: {price:.2f}\")\n"
+expect = "Price: 3.50"

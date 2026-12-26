@@ -1,0 +1,110 @@
+[[slice]]
+data = "[10, 20, 30, 40, 50, 60]"
+slices = ["1:4", ":2", "3:", "-2:", "::2"]
+rules = [
+  { en = "Counting starts at 0, and the stop is not included.", de = "Gezählt wird ab 0, und der Stopp ist nicht dabei." },
+  { en = "A missing side goes to the edge. Negative numbers count from the end.", de = "Eine fehlende Seite geht bis zum Rand. Negative Zahlen zählen vom Ende." },
+  { en = "The third number is the step.", de = "Die dritte Zahl ist die Schrittweite." },
+]
+[[slice]]
+data = "\"MARKET\""
+slices = ["1:5:2", "-1", ":-3", "2:100"]
+
+[[trace]]
+code = "stalls = [3, 8]\nstalls.append(5)\nfirst = stalls[0]\nstalls[1] = 0\nlast = stalls.pop()\nprint(first + last, stalls)"
+rules = [
+  { en = "Methods such as `append` change the list itself.", de = "Methoden wie `append` verändern die Liste selbst." },
+  { en = "Type lists with square brackets: `[1, 2]`. Texts need quotes.", de = "Schreib Listen mit eckigen Klammern: `[1, 2]`. Texte brauchen Anführungszeichen." },
+]
+[[trace]]
+code = "word = \"pear\"\nstart = word[:2]\nend = word[-1]\nword = end + start\nprint(word.upper())"
+
+[[lines]]
+code = "basket = [\"egg\", \"milk\"]\nbasket.append(\"tea\")\nbasket.remove(\"egg\")\nif \"egg\" in basket:\n    print(\"still there\")\nelse:\n    print(\", \".join(basket))"
+output = "milk, tea"
+rules = [
+  { en = "A list must exist before you can change it.", de = "Eine Liste muss es geben, bevor du sie änderst." },
+  { en = "`append` adds at the end.", de = "`append` hängt hinten an." },
+]
+
+[[bug]]
+title = { en = "One too far", de = "Eins zu weit" }
+task = { en = "The program should print the **last** fruit, `plum`, and then the first two as `['apple', 'pear']`.", de = "Das Programm soll das **letzte** Obst ausgeben, `plum`, und dann die ersten beiden als `['apple', 'pear']`." }
+hint = { en = "With three elements, the last index is 2. And a slice does not include its stop.", de = "Bei drei Elementen ist der letzte Index 2. Und ein Slice nimmt den Stopp nicht mit." }
+code = "fruits = [\"apple\", \"pear\", \"plum\"]\nprint(fruits[3])\nprint(fruits[0:1])\n"
+fixed = "fruits = [\"apple\", \"pear\", \"plum\"]\nprint(fruits[-1])\nprint(fruits[0:2])\n"
+expect = "plum\n['apple', 'pear']"
+
+# --- Error Trainer ---
+[[errors]]
+code = "fruit = [\"apple\", \"pear\"]\nprint(fruit[2])"
+fixes = [
+  "print(fruit[1])",
+  "print(fruit[\"2\"])",
+  "print(fruit[0])",
+]
+output = "pear"
+why = { en = "Two elements have the places 0 and 1. The pear is at place 1.", de = "Zwei Elemente haben die Plätze 0 und 1. Die Birne liegt auf Platz 1." }
+[[errors]]
+code = "row = [3, 1]\nrow = row.append(2)\nprint(len(row))"
+at = 2
+fixes = [
+  "row.append(2)",
+  "row = append(2)",
+  "row = row.append([2])",
+]
+output = "3"
+why = { en = "`append` changes the list and returns `None`. Line 2 throws the list away.", de = "`append` ändert die Liste und gibt `None` zurück. Zeile 2 wirft die Liste weg." }
+[[errors]]
+code = "word = \"cat\"\nword[0] = \"b\"\nprint(word)"
+fixes = [
+  "word = \"b\" + word[1:]",
+  "word[1] = \"b\"",
+  "word = \"b\"",
+]
+output = "bat"
+why = { en = "Texts cannot be changed. Build a new one.", de = "Texte lassen sich nicht ändern. Baue einen neuen." }
+[[errors]]
+code = "import math\nprint(math.squareroot(16))"
+fixes = [
+  "print(math.sqrt(16))",
+  "print(sqrt(16))",
+  "print(math.sqrt(\"16\"))",
+]
+output = "4.0"
+why = { en = "The function is called `sqrt`.", de = "Die Funktion heißt `sqrt`." }
+
+# --- slice ---
+[[slice]]
+data = "['a', 'b', 'c', 'd', 'e', 'f', 'g']"
+slices = ["2:5", "-3:-1", "::3", "1::2", "-1"]
+
+# --- trace ---
+[[trace]]
+code = "prices = [4, 9, 2]\nprices.sort()\ncheap = prices[0]\nprices.insert(1, 7)\nprices[-1] += 1\nprint(cheap, prices)"
+
+# --- lines ---
+[[lines]]
+code = "text = \"tea,egg,oil\"\ngoods = text.split(\",\")\ngoods.sort()\ngoods.insert(0, \"list:\")\nprint(\" \".join(goods))"
+output = "list: egg oil tea"
+
+[[lines]]
+code = "stock = [5, 0, 8]\nstock[1] = 3\ntotal = sum(stock)\nif total > 15:\n    print(\"enough:\", total)\nelse:\n    print(\"too little:\", total)"
+output = "enough: 16"
+
+# --- bug ---
+[[bug]]
+title = { en = "The list that vanished", de = "Die verschwundene Liste" }
+task = { en = "The program should print the sorted list `[2, 5, 9]`.", de = "Das Programm soll die sortierte Liste `[2, 5, 9]` ausgeben." }
+hint = { en = "What does `sort` return?", de = "Was gibt `sort` zurück?" }
+code = "prices = [9, 2, 5]\nprices = prices.sort()\nprint(prices)\n"
+fixed = "prices = [9, 2, 5]\nprices.sort()\nprint(prices)\n"
+expect = "[2, 5, 9]"
+
+[[bug]]
+title = { en = "The text that stays", de = "Der Text, der bleibt" }
+task = { en = "The program should print `FRESH FISH`.", de = "Das Programm soll `FRESH FISH` ausgeben." }
+hint = { en = "Can a text change itself?", de = "Kann ein Text sich selbst verändern?" }
+code = "sign = \"fresh fish\"\nsign.upper()\nprint(sign)\n"
+fixed = "sign = \"fresh fish\"\nsign = sign.upper()\nprint(sign)\n"
+expect = "FRESH FISH"

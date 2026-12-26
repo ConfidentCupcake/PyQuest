@@ -1,0 +1,16 @@
+id = "glassworks"
+order = 25
+map = "island"
+title = { en = "Glassworks: windows", de = "Glashütte: Fenster" }
+icon = "GemGreen"
+backdrop = "ski"
+boss = "SquidGreen"
+npc = "Princess"
+greeting = { en = "Careful, still hot! I make windows of every size. And lately also some that listen when you click them.", de = "Vorsicht, noch heiß! Ich mache Fenster in jeder Größe. Und neuerdings auch welche, die zuhören, wenn man sie anklickt." }
+projects = ["calc_window", "todo_window", "notepad"]
+rules = [
+  { en = "Create a widget **and** give it a place with `pack` or `grid`.", de = "Leg ein Widget an **und** gib ihm mit `pack` oder `grid` einen Platz." },
+  { en = "`command=function` without brackets.", de = "`command=funktion` ohne Klammern." },
+  { en = "Never sleep in a callback: use `after`.", de = "Nie in einem Callback schlafen: Nimm `after`." },
+  { en = "Keep the calculation apart from the window.", de = "Halte das Rechnen vom Fenster getrennt." },
+]

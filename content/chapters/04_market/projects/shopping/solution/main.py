@@ -1,0 +1,6 @@
+line = input("List: ")
+things = line.lower().replace(" ", "").split(",")
+things.sort()
+print(len(things))
+print(", ".join(things))
+print("milk" in things)

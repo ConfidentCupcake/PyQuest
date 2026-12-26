@@ -1,0 +1,37 @@
+title = { en = "Grade book", de = "Punktebuch" }
+[task]
+en = """Keep the test results of a class in a dictionary: name → list of points (0 to 100).
+
+`{"Ann": [90, 80], "Ben": [45]}`
+
+- `add_points(book, name, points)` adds one result to the book. A new name is created.
+- `average(points)` returns the average of a list, or `None` for an empty list. It must not change the list.
+- `best_students(book)` returns a **list** with the name(s) of the highest average, because two students can share first place. Students without points do not count.
+- `report(book)` returns a text with one line per student, sorted by name: the name in 10 places on the left, then the average with one decimal in 6 places on the right. Without points, print `-` instead.
+
+`Ann         85.0`
+`Ben            -`
+
+**Extra:** `failed(book, limit=50)` returns a **set** with everybody who has at least one result below the limit."""
+de = """Führe die Testergebnisse einer Klasse in einem Dictionary: Name → Liste von Punkten (0 bis 100).
+
+`{"Ann": [90, 80], "Ben": [45]}`
+
+- `add_points(book, name, points)` trägt ein Ergebnis ein. Ein neuer Name wird angelegt.
+- `average(points)` gibt den Durchschnitt einer Liste zurück, bei einer leeren Liste `None`. Die Liste darf sich nicht ändern.
+- `best_students(book)` gibt eine **Liste** mit den Namen des besten Durchschnitts zurück, denn zwei können sich den ersten Platz teilen. Wer keine Punkte hat, zählt nicht.
+- `report(book)` gibt einen Text mit einer Zeile pro Person zurück, nach Namen sortiert: der Name links in 10 Stellen, dann der Durchschnitt mit einer Nachkommastelle rechts in 6 Stellen. Ohne Punkte steht dort `-`.
+
+`Ann         85.0`
+`Ben            -`
+
+**Extra:** `failed(book, limit=50)` gibt eine **Menge** mit allen zurück, die mindestens ein Ergebnis unter der Grenze haben."""
+[[hints]]
+en = "In `add_points`: if the name is not in the book, store an empty list first."
+de = "In `add_points`: Steht der Name nicht im Buch, speichere zuerst eine leere Liste."
+[[hints]]
+en = "`best_students`: collect all averages in a second dictionary, find the `max` of its values, then take every name with that value."
+de = "`best_students`: Sammle alle Durchschnitte in einem zweiten Dictionary, finde das `max` der Werte und nimm dann alle Namen mit diesem Wert."
+[[hints]]
+en = "A line of the report: `f\"{name:<10}{value:>6.1f}\"`, or `f\"{name:<10}{'-':>6}\"`."
+de = "Eine Zeile der Tabelle: `f\"{name:<10}{value:>6.1f}\"` oder `f\"{name:<10}{'-':>6}\"`."

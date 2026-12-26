@@ -1,0 +1,15 @@
+id = "spytower"
+order = 7
+map = "town"
+title = { en = "Spy tower: arguments and return values", de = "Spionageturm: Argumente und Rückgabewerte" }
+icon = "Vision"
+backdrop = "castle"
+boss = "GiantSpirit"
+npc = "Inspector"
+greeting = { en = "Psst! Messages go in, secrets come out. Learn exactly how values travel into functions and back.", de = "Psst! Nachrichten gehen hinein, Geheimnisse kommen heraus. Lerne genau, wie Werte in Funktionen und zurück reisen." }
+projects = ["caesar", "mirror"]
+rules = [
+  { en = "A function without `return` gives back `None`.", de = "Eine Funktion ohne `return` liefert `None`." },
+  { en = "Positional arguments go by order, keyword arguments by name.", de = "Positionsargumente gehen nach der Reihenfolge, Schlüsselwortargumente nach dem Namen." },
+  { en = "`==` compares values, `is` asks whether it is the same object.", de = "`==` vergleicht Werte, `is` fragt, ob es dasselbe Objekt ist." },
+]

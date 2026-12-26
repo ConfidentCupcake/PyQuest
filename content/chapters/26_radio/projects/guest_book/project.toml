@@ -1,0 +1,45 @@
+title = { en = "The guest book", de = "Das Gästebuch" }
+main = "server.py"
+files = ["main.py", "server.py"]
+
+[task]
+en = """A real website, without any installation. `server.py` is finished: it listens on your computer and passes every request to your function `answer` in `main.py`. (Open the file `server.py` and press F5, then visit `http://127.0.0.1:5000`.)
+
+Write in `main.py`:
+
+- `add(name, message)` saves an entry for good in the file `guests.db` (SQLite). Both texts are stripped. If one of them is empty or the message has more than 200 letters, `ValueError` is raised.
+- `entries()` returns a list of `(name, message)`, the newest first.
+- `page()` returns the HTML of the page: a form (`method="post"`) with the fields `name` and `message`, and all entries. Whatever visitors wrote must be harmless.
+- `answer(method, path, body)` returns `(status, text)`:
+  - `GET /`: `200` and the page
+  - `POST /`: saves the form from `body` (such as `name=Mia&message=Hello`) and returns `(303, "/")`
+  - `POST /` with a bad form: `400` and a sentence that says what is wrong
+  - anything else: `404`
+
+**Extra:** `GET /api` returns all entries as JSON: `[{"name": ..., "message": ...}, ...]`."""
+de = """Eine echte Website, ganz ohne Installation. `server.py` ist fertig: Die Datei lauscht auf deinem Computer und gibt jede Anfrage an deine Funktion `answer` in `main.py` weiter. (Öffne die Datei `server.py` und drücke F5, besuche dann `http://127.0.0.1:5000`.)
+
+Schreib in `main.py`:
+
+- `add(name, message)` speichert einen Eintrag dauerhaft in der Datei `guests.db` (SQLite). Bei beiden Texten werden Leerzeichen am Rand entfernt. Ist einer leer oder hat die Nachricht mehr als 200 Zeichen, kommt `ValueError`.
+- `entries()` gibt eine Liste aus `(name, message)` zurück, die neuesten zuerst.
+- `page()` gibt das HTML der Seite zurück: ein Formular (`method="post"`) mit den Feldern `name` und `message` und alle Einträge. Was andere geschrieben haben, muss harmlos sein.
+- `answer(method, path, body)` gibt `(status, text)` zurück:
+  - `GET /`: `200` und die Seite
+  - `POST /`: speichert das Formular aus `body` (etwa `name=Mia&message=Hello`) und gibt `(303, "/")` zurück
+  - `POST /` mit einem schlechten Formular: `400` und ein Satz, der sagt, was nicht stimmt
+  - alles andere: `404`
+
+**Extra:** `GET /api` gibt alle Einträge als JSON zurück: `[{"name": ..., "message": ...}, ...]`."""
+
+[[hints]]
+en = """Every function opens its own connection: `with closing(sqlite3.connect("guests.db")) as db, db:`. Create the table there with `IF NOT EXISTS`."""
+de = """Jede Funktion öffnet ihre eigene Verbindung: `with closing(sqlite3.connect("guests.db")) as db, db:`. Leg dort die Tabelle mit `IF NOT EXISTS` an."""
+
+[[hints]]
+en = """`parse_qs(body).get("name", [""])[0]` reads a field, even a missing one."""
+de = """`parse_qs(body).get("name", [""])[0]` liest ein Feld, auch ein fehlendes."""
+
+[[hints]]
+en = "Let `add` do all the checking. In `answer` you only need `try` and `except ValueError as error`."
+de = "Lass `add` alles prüfen. In `answer` brauchst du dann nur `try` und `except ValueError as error`."

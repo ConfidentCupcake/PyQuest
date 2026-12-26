@@ -1,11 +1,18 @@
-# Settings for te tolls. The packages themselves are listed in requirements.txt
+# Settings for the tools. The packages themselves are listed in requirements.txt
 
 [tool.pytest.ini_options]
 testpaths = ['tests']
 pythonpath = ['.']
+# The play-through of the whole course takes a few minutes. Run it with: python -m pytest -m slow
+markers = ['slow: plays complete chapters']
+addopts = '-m "not slow"'
 
 [tool.ruff]
 line-length = 110
 
 [tool.ruff.lint]
 select = ['E', 'F', 'W', 'B']
+
+[tool.ruff.lint.per-file-ignores]
+# Short code for learners: zip() is taught without strict=, and a starter may import what is still to be used
+'content/*' = ['B905', 'F401']

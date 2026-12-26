@@ -1,0 +1,24 @@
+title = { en = "Commas in quotes", de = "Kommas in Anführungszeichen" }
+optional = true
+
+[task]
+en = """In a CSV file a cell may contain a comma if it stands in quotes: `Ann,"Ulm, Bonn",7` has three cells. Write `split_line(line)` **without** the module `csv`. Go through the line sign by sign.
+
+- quotes around a cell do not belong to its content
+- two quotes inside a quoted cell stand for one: `"say ""hi"" now"` gives `say "hi" now`
+- `a,,b` has an empty cell in the middle
+- a quote that is never closed raises a `ValueError`"""
+de = """In einer CSV-Datei darf eine Zelle ein Komma enthalten, wenn sie in Anführungszeichen steht: `Ann,"Ulm, Bonn",7` hat drei Zellen. Schreib `split_line(line)` **ohne** das Modul `csv`. Geh die Zeile Zeichen für Zeichen durch.
+
+- die Anführungszeichen um eine Zelle gehören nicht zum Inhalt
+- zwei Anführungszeichen in einer solchen Zelle stehen für eins: `"say ""hi"" now"` ergibt `say "hi" now`
+- `a,,b` hat in der Mitte eine leere Zelle
+- ein Anführungszeichen, das nie geschlossen wird, löst einen `ValueError` aus"""
+
+[[hints]]
+en = "Remember in a variable whether you are inside quotes."
+de = "Merk dir in einer Variable, ob du gerade in Anführungszeichen bist."
+
+[[hints]]
+en = "Look one sign ahead when you meet a quote inside a quoted cell."
+de = "Schau ein Zeichen voraus, wenn du in einer solchen Zelle auf ein Anführungszeichen triffst."

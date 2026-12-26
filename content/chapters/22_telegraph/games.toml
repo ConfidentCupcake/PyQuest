@@ -1,0 +1,123 @@
+[[trace]]
+code = "import json\ntext = '[{\"to\": \"Ulm\", \"delay\": 5}, {\"to\": \"Bonn\", \"delay\": 0}]'\nferries = json.loads(text)\nfirst = ferries[0][\"to\"]\nlate = sum(f[\"delay\"] > 0 for f in ferries)\ntotal = ferries[0][\"delay\"] + len(ferries)\nprint(first, late, total)"
+rules = [
+  { en = "JSON becomes lists and dictionaries.", de = "Aus JSON werden Listen und Dictionaries." },
+  { en = "`True` counts as 1 in a sum.", de = "`True` zählt in einer Summe als 1." },
+]
+[[lines]]
+code = "import json\ndef read(text):\n    try:\n        return json.loads(text)[\"gate\"]\n    except ValueError:\n        return \"broken\"\n    except KeyError:\n        return \"incomplete\"\nprint(read(\"{}\"), read(\"<html>\"))"
+output = "incomplete broken"
+rules = [
+  { en = "Every kind of problem gets its own `except`.", de = "Jede Art von Problem bekommt ihr eigenes `except`." },
+]
+[[bug]]
+title = { en = "The wrong message", de = "Die falsche Meldung" }
+task = { en = "The server answers with 404, and the program should print `not found`. It prints `no connection`.", de = "Der Server antwortet mit 404, und das Programm soll `not found` ausgeben. Es sagt aber `no connection`." }
+hint = { en = "`HTTPError` is a child of `URLError`. Which `except` is asked first?", de = "`HTTPError` ist ein Kind von `URLError`. Welches `except` wird zuerst gefragt?" }
+code = "from urllib.error import HTTPError, URLError\n\n\ndef fetch():\n    raise HTTPError(\"http://sea.example\", 404, \"Not Found\", None, None)\n\n\ntry:\n    fetch()\nexcept URLError:\n    print(\"no connection\")\nexcept HTTPError as error:\n    if error.code == 404:\n        print(\"not found\")\n"
+fixed = "from urllib.error import HTTPError, URLError\n\n\ndef fetch():\n    raise HTTPError(\"http://sea.example\", 404, \"Not Found\", None, None)\n\n\ntry:\n    fetch()\nexcept HTTPError as error:\n    if error.code == 404:\n        print(\"not found\")\nexcept URLError:\n    print(\"no connection\")\n"
+expect = "not found"
+
+# --- Error Trainer ---
+[[errors]]
+code = "import json\nanswer = \"<html>Not found</html>\"\nprint(json.loads(answer)[\"name\"])"
+at = 2
+fixes = [
+  "answer = '{\"name\": \"Ulm\"}'",
+  "answer = \"{name: Ulm}\"",
+  "answer = \"\"",
+]
+output = "Ulm"
+why = { en = "The server has sent a page instead of JSON. Check the status code before you read.", de = "Der Server hat eine Seite statt JSON geschickt. Prüfe den Statuscode, bevor du liest." }
+[[errors]]
+code = "data = {\"weather\": {\"temp\": 21}}\nprint(data[\"temp\"])"
+fixes = [
+  "print(data[\"weather\"][\"temp\"])",
+  "print(data[\"temp\"][\"weather\"])",
+  "print(data.temp)",
+]
+output = "21"
+why = { en = "The value lies one level deeper.", de = "Der Wert liegt eine Ebene tiefer." }
+[[errors]]
+code = "answer = b\"caf\\xc3\\xa9\"\nprint(\"Name: \" + answer)"
+fixes = [
+  "print(\"Name: \" + answer.decode(\"utf-8\"))",
+  "print(\"Name: \" + answer.encode(\"utf-8\"))",
+  "print(\"Name: \" + bytes(answer))",
+]
+output = "Name: café"
+why = { en = "The internet sends bytes. `decode` turns them into text.", de = "Das Internet schickt Bytes. `decode` macht Text daraus." }
+
+# --- relay ---
+[[relay]]
+wheels = [
+  ["GET", "POST", "PUT", "DELETE"],
+  ["/letters", "/letters/7", "/people/7", "/"],
+  ["200 OK", "201 Created", "404 Not Found", "401 Unauthorized"],
+]
+rules = [
+  { en = "`GET` reads, `POST` creates, `PUT` replaces, `DELETE` removes.", de = "`GET` liest, `POST` legt an, `PUT` ersetzt, `DELETE` löscht." },
+  { en = "2xx: it worked. 4xx: you made a mistake. 5xx: the server did.", de = "2xx: hat geklappt. 4xx: dein Fehler. 5xx: Fehler des Servers." },
+]
+tasks = [
+  { right = [0, 0, 0], ask = { en = "You want to see **all letters**. The office sends the list.", de = "Du willst **alle Briefe** sehen. Das Amt schickt die Liste." }, why = { en = "Reading a list: `GET` on the collection.", de = "Eine Liste lesen: `GET` auf die Sammlung." } },
+  { right = [1, 0, 1], ask = { en = "You send a **new letter** to the collection. It gets a number of its own.", de = "Du schickst einen **neuen Brief** an die Sammlung. Er bekommt eine eigene Nummer." }, why = { en = "`POST` creates something, and 201 means created.", de = "`POST` legt etwas an, und 201 heißt angelegt." } },
+  { right = [0, 1, 2], ask = { en = "You ask for letter number 7, but **it does not exist**.", de = "Du fragst nach Brief Nummer 7, aber **den gibt es nicht**." }, why = { en = "The question was fine, but nothing is there: 404.", de = "Die Frage war in Ordnung, aber dort ist nichts: 404." } },
+]
+
+[[relay]]
+wheels = [
+  ["GET", "POST", "PUT", "DELETE"],
+  ["/letters", "/letters/7", "/people/7", "/login"],
+  ["200 OK", "403 Forbidden", "429 Too Many", "503 Unavailable"],
+]
+tasks = [
+  { right = [2, 1, 0], ask = { en = "You **replace** letter number 7 with a better version. It works.", de = "Du **ersetzt** Brief Nummer 7 durch eine bessere Fassung. Es klappt." }, why = { en = "`PUT` replaces what is at this address.", de = "`PUT` ersetzt, was unter dieser Adresse liegt." } },
+  { right = [3, 2, 1], ask = { en = "You try to **delete** person number 7. The office knows you, but **you may not do that**.", de = "Du willst Person Nummer 7 **löschen**. Das Amt kennt dich, aber **du darfst das nicht**." }, why = { en = "403: we know who you are, but no.", de = "403: Wir wissen, wer du bist, aber nein." } },
+  { right = [0, 0, 2], ask = { en = "You read all letters **a hundred times per second**. The office has had enough.", de = "Du liest alle Briefe **hundertmal pro Sekunde**. Dem Amt reicht es." }, why = { en = "429: too many questions. Wait and ask less often.", de = "429: zu viele Fragen. Warte und frag seltener." } },
+]
+
+[[relay]]
+wheels = [
+  ["GET", "POST", "PUT", "DELETE"],
+  ["/weather?city=Oslo", "/weather/Oslo/delete", "/weather", "/oslo"],
+  ["200 OK", "400 Bad Request", "500 Server Error", "301 Moved"],
+]
+tasks = [
+  { right = [0, 0, 0], ask = { en = "You want the weather and give the **city as a parameter** behind the question mark.", de = "Du willst das Wetter und gibst die **Stadt als Parameter** hinter dem Fragezeichen an." }, why = { en = "Parameters of a `GET` stand in the address.", de = "Die Parameter eines `GET` stehen in der Adresse." } },
+  { right = [0, 2, 1], ask = { en = "You ask for the weather, but **forget to say where**. The server cannot understand the request.", de = "Du fragst nach dem Wetter, aber **vergisst den Ort**. Der Server versteht die Anfrage nicht." }, why = { en = "400: something in the request is missing or wrong.", de = "400: In der Anfrage fehlt etwas, oder etwas ist falsch." } },
+  { right = [0, 0, 2], ask = { en = "You ask correctly for the weather in Oslo, but **the program on the server crashes**.", de = "Du fragst richtig nach dem Wetter in Oslo, aber **das Programm auf dem Server stürzt ab**." }, why = { en = "5xx is not your fault. Try again later.", de = "5xx ist nicht deine Schuld. Versuch es später noch einmal." } },
+]
+
+# --- trace ---
+[[trace]]
+code = "codes = [200, 404, 200, 500]\nfailed = [c for c in codes if c >= 400]\nyours = sum(400 <= c < 500 for c in codes)\nrate = len(failed) / len(codes)\nprint(yours, rate)"
+
+[[trace]]
+code = "from urllib.parse import urlencode\nbase = \"http://sea.example/find\"\nquestion = urlencode({\"q\": \"tea\", \"page\": 2})\nurl = base + \"?\" + question\nsize = url.count(\"&\") + 1\nprint(question, size)"
+
+# --- lines ---
+[[lines]]
+code = "attempts = 0\nanswers = [None, None, \"hello\"]\nwhile attempts < 5:\n    answer = answers[attempts]\n    attempts += 1\n    if answer:\n        break\nprint(answer, \"after\", attempts)"
+output = "hello after 3"
+
+[[lines]]
+code = "def meaning(status):\n    if status < 300:\n        return \"fine\"\n    if status < 500:\n        return \"your mistake\"\n    return \"their mistake\"\nfor status in [200, 404, 503]:\n    print(status, meaning(status))"
+output = "200 fine\n404 your mistake\n503 their mistake"
+
+# --- bug ---
+[[bug]]
+title = { en = "The text that looks like data", de = "Der Text, der wie Daten aussieht" }
+task = { en = "The program should print `Ulm`.", de = "Das Programm soll `Ulm` ausgeben." }
+hint = { en = "Which type does a server's answer have at first?", de = "Welchen Typ hat die Antwort eines Servers zuerst?" }
+code = "answer = '{\"city\": \"Ulm\"}'\nprint(answer[\"city\"])\n"
+fixed = "import json\n\nanswer = '{\"city\": \"Ulm\"}'\nprint(json.loads(answer)[\"city\"])\n"
+expect = "Ulm"
+
+[[bug]]
+title = { en = "Bytes on the line", de = "Bytes in der Leitung" }
+task = { en = "The program should print `Grüße`.", de = "Das Programm soll `Grüße` ausgeben." }
+hint = { en = "How do bytes become text?", de = "Wie wird aus Bytes ein Text?" }
+code = "message = \"Grüße\".encode(\"utf-8\")\nprint(str(message))\n"
+fixed = "message = \"Grüße\".encode(\"utf-8\")\nprint(message.decode(\"utf-8\"))\n"
+expect = "Grüße"

@@ -1,0 +1,15 @@
+id = "market"
+order = 4
+map = "town"
+title = { en = "Market: lists and slicing", de = "Markt: Listen und Slicing" }
+icon = "farm:11"
+backdrop = "farm"
+boss = "GiantSlime"
+npc = "Villager"
+greeting = { en = "Fresh lists, sliced as you like! Remember: at my market we count from zero.", de = "Frische Listen, geschnitten nach Wunsch! Denk daran: Auf meinem Markt zählen wir ab null." }
+projects = ["dice", "shopping"]
+rules = [
+  { en = "The first element has index `0`, the last one `-1`.", de = "Das erste Element hat den Index `0`, das letzte `-1`." },
+  { en = "`[start:stop]` takes start, but not stop.", de = "`[start:stop]` nimmt start mit, stop aber nicht." },
+  { en = "Lists can be changed, strings cannot.", de = "Listen kann man ändern, Strings nicht." },
+]

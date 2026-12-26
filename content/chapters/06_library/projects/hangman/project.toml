@@ -1,0 +1,31 @@
+title = { en = "Hangman", de = "Hangman" }
+[task]
+en = """Write the word game, split into small functions. These names are fixed, because the game tests them:
+
+- `hidden(word, guessed)` returns the word with `_` for every letter that is not in the list `guessed`: `hidden("tree", ["e"])` is `"__ee"`.
+- `is_solved(word, guessed)` returns `True` when every letter was guessed.
+- `gallows(lives)` returns a text picture. It is different for every number of lives from 0 to 6.
+- `main()` plays: choose a random word, 6 lives, ask for letters until the word is solved or no life is left.
+
+Call `main()` only under `if __name__ == "__main__":`.
+
+**Extra (tidy-up round):** every function has a docstring, and no name has only one letter, except in loops."""
+de = """Schreib das Wortspiel, aufgeteilt in kleine Funktionen. Diese Namen sind fest, weil das Spiel sie prüft:
+
+- `hidden(word, guessed)` gibt das Wort zurück, mit `_` für jeden Buchstaben, der nicht in der Liste `guessed` steht: `hidden("tree", ["e"])` ist `"__ee"`.
+- `is_solved(word, guessed)` gibt `True` zurück, wenn alle Buchstaben geraten sind.
+- `gallows(lives)` gibt ein Bild aus Text zurück. Es ist für jede Zahl von 0 bis 6 Leben anders.
+- `main()` spielt: zufälliges Wort, 6 Leben, nach Buchstaben fragen, bis das Wort gelöst oder kein Leben mehr übrig ist.
+
+Ruf `main()` nur unter `if __name__ == "__main__":` auf.
+
+**Extra (Aufräumrunde):** Jede Funktion hat einen Docstring, und kein Name hat nur einen Buchstaben, außer in Schleifen."""
+[[hints]]
+en = "`is_solved` can use `hidden`: the word is solved when no `_` is left."
+de = "`is_solved` kann `hidden` benutzen: Das Wort ist gelöst, wenn kein `_` mehr übrig ist."
+[[hints]]
+en = "Draw the gallows from a list of lines and show more of them with fewer lives: `\"\\n\".join(parts[:6 - lives])`."
+de = "Zeichne den Galgen aus einer Liste von Zeilen und zeig mit weniger Leben mehr davon: `\"\\n\".join(parts[:6 - lives])`."
+[[hints]]
+en = "In `main()`: `while lives > 0 and not is_solved(word, guessed):`"
+de = "In `main()`: `while lives > 0 and not is_solved(word, guessed):`"

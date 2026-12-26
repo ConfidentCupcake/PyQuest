@@ -1,0 +1,18 @@
+title = { en = "The station bakery", de = "Die Bahnhofsbäckerei" }
+optional = true
+
+[task]
+en = """Several bakers work at the same time. Write `bake_all(orders, bake, bakers)`: it calls `bake(order)` for every order, in `bakers` threads, and gives a list of the results **in the order of the orders**.
+
+If `bake` raises an exception, the result of this order is `None`, and the other orders are still baked."""
+de = """Mehrere Bäcker arbeiten gleichzeitig. Schreib `bake_all(orders, bake, bakers)`: Die Funktion ruft für jede Bestellung `bake(order)` auf, in `bakers` Threads, und liefert eine Liste der Ergebnisse **in der Reihenfolge der Bestellungen**.
+
+Löst `bake` eine Exception aus, ist das Ergebnis dieser Bestellung `None`, und die anderen werden trotzdem gebacken."""
+
+[[hints]]
+en = "`ThreadPoolExecutor(bakers)` and its `map` keep the order."
+de = "`ThreadPoolExecutor(bakers)` und sein `map` behalten die Reihenfolge."
+
+[[hints]]
+en = "Catch the exception in a small function around `bake`."
+de = "Fang die Exception in einer kleinen Funktion um `bake` herum."

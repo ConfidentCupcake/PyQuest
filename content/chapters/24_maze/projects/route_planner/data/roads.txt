@@ -1,0 +1,17 @@
+# The roads of the PyQuest town: from, to, minutes
+school, gym, 4
+school, market, 9
+gym, workshop, 3
+gym, market, 4
+workshop, bank, 6
+market, bank, 5
+market, library, 12
+bank, spytower, 4
+library, post, 3
+spytower, post, 7
+post, observatory, 6
+bank, cafe, 5
+observatory, lighthouse, 9
+cafe, archive, 6
+cafe, lighthouse, 8
+archive, lighthouse, 5

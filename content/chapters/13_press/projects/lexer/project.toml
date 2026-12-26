@@ -1,0 +1,32 @@
+title = { en = "Lexer", de = "Lexer" }
+[task]
+en = """Write a lexer for a tiny calculation language, in `lexer.py`.
+
+- `Kind` is an `Enum` with `NUMBER`, `NAME`, `OPERATOR`, `LEFT` and `RIGHT`.
+- `Token` has the attributes `kind`, `text` and `position` (the index of its first character).
+- `tokenize(text)` returns a list of tokens. Spaces are skipped.
+- Numbers may have decimals: `4.5`. Names start with a letter or `_`; digits may follow.
+- The operators are `+ - * / =`, and `(` and `)` are `LEFT` and `RIGHT`.
+- Any other character raises `LexError`. The exception has an attribute `position`.
+
+You will need this file again in the clock tower.
+
+**Extra:** the operator `**` is one token, and comments from `#` to the end of the line are skipped."""
+de = """Schreib in `lexer.py` einen Lexer für eine winzige Rechensprache.
+
+- `Kind` ist ein `Enum` mit `NUMBER`, `NAME`, `OPERATOR`, `LEFT` und `RIGHT`.
+- `Token` hat die Attribute `kind`, `text` und `position` (der Index des ersten Zeichens).
+- `tokenize(text)` gibt eine Liste von Tokens zurück. Leerzeichen werden übersprungen.
+- Zahlen dürfen Nachkommastellen haben: `4.5`. Namen beginnen mit einem Buchstaben oder `_`; Ziffern dürfen folgen.
+- Die Operatoren sind `+ - * / =`, und `(` und `)` sind `LEFT` und `RIGHT`.
+- Jedes andere Zeichen löst `LexError` aus. Der Fehler hat ein Attribut `position`.
+
+Diese Datei brauchst du im Uhrturm wieder.
+
+**Extra:** Der Operator `**` ist ein einziges Token, und Kommentare von `#` bis zum Zeilenende werden übersprungen."""
+[[hints]]
+en = "One pattern with named groups does most of the work: `(?P<NUMBER>\\d+(?:\\.\\d+)?)|(?P<NAME>[A-Za-z_]\\w*)|...`. Then `Kind[match.lastgroup]` is the kind."
+de = "Ein Muster mit benannten Gruppen macht die meiste Arbeit: `(?P<NUMBER>\\d+(?:\\.\\d+)?)|(?P<NAME>[A-Za-z_]\\w*)|...`. Dann ist `Kind[match.lastgroup]` die Art."
+[[hints]]
+en = "Use `PATTERN.match(text, position)` in a `while` loop. If it returns `None`, raise `LexError`."
+de = "Nimm `PATTERN.match(text, position)` in einer `while`-Schleife. Liefert es `None`, löse `LexError` aus."

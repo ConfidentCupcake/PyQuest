@@ -1,0 +1,213 @@
+[[q]]
+kind = "value"
+code = "2 + 3 * 4"
+answer = "14"
+level = 2
+why = { en = "* goes before +.", de = "* geht vor +." }
+[[q]]
+kind = "value"
+code = "10 - 4 - 3"
+answer = "3"
+level = 2
+why = { en = "Operators of the same rank go from left to right.", de = "Gleichrangige Operatoren gehen von links nach rechts." }
+[[q]]
+kind = "value"
+code = "9 / 3"
+answer = "3.0"
+why = { en = "/ always gives a float.", de = "/ ergibt immer einen float." }
+[[q]]
+kind = "value"
+code = "17 // 5"
+answer = "3"
+why = { en = "5 fits three times into 17.", de = "Die 5 passt dreimal in die 17." }
+[[q]]
+kind = "value"
+code = "17 % 5"
+answer = "2"
+why = { en = "3 * 5 is 15, and 2 are left over.", de = "3 * 5 ist 15, 2 bleiben übrig." }
+[[q]]
+kind = "value"
+code = "2 * 3 ** 2"
+answer = "18"
+level = 2
+why = { en = "** goes first: 2 * 9.", de = "** geht vor: 2 * 9." }
+[[q]]
+kind = "value"
+code = "-7 // 2"
+answer = "-4"
+why = { en = "// rounds down, and -4 is below -3.5.", de = "// rundet ab, und -4 liegt unter -3.5." }
+[[q]]
+kind = "value"
+code = "abs(-3) + max(2, 5)"
+answer = "8"
+level = 2
+why = { en = "3 + 5", de = "3 + 5" }
+[[q]]
+kind = "value"
+code = "round(2.5)"
+answer = "2"
+why = { en = "Exactly in the middle, Python rounds to the even number.", de = "Genau in der Mitte rundet Python zur geraden Zahl." }
+[[q]]
+kind = "type"
+code = "6 / 2"
+answer = "float"
+why = { en = "/ always gives a float, here 3.0.", de = "/ ergibt immer einen float, hier 3.0." }
+[[q]]
+kind = "type"
+code = "7 // 2"
+answer = "int"
+why = { en = "Two ints with // give an int.", de = "Zwei ints mit // ergeben einen int." }
+[[q]]
+kind = "type"
+code = "2 * 1.5"
+answer = "float"
+why = { en = "One float is enough to make the result a float.", de = "Ein float reicht, damit das Ergebnis ein float ist." }
+[[q]]
+kind = "prints"
+code = "x = 8\nx -= 3\nx *= 2\nprint(x)"
+answer = "10"
+level = 3
+why = { en = "8 - 3 is 5, times 2 is 10.", de = "8 - 3 ist 5, mal 2 ist 10." }
+[[q]]
+kind = "prints"
+code = "price = 3\nprint(f\"{price:.2f}\")"
+answer = "3.00"
+level = 2
+why = { en = ".2f always shows two decimal places.", de = ".2f zeigt immer zwei Nachkommastellen." }
+[[q]]
+kind = "prints"
+code = "n = 5\nprint(f\"{n=}\")"
+answer = "n=5"
+level = 2
+why = { en = "The = shows the name as well.", de = "Das = zeigt auch den Namen." }
+[[q]]
+kind = "text"
+ask = { en = "Which operator tells you whether a number is even?", de = "Welcher Operator verrät, ob eine Zahl gerade ist?" }
+answer = "%"
+level = 3
+why = { en = "n % 2 is 0 for even numbers.", de = "n % 2 ist bei geraden Zahlen 0." }
+[[q]]
+kind = "value"
+code = "8 / 2 + 1"
+answer = "5.0"
+why = { en = "8 / 2 is 4.0, and a float stays a float.", de = "8 / 2 ist 4.0, und ein float bleibt ein float." }
+[[q]]
+kind = "value"
+code = "(2 + 3) * 4"
+answer = "20"
+why = { en = "Brackets go first.", de = "Klammern gehen vor." }
+[[q]]
+kind = "value"
+code = "20 - 2 * 5"
+answer = "10"
+why = { en = "* goes before -.", de = "* geht vor -." }
+[[q]]
+kind = "value"
+code = "7 % 7"
+answer = "0"
+why = { en = "7 fits exactly once, nothing is left over.", de = "Die 7 passt genau einmal, nichts bleibt übrig." }
+[[q]]
+kind = "value"
+code = "3 % 8"
+answer = "3"
+level = 2
+why = { en = "8 does not fit into 3, so all of the 3 is left over.", de = "Die 8 passt nicht in die 3, also bleibt die ganze 3 übrig." }
+[[q]]
+kind = "value"
+code = "25 // 4 * 4 + 25 % 4"
+answer = "25"
+level = 3
+why = { en = "Division and remainder together give the number again.", de = "Division und Rest ergeben zusammen wieder die Zahl." }
+[[q]]
+kind = "value"
+code = "2 ** 3 ** 2"
+answer = "512"
+level = 3
+why = { en = "** goes from right to left: 2 ** 9.", de = "** geht von rechts nach links: 2 ** 9." }
+[[q]]
+kind = "value"
+code = "-2 ** 2"
+answer = "-4"
+level = 3
+why = { en = "** is stronger than the minus sign: -(2 ** 2).", de = "** bindet stärker als das Minus: -(2 ** 2)." }
+[[q]]
+kind = "value"
+code = "16 ** 0.5"
+answer = "4.0"
+level = 2
+why = { en = "To the power of 0.5 is the square root.", de = "Hoch 0.5 ist die Wurzel." }
+[[q]]
+kind = "value"
+code = "round(7.256, 1)"
+answer = "7.3"
+level = 2
+why = { en = "One decimal place stays, and 7.25... is rounded up.", de = "Eine Nachkommastelle bleibt, und 7.25... wird aufgerundet." }
+[[q]]
+kind = "value"
+code = "round(3.5)"
+answer = "4"
+level = 2
+why = { en = "3 and 4 are equally far away. 4 is even.", de = "3 und 4 sind gleich weit weg. 4 ist gerade." }
+[[q]]
+kind = "value"
+code = "int(-3.7)"
+answer = "-3"
+level = 3
+why = { en = "int() cuts off towards 0.", de = "int() schneidet zur 0 hin ab." }
+[[q]]
+kind = "value"
+code = "min(4, 9, 2) * 2"
+answer = "4"
+why = { en = "The smallest is 2.", de = "Das Kleinste ist 2." }
+[[q]]
+kind = "value"
+code = "10 % 3 + 10 // 3"
+answer = "4"
+level = 2
+why = { en = "1 + 3", de = "1 + 3" }
+[[q]]
+kind = "value"
+code = "0.1 + 0.2 == 0.3"
+answer = "False"
+level = 3
+why = { en = "Floats are not perfectly exact.", de = "floats sind nicht ganz genau." }
+[[q]]
+kind = "prints"
+code = "x = 5\nx += 2 * 3\nprint(x)"
+answer = "11"
+why = { en = "First the right side: 5 + 6.", de = "Erst die rechte Seite: 5 + 6." }
+[[q]]
+kind = "prints"
+code = "x = 9\nx //= 2\nx **= 2\nprint(x)"
+answer = "16"
+level = 2
+why = { en = "9 // 2 is 4, and 4 squared is 16.", de = "9 // 2 ist 4, und 4 hoch 2 ist 16." }
+[[q]]
+kind = "prints"
+code = "print(f\"{2 / 3:.1f}\")"
+answer = "0.7"
+level = 2
+why = { en = ".1f shows one decimal place, rounded.", de = ".1f zeigt eine Nachkommastelle, gerundet." }
+[[q]]
+kind = "prints"
+code = "minutes = 135\nprint(minutes // 60, minutes % 60)"
+answer = "2 15"
+level = 2
+why = { en = "2 full hours, 15 minutes left over.", de = "2 volle Stunden, 15 Minuten bleiben." }
+[[q]]
+kind = "prints"
+code = "print(f\"{1234567:,}\")"
+answer = "1,234,567"
+level = 3
+why = { en = "The comma separates groups of three digits.", de = "Das Komma trennt immer drei Ziffern." }
+[[q]]
+kind = "type"
+code = "4 * 2.0"
+answer = "float"
+why = { en = "One float makes the result a float.", de = "Ein float macht das Ergebnis zum float." }
+[[q]]
+kind = "error"
+code = "print(5 % 0)"
+answer = "ZeroDivisionError"
+level = 2
+why = { en = "The remainder needs a division, and nobody can divide by 0.", de = "Für den Rest muss man teilen, und durch 0 geht das nicht." }

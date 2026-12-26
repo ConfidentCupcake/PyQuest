@@ -1,0 +1,15 @@
+id = "lighthouse"
+order = 15
+map = "town"
+title = { en = "Lighthouse: syntax highlighting", de = "Leuchtturm: Syntaxfarben" }
+icon = "Sun"
+backdrop = "harbour"
+boss = "GiantSlime2"
+npc = "Hunter"
+greeting = { en = "The light at the end of the town! Give code its colours, and this game will use your work in its own editor.", de = "Das Licht am Ende der Stadt! Gib dem Code seine Farben, und dieses Spiel benutzt deine Arbeit in seinem eigenen Editor." }
+projects = ["highlighter", "renamer"]
+rules = [
+  { en = "`tokenize` counts rows from 1 and columns from 0.", de = "`tokenize` zählt Zeilen ab 1 und Spalten ab 0." },
+  { en = "The end column is not included, just like in a slice.", de = "Die Endspalte ist nicht dabei, genau wie beim Slice." },
+  { en = "An editor sees half-finished code most of the time. It must never crash.", de = "Ein Editor sieht meistens halb fertigen Code. Er darf nie abstürzen." },
+]

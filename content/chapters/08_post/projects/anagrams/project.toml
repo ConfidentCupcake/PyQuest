@@ -1,0 +1,18 @@
+title = { en = "Mixed-up letters", de = "Vertauschte Buchstaben" }
+optional = true
+
+[task]
+en = """`listen` and `silent` have the same letters. Write `groups(words)`: it gives a list of all groups with at least two such words. Every group is sorted, and so is the list of groups. Capital letters do not matter for the comparison.
+
+`groups(["tea", "pot", "Eat", "top", "cup"])` gives `[["Eat", "tea"], ["pot", "top"]]`."""
+de = """`listen` und `silent` haben dieselben Buchstaben. Schreib `groups(words)`: Die Funktion liefert eine Liste aller Gruppen mit mindestens zwei solchen Wörtern. Jede Gruppe ist sortiert, und die Liste der Gruppen auch. Beim Vergleich ist Großschreibung egal.
+
+`groups(["tea", "pot", "Eat", "top", "cup"])` ergibt `[["Eat", "tea"], ["pot", "top"]]`."""
+
+[[hints]]
+en = "Words of one group have the same sorted letters. This makes a good key."
+de = "Wörter einer Gruppe haben dieselben sortierten Buchstaben. Das ist ein guter Schlüssel."
+
+[[hints]]
+en = "`found.setdefault(key, []).append(word)` fills the lists."
+de = "`found.setdefault(key, []).append(word)` füllt die Listen."

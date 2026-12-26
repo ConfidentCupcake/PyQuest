@@ -1,0 +1,18 @@
+[[idea]]
+title = { en = "Times-table trainer", de = "Einmaleins-Trainer" }
+text = { en = "Ask ten random multiplications and count the right answers.", de = "Stell zehn zufällige Malaufgaben und zähle die richtigen Antworten." }
+[[idea]]
+title = { en = "Rock, paper, scissors", de = "Schere, Stein, Papier" }
+text = { en = "Play against the computer, best of five.", de = "Spiel gegen den Computer, wer zuerst drei Siege hat." }
+[[idea]]
+title = { en = "Shopping list", de = "Einkaufsliste" }
+text = { en = "Add and remove items until you type an empty line, then print the sorted list.", de = "Füge Dinge hinzu und entferne sie, bis du eine leere Zeile tippst. Gib dann die sortierte Liste aus." }
+[[idea]]
+title = { en = "Pixel art", de = "Pixelkunst" }
+text = { en = "Draw a tree, a house or a chessboard with nested loops and characters.", de = "Zeichne einen Baum, ein Haus oder ein Schachbrett mit verschachtelten Schleifen und Zeichen." }
+[[idea]]
+title = { en = "Word mixer", de = "Wortmischer" }
+text = { en = "Mix the letters of a secret word and let somebody guess it.", de = "Misch die Buchstaben eines geheimen Wortes und lass jemanden raten." }
+[[idea]]
+title = { en = "Countdown", de = "Countdown" }
+text = { en = "Count down with time.sleep(1) and draw a rocket at the end.", de = "Zähle mit time.sleep(1) herunter und zeichne am Ende eine Rakete." }

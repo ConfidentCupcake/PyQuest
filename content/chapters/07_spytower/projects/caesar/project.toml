@@ -1,0 +1,28 @@
+title = { en = "Caesar cipher", de = "Caesar-Verschlüsselung" }
+[task]
+en = """Julius Caesar moved every letter of his messages along the alphabet. With a shift of 3, `a` becomes `d`.
+
+- `encrypt(text, shift)` returns the secret text.
+- `decrypt(text, shift)` returns the original.
+- After `z` comes `a` again: `encrypt("xyz", 3)` is `"abc"`.
+- Capital letters stay capital. Spaces, digits and signs stay as they are.
+- Every shift works, also `29` or `-3`.
+- `main()` asks for a text and a shift and prints the result.
+
+**Extra:** `crack(text)` returns a list with all 25 decrypted versions, for the shifts 1 to 25. One of them makes sense."""
+de = """Julius Caesar hat jeden Buchstaben seiner Nachrichten im Alphabet verschoben. Bei einer Verschiebung von 3 wird aus `a` ein `d`.
+
+- `encrypt(text, shift)` gibt den geheimen Text zurück.
+- `decrypt(text, shift)` gibt das Original zurück.
+- Nach `z` kommt wieder `a`: `encrypt("xyz", 3)` ist `"abc"`.
+- Großbuchstaben bleiben groß. Leerzeichen, Ziffern und Satzzeichen bleiben, wie sie sind.
+- Jede Verschiebung geht, auch `29` oder `-3`.
+- `main()` fragt nach Text und Verschiebung und gibt das Ergebnis aus.
+
+**Extra:** `crack(text)` gibt eine Liste mit allen 25 entschlüsselten Versionen zurück, für die Verschiebungen 1 bis 25. Eine davon ergibt Sinn."""
+[[hints]]
+en = "Write a helper for one letter: `shift_letter(letter, shift)`. Start with `base = ord(\"A\") if letter.isupper() else ord(\"a\")`."
+de = "Schreib eine Hilfsfunktion für einen Buchstaben: `shift_letter(letter, shift)`. Beginne mit `base = ord(\"A\") if letter.isupper() else ord(\"a\")`."
+[[hints]]
+en = "`decrypt(text, shift)` is only one line: encrypt with the negative shift."
+de = "`decrypt(text, shift)` ist nur eine Zeile: mit der negativen Verschiebung verschlüsseln."

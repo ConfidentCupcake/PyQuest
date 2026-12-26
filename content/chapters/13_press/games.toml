@@ -1,0 +1,136 @@
+[[trace]]
+code = "text = \"42+x\"\nposition = 0\nwhile text[position].isdigit():\n    position += 1\nnumber = int(text[:position])\nrest = text[position:]\nprint(number, len(rest))"
+rules = [
+  { en = "The position always points to the next unread character.", de = "Die Position zeigt immer auf das nächste ungelesene Zeichen." },
+  { en = "A slice does not include its stop.", de = "Ein Slice nimmt seinen Stopp nicht mit." },
+]
+[[lines]]
+code = "import re\ntokens = []\nfor match in re.finditer(r\"\\d+|[+*]\", \"2 + 10\"):\n    kind = \"operator\"\n    if match.group().isdigit():\n        kind = \"number\"\n    tokens.append(kind)\nprint(tokens)"
+output = "['number', 'operator', 'number']"
+rules = [
+  { en = "`kind` gets a default first, then maybe a better value.", de = "`kind` bekommt zuerst einen Standardwert, dann vielleicht einen besseren." },
+]
+[[trap]]
+module = "numbers_lexer"
+task = { en = "`read_number(text)` returns the number at the **start** of a text, as a string: `read_number(\"4.5+x\")` is `\"4.5\"`. If the text does not start with a digit, the result is `\"\"`. A dot only belongs to the number if a digit follows.", de = "`read_number(text)` gibt die Zahl am **Anfang** eines Textes als String zurück: `read_number(\"4.5+x\")` ist `\"4.5\"`. Beginnt der Text nicht mit einer Ziffer, ist das Ergebnis `\"\"`. Ein Punkt gehört nur zur Zahl, wenn eine Ziffer folgt." }
+starter = "from numbers_lexer import read_number\n\n\ndef test_simple():\n    assert read_number(\"12+3\") == \"12\"\n"
+solution = "from numbers_lexer import read_number\n\n\ndef test_numbers():\n    assert read_number(\"12+3\") == \"12\"\n    assert read_number(\"4.5+x\") == \"4.5\"\n    assert read_number(\"10.25\") == \"10.25\"\n\n\ndef test_edges():\n    assert read_number(\"x12\") == \"\"\n    assert read_number(\"7.\") == \"7\"\n    assert read_number(\"1.2.3\") == \"1.2\"\n    assert read_number(\"\") == \"\"\n"
+right = "import re\n\ndef read_number(text):\n    match = re.match(r\"\\d+(\\.\\d+)?\", text)\n    return match.group() if match else \"\""
+copies = [
+  { code = "import re\n\ndef read_number(text):\n    match = re.search(r\"\\d+(\\.\\d+)?\", text)\n    return match.group() if match else \"\"", hint = { en = "a text that starts with something else", de = "ein Text, der mit etwas anderem beginnt" } },
+  { code = "import re\n\ndef read_number(text):\n    match = re.match(r\"\\d+\\.?\\d*\", text)\n    return match.group() if match else \"\"", hint = { en = "a dot without digits after it", de = "ein Punkt ohne Ziffern dahinter" } },
+  { code = "import re\n\ndef read_number(text):\n    match = re.match(r\"\\d+\", text)\n    return match.group() if match else \"\"", hint = { en = "decimal numbers", de = "Kommazahlen" } },
+  { code = "import re\n\ndef read_number(text):\n    match = re.match(r\"\\d+(\\.\\d+)*\", text)\n    return match.group() if match else \"\"", hint = { en = "a text with two dots", de = "ein Text mit zwei Punkten" } },
+]
+rules = [
+  { en = "Test the start of the text, dots, and the empty text.", de = "Teste den Textanfang, Punkte und den leeren Text." },
+]
+[[bug]]
+title = { en = "The sliced operator", de = "Der zerschnittene Operator" }
+task = { en = "The program should print `['a', '>=', '15']`, but it cuts `>=` into two pieces.", de = "Das Programm soll `['a', '>=', '15']` ausgeben, aber es zerschneidet `>=` in zwei Teile." }
+hint = { en = "Which alternative is tried first?", de = "Welche Alternative wird zuerst probiert?" }
+code = "import re\n\nPATTERN = r\"\\w+|>|=|>=\"\nprint(re.findall(PATTERN, \"a >= 15\"))\n"
+fixed = "import re\n\nPATTERN = r\"\\w+|>=|>|=\"\nprint(re.findall(PATTERN, \"a >= 15\"))\n"
+expect = "['a', '>=', '15']"
+
+# --- Error Trainer ---
+[[errors]]
+code = "tokens = [\"2\", \"+\"]\ntokens.pop(0)\ntokens.pop(0)\nprint(tokens.pop(0))"
+fixes = [
+  "print(tokens.pop(0) if tokens else \"end\")",
+  "print(tokens.pop(1))",
+  "print(tokens[0])",
+]
+output = "end"
+why = { en = "All tokens are used up. A lexer must know where the end is.", de = "Alle Tokens sind verbraucht. Ein Lexer muss wissen, wo das Ende ist." }
+[[errors]]
+code = "token = \"+\"\nvalue = int(token)\nprint(value)"
+fixes = [
+  "value = int(token) if token.isdigit() else token",
+  "value = int(token, 10)",
+  "value = float(token)",
+]
+output = "+"
+why = { en = "Not every token is a number. Test it before you convert it.", de = "Nicht jedes Token ist eine Zahl. Prüfe es, bevor du es umwandelst." }
+[[errors]]
+code = "from enum import Enum\n\nclass Kind(Enum):\n    NUMBER = 1\n\nprint(Kind.NUMMER.value)"
+fixes = [
+  "print(Kind.NUMBER.value)",
+  "print(NUMBER.value)",
+  "print(Kind(2).value)",
+]
+output = "1"
+why = { en = "An `Enum` finds typos at once. With plain texts, nobody would notice.", de = "Ein `Enum` findet Tippfehler sofort. Bei einfachen Texten würde es niemand merken." }
+
+# --- tokens ---
+[[tokens]]
+code = ["x=5", "total+=1", "if a>=b:", "print(name)"]
+rules = [
+  { en = "Names, numbers and texts are one token each.", de = "Namen, Zahlen und Texte sind je ein Token." },
+  { en = "Signs such as `>=` and `+=` belong together.", de = "Zeichen wie `>=` und `+=` gehören zusammen." },
+  { en = "Spaces are not tokens.", de = "Leerzeichen sind keine Tokens." },
+]
+
+[[tokens]]
+code = ["say(\"hi you\")", "n**2//3", "data[1:-1]", "a!=b and c"]
+
+[[tokens]]
+code = ["for i in range(3):", "x=3.5*y", "f(a,b)[0]", "1<=n<10"]
+
+# --- trace ---
+[[trace]]
+code = "text = \"x1 = 7\"\nword = \"\"\nfor sign in text:\n    if not sign.isalnum():\n        break\n    word += sign\nrest = text[len(word):].strip()\nprint(word, rest)"
+
+[[trace]]
+code = "import re\nmatch = re.match(r\"[a-z]+\", \"total+5\")\nword = match.group()\nend = match.end()\nnext_sign = \"total+5\"[end]\nprint(word, end, next_sign)"
+
+# --- lines ---
+[[lines]]
+code = "def number(text, start):\n    end = start\n    while end < len(text) and text[end].isdigit():\n        end += 1\n    return text[start:end]\nprint(number(\"a42+1\", 1))"
+output = "42"
+
+[[lines]]
+code = "kinds = {\"+\": \"plus\", \"(\": \"open\", \")\": \"close\"}\nfor sign in \"(+)\":\n    kind = kinds[sign]\n    print(sign, kind)\nprint(len(kinds))"
+output = "( open\n+ plus\n) close\n3"
+
+# --- trap ---
+[[trap]]
+module = "words_lexer"
+task = { en = "`split_words(text)` gives all words made of letters, digits and `_`. Everything else only separates them.", de = "`split_words(text)` liefert alle Wörter aus Buchstaben, Ziffern und `_`. Alles andere trennt nur." }
+starter = "from words_lexer import split_words\n\n\ndef test_simple():\n    assert split_words(\"a b\") == [\"a\", \"b\"]\n"
+solution = "from words_lexer import split_words\n\n\ndef test_all():\n    assert split_words(\"a+b\") == [\"a\", \"b\"]\n    assert split_words(\"my_x1 = 2\") == [\"my_x1\", \"2\"]\n    assert split_words(\"  a  \") == [\"a\"]\n    assert split_words(\"\") == []\n"
+right = "import re\n\n\ndef split_words(text):\n    return re.findall(r\"\\w+\", text)"
+copies = [
+  { code = "def split_words(text):\n    return text.split()", hint = { en = "signs without spaces around them", de = "Zeichen ohne Leerzeichen darum" } },
+  { code = "import re\n\n\ndef split_words(text):\n    return re.findall(r\"[A-Za-z0-9]+\", text)", hint = { en = "a name with an underscore", de = "ein Name mit Unterstrich" } },
+  { code = "import re\n\n\ndef split_words(text):\n    return re.split(r\"\\W+\", text)", hint = { en = "spaces at the edges", de = "Leerzeichen an den Rändern" } },
+]
+
+[[trap]]
+module = "brackets"
+task = { en = "`balanced(text)` says whether every bracket `(` is closed by a `)` that comes later. Other characters do not matter.", de = "`balanced(text)` sagt, ob jede Klammer `(` später mit `)` geschlossen wird. Andere Zeichen sind egal." }
+starter = "from brackets import balanced\n\n\ndef test_simple():\n    assert balanced(\"(a)\")\n"
+solution = "from brackets import balanced\n\n\ndef test_all():\n    assert balanced(\"\")\n    assert balanced(\"(()())\")\n    assert not balanced(\")(\")\n    assert not balanced(\"(\")\n    assert not balanced(\"())(\")\n"
+right = "def balanced(text):\n    depth = 0\n    for sign in text:\n        depth += (sign == \"(\") - (sign == \")\")\n        if depth < 0:\n            return False\n    return depth == 0"
+copies = [
+  { code = "def balanced(text):\n    return text.count(\"(\") == text.count(\")\")", hint = { en = "the order of the brackets", de = "die Reihenfolge der Klammern" } },
+  { code = "def balanced(text):\n    depth = 0\n    for sign in text:\n        depth += (sign == \"(\") - (sign == \")\")\n        if depth < 0:\n            return False\n    return True", hint = { en = "a bracket that is never closed", de = "eine Klammer, die nie geschlossen wird" } },
+  { code = "def balanced(text):\n    return \"((\" not in text and text.count(\"(\") == text.count(\")\") and not text.startswith(\")\")", hint = { en = "brackets inside brackets", de = "Klammern in Klammern" } },
+]
+
+# --- bug ---
+[[bug]]
+title = { en = "The number in pieces", de = "Die zerstückelte Zahl" }
+task = { en = "The program should print `['12', '305']`.", de = "Das Programm soll `['12', '305']` ausgeben." }
+hint = { en = "How many digits does `\\d` stand for?", de = "Für wie viele Ziffern steht `\\d`?" }
+code = "import re\n\nprint(re.findall(r\"\\d\", \"12 + 305\"))\n"
+fixed = "import re\n\nprint(re.findall(r\"\\d+\", \"12 + 305\"))\n"
+expect = "['12', '305']"
+
+[[bug]]
+title = { en = "The end of the text", de = "Das Ende des Textes" }
+task = { en = "The program should print `42`, even if the text ends with the number.", de = "Das Programm soll `42` ausgeben, auch wenn der Text mit der Zahl endet." }
+hint = { en = "What does `text[place]` do behind the last character?", de = "Was macht `text[place]` hinter dem letzten Zeichen?" }
+code = "text = \"42\"\nplace = 0\nwhile text[place].isdigit():\n    place += 1\nprint(text[:place])\n"
+fixed = "text = \"42\"\nplace = 0\nwhile place < len(text) and text[place].isdigit():\n    place += 1\nprint(text[:place])\n"
+expect = "42"

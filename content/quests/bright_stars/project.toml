@@ -1,0 +1,26 @@
+title = { en = "The brightest stars", de = "Die hellsten Sterne" }
+map = "town"
+at = "observatory"
+person = "Princess"
+after = ["post", "observatory"]
+ask = { en = "I measured the stars for a week. Which ones are brighter than usual?", de = "Ich habe eine Woche lang Sterne gemessen. Welche sind heller als üblich?" }
+
+[task]
+en = """`sky` is a dictionary: star → list of measurements.
+
+Write `bright(sky)`. It returns the names of all stars whose **own average** is above the average of **all measurements** together. The brightest one comes first. Stars without measurements are left out, and an empty sky gives `[]`.
+
+`bright({"Vega": [8, 10], "Dim": [2], "Lost": []})` gives `["Vega"]`."""
+de = """`sky` ist ein Dictionary: Stern → Liste von Messwerten.
+
+Schreibe `bright(sky)`. Sie liefert die Namen aller Sterne, deren **eigener Durchschnitt** über dem Durchschnitt **aller Messwerte** zusammen liegt. Der hellste kommt zuerst. Sterne ohne Messwerte fallen weg, und ein leerer Himmel ergibt `[]`.
+
+`bright({"Vega": [8, 10], "Dim": [2], "Lost": []})` ergibt `["Vega"]`."""
+
+[[hints]]
+en = "First put all measurements into one list."
+de = "Leg zuerst alle Messwerte in eine Liste."
+
+[[hints]]
+en = "A small function `average(values)` is used twice. For the order, `sorted(names, key=..., reverse=True)` with a function that you have written with `def`."
+de = "Eine kleine Funktion `average(values)` wird zweimal gebraucht. Für die Reihenfolge: `sorted(names, key=..., reverse=True)` mit einer Funktion, die du mit `def` geschrieben hast."

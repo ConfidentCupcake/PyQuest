@@ -1,0 +1,106 @@
+[[sorter]]
+values = ["42", "3.0", "\"42\"", "True", "-7", "\"False\"", "0.5", "\"\"", "1000", "False", "'3.14'", "-0.1"]
+rules = [
+  { en = "Quotes make a `str`, whatever is inside them.", de = "Anführungszeichen machen einen `str`, egal was darin steht." },
+  { en = "A dot makes a `float`: `3.0` is not an `int`.", de = "Ein Punkt macht einen `float`: `3.0` ist kein `int`." },
+  { en = "`True` and `False` without quotes are `bool`.", de = "`True` und `False` ohne Anführungszeichen sind `bool`." },
+]
+[[sorter]]
+values = ["0", "\"True\"", "2.50", "'7'", "True", "-12", "1e3", "\"hello\"", "99", "'0.0'", "False", "10.0"]
+
+[[bug]]
+title = { en = "The broken greeting", de = "Der kaputte Gruß" }
+task = { en = "The program should print `Hello Mia` and then `Next year: 13`. It crashes instead. Run it with **F5**, read the last line of the error, fix the program and check it with **F6**.", de = "Das Programm soll `Hello Mia` und dann `Next year: 13` ausgeben. Stattdessen stürzt es ab. Starte es mit **F5**, lies die letzte Zeile des Fehlers, repariere das Programm und prüfe es mit **F6**." }
+hint = { en = "The age is a text. Turn it into a number before you add 1.", de = "Das Alter ist ein Text. Mach eine Zahl daraus, bevor du 1 addierst." }
+code = "name = \"Mia\"\nage = \"12\"\nprint(\"Hello\", name)\nprint(\"Next year:\", age + 1)\n"
+fixed = "name = \"Mia\"\nage = \"12\"\nprint(\"Hello\", name)\nprint(\"Next year:\", int(age) + 1)\n"
+expect = "Hello Mia\nNext year: 13"
+
+# --- Error Trainer ---
+[[errors]]
+code = "name = \"Mia\"\nprint(\"Hi \" + nmae)"
+fixes = [
+  "print(\"Hi \" + name)",
+  "print(\"Hi \" + \"nmae\")",
+  "print(Hi + name)",
+]
+output = "Hi Mia"
+why = { en = "`nmae` is a typo. Python only knows `name`.", de = "`nmae` ist ein Tippfehler. Python kennt nur `name`." }
+[[errors]]
+code = "age = 9\nprint(\"Age: \" + age)"
+fixes = [
+  "print(\"Age: \" + str(age))",
+  "print(\"Age: \" + \"age\")",
+  "print(\"Age: \" + int(age))",
+]
+output = "Age: 9"
+why = { en = "`+` joins only text with text. `str()` turns the number into text.", de = "`+` verbindet nur Text mit Text. `str()` macht aus der Zahl einen Text." }
+[[errors]]
+code = "text = \"12.5\"\nprice = int(text)\nprint(price * 2)"
+fixes = [
+  "price = float(text)",
+  "price = str(text)",
+  "price = int(\"text\")",
+]
+output = "25.0"
+why = { en = "There is a dot in the text, so it needs `float()`.", de = "Im Text steht ein Punkt, also braucht er `float()`." }
+[[errors]]
+code = "print(\"Hello\")\nprint(\"Bye\""
+fixes = [
+  "print(\"Bye\")",
+  "print(\"Bye)",
+  "print \"Bye\"",
+]
+output = "Hello\nBye"
+why = { en = "The closing bracket is missing.", de = "Die schließende Klammer fehlt." }
+
+# --- labels ---
+[[labels]]
+names = ["age", "2nd_place", "my name", "total", "class", "_secret", "price$", "player1", "first-name", "größe", "if", "x"]
+rules = [
+  { en = "Letters, digits and underscores are allowed.", de = "Erlaubt sind Buchstaben, Ziffern und Unterstriche." },
+  { en = "A name must not begin with a digit.", de = "Ein Name darf nicht mit einer Ziffer beginnen." },
+  { en = "Words such as `if` or `class` belong to Python.", de = "Wörter wie `if` oder `class` gehören Python." },
+]
+
+[[labels]]
+names = ["score_2", "2score", "high score", "highScore", "for", "four", "e-mail", "e_mail", "True", "truth", "100", "l00"]
+
+[[labels]]
+names = ["a.b", "ab", "import", "important", "Name", "name!", "last_name_", "_", "in", "inn", "50percent", "percent50"]
+
+# --- memory ---
+[[memory]]
+pairs = [
+  ["2 + 5", "7"],
+  ["\"py\" + \"thon\"", "'python'"],
+  ["type(3.5)", "float"],
+  ["int(\"12\")", "12"],
+  ["str(8)", "'8'"],
+  ["len(\"tree\")", "4"],
+  ["\"ha\" * 2", "'haha'"],
+  ["type(True)", "bool"],
+  ["float(3)", "3.0"],
+  ["round(2.6)", "3"],
+]
+
+# --- sorter ---
+[[sorter]]
+values = ["12", "'12'", "3.0", "'3.0'", "False", "'False'", "1", "0.5", "'a'", "True"]
+
+# --- bug ---
+[[bug]]
+title = { en = "The glued sum", de = "Die geklebte Summe" }
+task = { en = "The program should print `7`.", de = "Das Programm soll `7` ausgeben." }
+hint = { en = "What does `+` do with two texts?", de = "Was macht `+` mit zwei Texten?" }
+code = "a = \"3\"\nb = \"4\"\nprint(a + b)\n"
+fixed = "a = 3\nb = 4\nprint(a + b)\n"
+expect = "7"
+
+[[bug]]
+title = { en = "The name in quotes", de = "Der Name in Anführungszeichen" }
+task = { en = "The program should print `Hi Tom`.", de = "Das Programm soll `Hi Tom` ausgeben." }
+hint = { en = "Is `friend` here a name or a text?", de = "Ist `friend` hier ein Name oder ein Text?" }
+code = "friend = \"Tom\"\nprint(\"Hi\", \"friend\")\n"
+fixed = "friend = \"Tom\"\nprint(\"Hi\", friend)\n"
+expect = "Hi Tom"

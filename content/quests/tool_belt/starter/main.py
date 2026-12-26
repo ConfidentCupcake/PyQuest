@@ -1,0 +1,2 @@
+def belt(*steps):
+    pass

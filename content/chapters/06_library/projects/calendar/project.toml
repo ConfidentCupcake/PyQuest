@@ -1,0 +1,20 @@
+title = { en = "The leap year", de = "Das Schaltjahr" }
+optional = true
+
+[task]
+en = """Write two functions:
+
+- `is_leap(year)` gives True for a leap year: divisible by 4, but not by 100, except when it is divisible by 400
+- `days(month, year)` gives the number of days of a month (1 to 12)"""
+de = """Schreib zwei Funktionen:
+
+- `is_leap(year)` liefert True für ein Schaltjahr: durch 4 teilbar, aber nicht durch 100, außer es ist durch 400 teilbar
+- `days(month, year)` liefert die Anzahl der Tage eines Monats (1 bis 12)"""
+
+[[hints]]
+en = "2000 was a leap year, 1900 was not."
+de = "2000 war ein Schaltjahr, 1900 nicht."
+
+[[hints]]
+en = "Let `days` call `is_leap`. April, June, September and November have 30 days."
+de = "Lass `days` `is_leap` aufrufen. April, Juni, September und November haben 30 Tage."

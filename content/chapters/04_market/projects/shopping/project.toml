@@ -1,0 +1,26 @@
+title = { en = "The shopping list", de = "Der Einkaufszettel" }
+optional = true
+
+[task]
+en = """The program reads one line such as `tea, Milk,egg` and prints three lines: how many things there are, the sorted list in small letters, and whether `milk` is on it (`True` or `False`).
+
+```
+3
+egg, milk, tea
+True
+```"""
+de = """Das Programm liest eine Zeile wie `tea, Milk,egg` und gibt drei Zeilen aus: wie viele Dinge es sind, die sortierte Liste in Kleinbuchstaben und ob `milk` darauf steht (`True` oder `False`).
+
+```
+3
+egg, milk, tea
+True
+```"""
+
+[[hints]]
+en = "Take away capital letters and spaces first, then split at the comma."
+de = "Entferne zuerst Großbuchstaben und Leerzeichen, dann trenne am Komma."
+
+[[hints]]
+en = "`\", \".join(things)` makes one text again."
+de = "`\", \".join(things)` macht wieder einen Text daraus."

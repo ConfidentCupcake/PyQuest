@@ -1,4 +1,5 @@
 """PyQuest: a pixel-art game that teaches Python"""
+
 import os
 
 # Hide pygame's welcome line. Every game module is imported through this package,

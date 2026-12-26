@@ -1,0 +1,242 @@
+[[q]]
+kind = "text"
+ask = { en = "What is it called when you make code better without changing what it does?", de = "Wie heißt es, Code besser zu machen, ohne zu ändern, was er tut?" }
+answer = "refactoring"
+level = 1
+why = { en = "The tests stay green all the time.", de = "Die Tests bleiben die ganze Zeit grün." }
+
+[[q]]
+kind = "text"
+ask = { en = "What do you do **first** before you tidy up old code?", de = "Was tust du **zuerst**, bevor du alten Code aufräumst?" }
+options = ["write tests", "rename everything", "delete comments"]
+answer = "write tests"
+level = 1
+why = { en = "They notice if something changes by mistake.", de = "Sie merken, wenn sich aus Versehen etwas ändert." }
+
+[[q]]
+kind = "text"
+ask = { en = "Which is the best name for a list of open bills?", de = "Welcher Name passt am besten für eine Liste offener Rechnungen?" }
+options = ["l", "list2", "open_bills"]
+answer = "open_bills"
+level = 1
+why = { en = "It says what is in it.", de = "Er sagt, was drin ist." }
+
+[[q]]
+kind = "text"
+ask = { en = "Which name fits a yes-or-no value best?", de = "Welcher Name passt am besten zu einem Ja-oder-nein-Wert?" }
+options = ["open_flag2", "is_open", "o"]
+answer = "is_open"
+level = 1
+why = { en = "It sounds like a question.", de = "Er klingt wie eine Frage." }
+
+[[q]]
+kind = "text"
+ask = { en = "What do you call a bare number in the code whose meaning nobody knows?", de = "Wie nennt man eine nackte Zahl im Code, deren Bedeutung niemand kennt?" }
+answer = "magic number"
+accept = ["magische zahl", "magic numbers", "a magic number"]
+level = 1
+why = { en = "Give it a name in capital letters.", de = "Gib ihr einen Namen in Großbuchstaben." }
+
+[[q]]
+kind = "text"
+ask = { en = "How are constants written in Python?", de = "Wie schreibt man Konstanten in Python?" }
+options = ["maxSize", "MAX_SIZE", "max_size"]
+answer = "MAX_SIZE"
+level = 1
+why = { en = "Capitals say: this never changes.", de = "Großbuchstaben sagen: Das ändert sich nie." }
+
+[[q]]
+kind = "text"
+ask = { en = "How are functions written according to PEP 8?", de = "Wie schreibt man Funktionen nach PEP 8?" }
+options = ["LoadFile", "load_file", "loadFile"]
+answer = "load_file"
+level = 1
+why = { en = "`snake_case` for functions, `CamelCase` for classes.", de = "`snake_case` für Funktionen, `CamelCase` für Klassen." }
+
+[[q]]
+kind = "text"
+ask = { en = "What should a comment explain?", de = "Was soll ein Kommentar erklären?" }
+options = ["what", "why", "who"]
+answer = "why"
+level = 1
+why = { en = "What happens can be read in the code.", de = "Was passiert, steht im Code." }
+
+[[q]]
+kind = "text"
+ask = { en = "What does DRY mean?", de = "Was heißt DRY?" }
+options = ["don't repeat yourself", "do return yes", "delete rare years"]
+answer = "don't repeat yourself"
+accept = ["dont repeat yourself", "do not repeat yourself", "wiederhol dich nicht"]
+level = 1
+why = { en = "Every fact stands in one place.", de = "Jede Tatsache steht an einer Stelle." }
+
+[[q]]
+kind = "text"
+ask = { en = "Where does a program usually begin, if you look for its start?", de = "Wonach suchst du, um den Anfang eines Programms zu finden?" }
+options = ["if __name__ == \"__main__\":", "import this", "class Main:"]
+answer = "if __name__ == \"__main__\":"
+level = 1
+why = { en = "The first thing that runs when the file is started.", de = "Das Erste, was beim Starten der Datei läuft." }
+
+[[q]]
+kind = "text"
+ask = { en = "How many things should one function do?", de = "Wie viele Dinge soll eine Funktion tun?" }
+answer = "1"
+accept = ["one", "eins", "eine"]
+level = 1
+why = { en = "If you need the word `and`, there are two.", de = "Brauchst du das Wort `und`, sind es zwei." }
+
+[[q]]
+kind = "prints"
+code = "def f(l):\n    r = []\n    for x in l:\n        if x not in r:\n            r.append(x)\n    return r\nprint(f([1, 1, 2]))"
+answer = "[1, 2]"
+level = 1
+why = { en = "It removes duplicates: `without_duplicates`.", de = "Sie entfernt Doppelte: `without_duplicates`." }
+
+[[q]]
+kind = "prints"
+code = "def g(t):\n    return t == t[::-1]\nprint(g('anna'))"
+answer = "True"
+level = 1
+why = { en = "Is it the same backwards? `is_palindrome`.", de = "Ist es rückwärts gleich? `is_palindrome`." }
+
+[[q]]
+kind = "prints"
+code = "def h(l):\n    s = 0\n    for x in l:\n        s += x\n    return s / len(l)\nprint(h([2, 4]))"
+answer = "3.0"
+level = 1
+why = { en = "The average.", de = "Der Durchschnitt." }
+
+[[q]]
+kind = "value"
+code = "def k(a, b):\n    return b if a > b else a\nk(7, 3)"
+answer = "3"
+level = 2
+why = { en = "The smaller one: that is `min`.", de = "Der kleinere: Das ist `min`." }
+
+[[q]]
+kind = "prints"
+code = "def m(t):\n    d = {}\n    for c in t:\n        d[c] = d.get(c, 0) + 1\n    return max(d, key=d.get)\nprint(m('banana'))"
+answer = "a"
+level = 2
+why = { en = "The most frequent letter.", de = "Der häufigste Buchstabe." }
+
+[[q]]
+kind = "prints"
+code = "def z(n):\n    return n if n < 10 else z(n // 10)\nprint(z(4821))"
+answer = "4"
+level = 3
+why = { en = "It cuts off digits until one is left: the first.", de = "Sie schneidet Ziffern ab, bis eine bleibt: die erste." }
+
+[[q]]
+kind = "value"
+code = "def q(a):\n    return [x for x in a if a.count(x) == 1]\nq([1, 2, 1, 3])"
+answer = "[2, 3]"
+level = 2
+why = { en = "Everything that appears only once.", de = "Alles, was nur einmal vorkommt." }
+
+[[q]]
+kind = "error"
+code = "list = [1, 2]\nlist('ab')"
+answer = "TypeError"
+level = 2
+why = { en = "The name `list` was covered up.", de = "Der Name `list` wurde verdeckt." }
+
+[[q]]
+kind = "error"
+code = "def total(prices):\n    s = sum(prices)\n    return sum\ntotal([1]) + 1"
+answer = "TypeError"
+level = 3
+why = { en = "After renaming, one place was forgotten: it returns the function `sum`.", de = "Beim Umbenennen wurde eine Stelle vergessen: Zurück kommt die Funktion `sum`." }
+
+[[q]]
+kind = "value"
+code = "old = lambda n: n > 10\nnew = lambda n: n >= 10\n[n for n in range(20) if old(n) != new(n)]"
+answer = "[10]"
+level = 3
+why = { en = "The versions differ exactly at the border.", de = "Die Fassungen unterscheiden sich genau an der Grenze." }
+
+[[q]]
+kind = "value"
+code = "not (3 > 2 and 5 > 9)"
+answer = "True"
+level = 2
+why = { en = "A condition turned round. The same as `3 <= 2 or 5 <= 9`.", de = "Eine umgedrehte Bedingung. Dasselbe wie `3 <= 2 or 5 <= 9`." }
+
+[[q]]
+kind = "text"
+ask = { en = "What do you call an early `return` that throws out what does not fit?", de = "Wie heißt ein frühes `return`, das hinauswirft, was nicht passt?" }
+answer = "guard clause"
+accept = ["wächterklausel", "guard", "guard clauses", "wächterklauseln"]
+level = 2
+why = { en = "The rest of the function stays flat.", de = "Der Rest der Funktion bleibt flach." }
+
+[[q]]
+kind = "text"
+ask = { en = "While tidying up you find a bug. What do you do?", de = "Beim Aufräumen findest du einen Bug. Was tust du?" }
+options = ["write it down, repair it later", "repair it at once", "ignore it"]
+answer = "write it down, repair it later"
+level = 2
+why = { en = "One commit, one thing.", de = "Ein Commit, eine Sache." }
+
+[[q]]
+kind = "text"
+ask = { en = "Which command shows who changed a line when?", de = "Welcher Befehl zeigt, wer eine Zeile wann geändert hat?" }
+answer = "git blame"
+accept = ["blame"]
+level = 2
+why = { en = "A strict name for a useful tool.", de = "Ein strenger Name für ein nützliches Werkzeug." }
+
+[[q]]
+kind = "text"
+ask = { en = "Somebody reads your change before it is taken over. What is this called?", de = "Jemand liest deine Änderung, bevor sie übernommen wird. Wie heißt das?" }
+answer = "review"
+accept = ["code review", "ein review", "code-review"]
+level = 1
+why = { en = "It is about the code, not about you.", de = "Es geht um den Code, nicht um dich." }
+
+[[q]]
+kind = "text"
+ask = { en = "Which comment helps in a review?", de = "Welcher Kommentar hilft in einem Review?" }
+options = ["This is bad.", "What happens with an empty list?", "Why did you do that??"]
+answer = "What happens with an empty list?"
+level = 1
+why = { en = "It asks, and it can be checked.", de = "Er fragt, und man kann es prüfen." }
+
+[[q]]
+kind = "text"
+ask = { en = "How often may you write the same thing before you make a function out of it? A good rule: at the ... time", de = "Wann machst du aus Wiederholtem eine Funktion? Eine gute Regel: beim ... Mal" }
+answer = "3"
+accept = ["third", "dritten", "3rd", "3."]
+level = 2
+why = { en = "Twice may be chance.", de = "Zweimal kann Zufall sein." }
+
+[[q]]
+kind = "prints"
+code = "SOUNDS = {'cat': 'meow'}\nprint(SOUNDS.get('fish', '...'))"
+answer = "..."
+level = 1
+why = { en = "A dictionary instead of a chain of `elif`.", de = "Ein Dictionary statt einer Kette aus `elif`." }
+
+[[q]]
+kind = "prints"
+code = "def f(x, y=[]):\n    y.append(x)\n    return y\nf(1)\nprint(f(2))"
+answer = "[1, 2]"
+level = 3
+why = { en = "The list is made only once, when the function is defined. An old trap!", de = "Die Liste entsteht nur einmal, bei der Definition. Eine alte Falle!" }
+
+[[q]]
+kind = "value"
+code = "def a(n):\n    r = 1\n    for i in range(2, n + 1):\n        r *= i\n    return r\na(4)"
+answer = "24"
+level = 3
+why = { en = "1 * 2 * 3 * 4: the factorial.", de = "1 * 2 * 3 * 4: die Fakultät." }
+
+[[q]]
+kind = "text"
+ask = { en = "A project on GitHub has no licence. May you use the code in your own program?", de = "Ein Projekt auf GitHub hat keine Lizenz. Darfst du den Code in deinem Programm benutzen?" }
+options = ["yes", "no"]
+answer = "no"
+accept = ["nein"]
+level = 3
+why = { en = "Without a licence, everything is reserved. Ask the author.", de = "Ohne Lizenz ist alles vorbehalten. Frag nach." }

@@ -1,0 +1,209 @@
+[[q]]
+kind = "value"
+code = "{n: n * n for n in [2, 3]}"
+answer = "{2: 4, 3: 9}"
+why = { en = "A dict comprehension: key, colon, value.", de = "Eine Dict Comprehension: Schlüssel, Doppelpunkt, Wert." }
+[[q]]
+kind = "value"
+code = "sorted([\"bb\", \"a\", \"ccc\"], key=len, reverse=True)"
+answer = "['ccc', 'bb', 'a']"
+why = { en = "Sorted by length, longest first.", de = "Nach Länge sortiert, das Längste zuerst." }
+[[q]]
+kind = "value"
+code = "(lambda a, b: a * b)(3, 4)"
+answer = "12"
+level = 2
+why = { en = "The lambda is called at once with 3 and 4.", de = "Das lambda wird sofort mit 3 und 4 aufgerufen." }
+[[q]]
+kind = "value"
+code = "list(map(len, [\"ab\", \"c\"]))"
+answer = "[2, 1]"
+why = { en = "map calls len for each element.", de = "map ruft len für jedes Element auf." }
+[[q]]
+kind = "value"
+code = "sum(1 for n in [3, 8, 9] if n > 5)"
+answer = "2"
+level = 2
+why = { en = "It adds 1 for every number above 5.", de = "Für jede Zahl über 5 wird 1 addiert." }
+[[q]]
+kind = "value"
+code = "from collections import Counter\nCounter(\"abca\")[\"a\"]"
+answer = "2"
+why = { en = "Counter counts every letter.", de = "Counter zählt jeden Buchstaben." }
+[[q]]
+kind = "value"
+code = "from collections import Counter\nCounter(\"abc\")[\"z\"]"
+answer = "0"
+why = { en = "A Counter returns 0 instead of a KeyError.", de = "Ein Counter liefert 0 statt eines KeyError." }
+[[q]]
+kind = "value"
+code = "import re\nre.findall(r\"\\d+\", \"a1b22\")"
+answer = "['1', '22']"
+why = { en = "\\d+ takes as many digits as possible.", de = "\\d+ nimmt so viele Ziffern wie möglich." }
+[[q]]
+kind = "value"
+code = "import re\nre.search(r\"x\", \"abc\") is None"
+answer = "True"
+why = { en = "Without a match, search returns None.", de = "Ohne Treffer liefert search None." }
+[[q]]
+kind = "prints"
+code = "def g():\n    yield 1\n    yield 2\n\nx = g()\nprint(next(x) + next(x))"
+answer = "3"
+level = 3
+why = { en = "First 1, then 2.", de = "Erst 1, dann 2." }
+[[q]]
+kind = "prints"
+code = "g = (n for n in range(3))\nprint(sum(g), sum(g))"
+answer = "3 0"
+level = 2
+why = { en = "After the first sum, the generator is used up.", de = "Nach der ersten Summe ist der Generator verbraucht." }
+[[q]]
+kind = "prints"
+code = "def g():\n    print(\"A\", end=\"\")\n    yield 1\n\nx = g()\nprint(\"B\")"
+answer = "B"
+level = 3
+why = { en = "Nothing runs before the first next().", de = "Vor dem ersten next() läuft nichts." }
+[[q]]
+kind = "error"
+code = "x = iter([1])\nnext(x)\nnext(x)"
+answer = "StopIteration"
+level = 2
+why = { en = "The iterator is empty.", de = "Der Iterator ist leer." }
+[[q]]
+kind = "text"
+ask = { en = "Which word turns a function into a generator?", de = "Welches Wort macht aus einer Funktion einen Generator?" }
+answer = "yield"
+level = 2
+why = { en = "yield hands out a value and pauses.", de = "yield gibt einen Wert heraus und macht Pause." }
+[[q]]
+kind = "text"
+ask = { en = "Which pattern stands for one digit in a regular expression?", de = "Welches Zeichen steht im regulären Ausdruck für eine Ziffer?" }
+answer = "\\d"
+accept = ["[0-9]"]
+level = 2
+why = { en = "d like digit.", de = "d wie digit, englisch für Ziffer." }
+[[q]]
+kind = "value"
+code = "[a + b for a in \"xy\" for b in \"12\"]"
+answer = "['x1', 'x2', 'y1', 'y2']"
+level = 3
+why = { en = "The second loop runs inside the first one.", de = "Die zweite Schleife läuft in der ersten." }
+[[q]]
+kind = "value"
+code = "{c for c in \"banana\"} == {\"a\", \"b\", \"n\"}"
+answer = "True"
+level = 2
+why = { en = "A set keeps every letter once.", de = "Eine Menge behält jeden Buchstaben einmal." }
+[[q]]
+kind = "value"
+code = "[\"odd\" if n % 2 else \"even\" for n in [1, 2]]"
+answer = "['odd', 'even']"
+level = 3
+why = { en = "The condition in front chooses the value.", de = "Die Bedingung vorne wählt den Wert." }
+[[q]]
+kind = "value"
+code = "list(filter(None, [0, 1, \"\", \"a\"]))"
+answer = "[1, 'a']"
+level = 3
+why = { en = "filter(None, ...) keeps the true values.", de = "filter(None, ...) behält die wahren Werte." }
+[[q]]
+kind = "value"
+code = "list(map(str, [1, 2]))"
+answer = "['1', '2']"
+level = 2
+why = { en = "map calls str for every element.", de = "map ruft str für jedes Element auf." }
+[[q]]
+kind = "value"
+code = "sorted([(1, \"b\"), (0, \"c\")], key=lambda t: t[1])[0]"
+answer = "(1, 'b')"
+level = 3
+why = { en = "Sorted by the letter, b comes first.", de = "Nach dem Buchstaben sortiert kommt b zuerst." }
+[[q]]
+kind = "value"
+code = "max([\"aa\", \"b\"], key=len)"
+answer = "'aa'"
+level = 2
+why = { en = "The longest, not the last in the alphabet.", de = "Das längste, nicht das letzte im Alphabet." }
+[[q]]
+kind = "value"
+code = "sum(n * n for n in range(4))"
+answer = "14"
+level = 2
+why = { en = "0 + 1 + 4 + 9", de = "0 + 1 + 4 + 9" }
+[[q]]
+kind = "value"
+code = "from collections import Counter\nCounter([1, 1, 2]).most_common(1)[0][1]"
+answer = "2"
+level = 3
+why = { en = "The most common value appears twice.", de = "Der häufigste Wert kommt zweimal vor." }
+[[q]]
+kind = "value"
+code = "from itertools import chain\nlist(chain([1], [2, 3]))"
+answer = "[1, 2, 3]"
+level = 2
+why = { en = "chain goes through one list after the other.", de = "chain geht eine Liste nach der anderen durch." }
+[[q]]
+kind = "value"
+code = "import re\nre.sub(r\"\\d\", \"#\", \"a1b2\")"
+answer = "'a#b#'"
+level = 2
+why = { en = "Every digit is replaced.", de = "Jede Ziffer wird ersetzt." }
+[[q]]
+kind = "value"
+code = "import re\nre.split(r\"[,;]\", \"a,b;c\")"
+answer = "['a', 'b', 'c']"
+level = 2
+why = { en = "It cuts at both signs.", de = "Getrennt wird bei beiden Zeichen." }
+[[q]]
+kind = "value"
+code = "import re\nre.findall(r\"\\b\\w\", \"red green\")"
+answer = "['r', 'g']"
+level = 3
+why = { en = "\\b is the start of a word.", de = "\\b ist der Anfang eines Wortes." }
+[[q]]
+kind = "value"
+code = "import re\nbool(re.fullmatch(r\"\\d{3}\", \"1234\"))"
+answer = "False"
+level = 3
+why = { en = "fullmatch wants exactly three digits.", de = "fullmatch will genau drei Ziffern." }
+[[q]]
+kind = "prints"
+code = "from collections import defaultdict\nd = defaultdict(int)\nd[\"a\"] += 1\nprint(d[\"a\"], d[\"b\"])"
+answer = "1 0"
+level = 2
+why = { en = "New keys begin at 0.", de = "Neue Schlüssel beginnen bei 0." }
+[[q]]
+kind = "prints"
+code = "def g():\n    n = 0\n    while True:\n        yield n\n        n += 2\n\nx = g()\nprint(next(x), next(x), next(x))"
+answer = "0 2 4"
+level = 3
+why = { en = "The generator goes on where it stopped.", de = "Der Generator macht weiter, wo er aufgehört hat." }
+[[q]]
+kind = "prints"
+code = "def g():\n    yield from [1, 2]\n    yield 3\n\nprint(list(g()))"
+answer = "[1, 2, 3]"
+level = 3
+why = { en = "yield from passes on every element.", de = "yield from reicht jedes Element weiter." }
+[[q]]
+kind = "prints"
+code = "x = (n for n in [1, 2, 3])\nprint(2 in x, 1 in x)"
+answer = "True False"
+level = 3
+why = { en = "The search uses the values up to 2, so 1 is gone.", de = "Die Suche verbraucht die Werte bis 2, die 1 ist also weg." }
+[[q]]
+kind = "type"
+code = "(n for n in [1])"
+answer = "generator"
+level = 2
+why = { en = "Round brackets make a generator, no tuple.", de = "Runde Klammern machen einen Generator, kein Tupel." }
+[[q]]
+kind = "error"
+code = "[1, 2].map(str)"
+answer = "AttributeError"
+level = 2
+why = { en = "map is a function, not a method of lists.", de = "map ist eine Funktion, keine Methode von Listen." }
+[[q]]
+kind = "text"
+ask = { en = "Which sign in a regular expression means \"one or more\"?", de = "Welches Zeichen in einem regulären Ausdruck heißt \"eins oder mehr\"?" }
+answer = "+"
+why = { en = "* also allows none at all.", de = "* erlaubt auch gar keins." }

@@ -1,0 +1,24 @@
+title = { en = "The stamp card", de = "Die Stempelkarte" }
+optional = true
+
+[task]
+en = """Every tenth coffee is free. Write a class `Card`:
+
+- `Card("Mia")` has a `name` and `stamps`, at first 0
+- `buy(price)` gives the price to pay. It adds a stamp, but with nine stamps the coffee costs 0 and the card starts again at 0
+- `str(card)` gives `Mia: 3/9`
+- a price below 0 raises a `ValueError`, and no stamp is added"""
+de = """Jeder zehnte Kaffee ist gratis. Schreib eine Klasse `Card`:
+
+- `Card("Mia")` hat einen `name` und `stamps`, am Anfang 0
+- `buy(price)` liefert den Preis, der zu zahlen ist, und fügt einen Stempel hinzu. Bei neun Stempeln kostet der Kaffee 0, und die Karte beginnt wieder bei 0
+- `str(card)` ergibt `Mia: 3/9`
+- ein Preis unter 0 löst einen `ValueError` aus, und es kommt kein Stempel dazu"""
+
+[[hints]]
+en = "Check the price before you change anything."
+de = "Prüfe den Preis, bevor du etwas änderst."
+
+[[hints]]
+en = "`stamps` belongs to `self`. Otherwise all guests share one card."
+de = "`stamps` gehört an `self`. Sonst teilen sich alle Gäste eine Karte."

@@ -1,0 +1,26 @@
+title = { en = "The torn message", de = "Die zerrissene Nachricht" }
+map = "town"
+at = "archive"
+person = "Hunter"
+after = ["post", "archive"]
+ask = { en = "I found pieces of an old message. Is it from Glitch?", de = "Ich habe Teile einer alten Nachricht gefunden. Ist sie von Glitch?" }
+
+[task]
+en = """`pieces.txt` contains one piece on every line: a number, a colon and a word, such as `3:home`. The pieces are mixed up, some lines are empty or damaged (no number in front).
+
+Write `message(path)`. It reads the file and returns the words in the order of their numbers, with a space between them. Damaged lines are left out.
+
+**Run your program** to read the message."""
+de = """`pieces.txt` enthält in jeder Zeile ein Stück: eine Zahl, einen Doppelpunkt und ein Wort, zum Beispiel `3:home`. Die Stücke sind durcheinander, manche Zeilen sind leer oder beschädigt (keine Zahl davor).
+
+Schreibe `message(path)`. Sie liest die Datei und liefert die Wörter in der Reihenfolge ihrer Zahlen, mit einem Leerzeichen dazwischen. Beschädigte Zeilen fallen weg.
+
+**Starte dein Programm**, um die Nachricht zu lesen."""
+
+[[hints]]
+en = """`line.partition(":")` gives the part before the colon, the colon and the part after it."""
+de = """`line.partition(":")` liefert den Teil vor dem Doppelpunkt, den Doppelpunkt und den Teil danach."""
+
+[[hints]]
+en = "Collect pairs `(int(number), word)` and sort them."
+de = "Sammle Paare `(int(number), word)` und sortiere sie."

@@ -1,0 +1,34 @@
+title = { en = "Weather log with pandas", de = "Wetterbuch mit pandas" }
+optional = true
+needs = ["pandas"]
+[task]
+en = """The same year once more, this time with pandas:
+
+- `load(path)` returns a DataFrame with the good rows only. `date` holds real dates and `temperature` numbers.
+- `warmest(table)` returns the highest temperature.
+- `monthly_average(table)` returns a dictionary: month number → average.
+- `days_above(table, limit)` returns a number.
+
+The results must be the same as in your version without pandas.
+
+**Extra** (needs matplotlib): `chart(table, path)` saves a line chart of the monthly averages, with a title and labelled axes.
+
+This project is optional, because pandas has to be installed first."""
+de = """Dasselbe Jahr noch einmal, diesmal mit pandas:
+
+- `load(path)` gibt einen DataFrame nur mit den guten Zeilen zurück. `date` enthält echte Datumswerte, `temperature` Zahlen.
+- `warmest(table)` gibt die höchste Temperatur zurück.
+- `monthly_average(table)` gibt ein Dictionary zurück: Monatszahl → Durchschnitt.
+- `days_above(table, limit)` gibt eine Zahl zurück.
+
+Die Ergebnisse müssen dieselben sein wie in deiner Version ohne pandas.
+
+**Extra** (braucht matplotlib): `chart(table, path)` speichert ein Liniendiagramm der Monatsdurchschnitte, mit Titel und beschrifteten Achsen.
+
+Dieses Projekt ist freiwillig, weil pandas erst installiert werden muss."""
+[[hints]]
+en = "`pd.to_datetime(column, errors=\"coerce\")` and `pd.to_numeric(column, errors=\"coerce\")` turn broken cells into missing values. `dropna()` removes them."
+de = "`pd.to_datetime(column, errors=\"coerce\")` und `pd.to_numeric(column, errors=\"coerce\")` machen aus kaputten Zellen fehlende Werte. `dropna()` entfernt sie."
+[[hints]]
+en = "`table[\"date\"].dt.month` is the month of every row, and you can group by it."
+de = "`table[\"date\"].dt.month` ist der Monat jeder Zeile, und danach kannst du gruppieren."

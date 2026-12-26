@@ -1,0 +1,202 @@
+[[q]]
+kind = "value"
+code = "import re\nre.findall(r\"[a-z]+\", \"ab1cd\")"
+answer = "['ab', 'cd']"
+why = { en = "The digit ends the first word.", de = "Die Ziffer beendet das erste Wort." }
+[[q]]
+kind = "value"
+code = "import re\nre.findall(r\"a|ab\", \"ab\")"
+answer = "['a']"
+why = { en = "The first alternative that fits wins. The b is left over.", de = "Die erste passende Alternative gewinnt. Das b bleibt übrig." }
+[[q]]
+kind = "value"
+code = "import re\nre.findall(r\"\\d\\.\\d\", \"1.5 2x5\")"
+answer = "['1.5']"
+why = { en = "\\. means a real dot.", de = "\\. bedeutet einen echten Punkt." }
+[[q]]
+kind = "value"
+code = "import re\nlen(re.findall(r\"\\d.\\d\", \"1.5 2x5\"))"
+answer = "2"
+level = 2
+why = { en = "Without the backslash, the dot fits every character.", de = "Ohne Backslash passt der Punkt auf jedes Zeichen." }
+[[q]]
+kind = "value"
+code = "import re\nre.match(r\"\\d+\", \"a12\") is None"
+answer = "True"
+level = 2
+why = { en = "match only looks at the start. search would find 12.", de = "match schaut nur an den Anfang. search würde die 12 finden." }
+[[q]]
+kind = "value"
+code = "import re\nre.search(r\"\\d+\", \"ab12\").start()"
+answer = "2"
+level = 2
+why = { en = "The match begins at index 2.", de = "Der Treffer beginnt bei Index 2." }
+[[q]]
+kind = "value"
+code = "import re\nre.search(r\"(?P<n>\\d+)|(?P<w>[a-z]+)\", \"x1\").lastgroup"
+answer = "'w'"
+accept = ["w"]
+why = { en = "At position 0 there is a letter, so the group w fits.", de = "An Position 0 steht ein Buchstabe, also passt die Gruppe w." }
+[[q]]
+kind = "value"
+code = "import re\nre.findall(r\"\\w+\", \"x_1 + y\")"
+answer = "['x_1', 'y']"
+why = { en = "\\w fits letters, digits and the underscore.", de = "\\w passt auf Buchstaben, Ziffern und den Unterstrich." }
+[[q]]
+kind = "value"
+code = "import re\nre.findall(r\"[+*]\", \"2+3*4\")"
+answer = "['+', '*']"
+why = { en = "Inside square brackets, + and * are ordinary.", de = "In eckigen Klammern sind + und * gewöhnlich." }
+[[q]]
+kind = "prints"
+code = "from enum import Enum\n\nclass Kind(Enum):\n    NAME = \"n\"\n\nprint(Kind.NAME.value)"
+answer = "n"
+level = 2
+why = { en = "name is NAME, value is n.", de = "name ist NAME, value ist n." }
+[[q]]
+kind = "error"
+code = "import re\nre.compile(r\"(\")"
+answer = "PatternError"
+accept = ["re.error", "error", "re.PatternError"]
+why = { en = "The bracket opens a group that is never closed.", de = "Die Klammer öffnet eine Gruppe, die nie geschlossen wird." }
+[[q]]
+kind = "text"
+ask = { en = "How many tokens does `12 + 3` have, if spaces do not count?", de = "Wie viele Tokens hat `12 + 3`, wenn Leerzeichen nicht zählen?" }
+answer = "3"
+level = 2
+why = { en = "12, + and 3", de = "12, + und 3" }
+[[q]]
+kind = "text"
+ask = { en = "Which part cuts text into tokens: lexer or parser?", de = "Welcher Teil zerlegt Text in Tokens: Lexer oder Parser?" }
+answer = "lexer"
+accept = ["the lexer", "der lexer"]
+level = 3
+why = { en = "The parser then finds the structure.", de = "Der Parser findet danach den Aufbau." }
+[[q]]
+kind = "text"
+ask = { en = "Does a lexer report an error for `2 + + )`? (yes/no)", de = "Meldet ein Lexer bei `2 + + )` einen Fehler? (ja/nein)" }
+answer = "no"
+accept = ["nein", "n"]
+level = 3
+why = { en = "All tokens are valid. The order is the parser's job.", de = "Alle Tokens sind gültig. Die Reihenfolge prüft der Parser." }
+[[q]]
+kind = "value"
+code = "import re\nre.findall(r\"\\d+|\\w+\", \"x1 22\")"
+answer = "['x1', '22']"
+level = 3
+why = { en = "x1 begins with a letter, so \\w+ takes all of it.", de = "x1 beginnt mit einem Buchstaben, also nimmt \\w+ alles." }
+[[q]]
+kind = "value"
+code = "import re\nre.match(r\"[a-z]+\", \"abc123\").group()"
+answer = "'abc'"
+why = { en = "The match stops at the first digit.", de = "Der Treffer endet an der ersten Ziffer." }
+[[q]]
+kind = "value"
+code = "import re\nre.match(r\"\\s*\", \"   x\").end()"
+answer = "3"
+level = 2
+why = { en = "Three spaces are skipped.", de = "Drei Leerzeichen werden übersprungen." }
+[[q]]
+kind = "value"
+code = "import re\nre.findall(r\"\\*\\*|\\*\", \"2**3*4\")"
+answer = "['**', '*']"
+level = 3
+why = { en = "The longer sign must come first in the pattern.", de = "Das längere Zeichen muss im Muster zuerst stehen." }
+[[q]]
+kind = "value"
+code = "import re\nre.findall(r\"\\*|\\*\\*\", \"2**3\")"
+answer = "['*', '*']"
+level = 3
+why = { en = "The short sign comes first, so ** is cut in two.", de = "Das kurze Zeichen steht zuerst, also zerfällt ** in zwei Teile." }
+[[q]]
+kind = "value"
+code = "import re\nre.findall(r'\"[^\"]*\"', 'a \"b\" \"c d\"')"
+answer = "['\"b\"', '\"c d\"']"
+level = 3
+why = { en = "[^\"] is every character except the quote.", de = "[^\"] ist jedes Zeichen außer dem Anführungszeichen." }
+[[q]]
+kind = "value"
+code = "\"x = 1\".split(\" \")"
+answer = "['x', '=', '1']"
+why = { en = "Good enough here, but \"x=1\" would stay one piece.", de = "Hier reicht das, aber \"x=1\" bliebe ein Stück." }
+[[q]]
+kind = "value"
+code = "import re\nre.findall(r\"\\w+\", \"a-b_c\")"
+answer = "['a', 'b_c']"
+level = 2
+why = { en = "The underscore belongs to \\w, the minus does not.", de = "Der Unterstrich gehört zu \\w, das Minus nicht." }
+[[q]]
+kind = "value"
+code = "import re\nre.findall(r\"\\d*\", \"1a\")"
+answer = "['1', '', '']"
+level = 3
+why = { en = "* also fits nothing at all, before the a and at the end.", de = "* passt auch auf gar nichts, vor dem a und am Ende." }
+[[q]]
+kind = "value"
+code = "\"line 1\\nline 2\"[:7].count(\"\\n\")"
+answer = "1"
+level = 3
+why = { en = "The 7th character is the line break.", de = "Das 7. Zeichen ist der Zeilenumbruch." }
+[[q]]
+kind = "prints"
+code = "text = \"ab+c\"\nplace = text.index(\"+\")\nprint(text[:place], text[place + 1:])"
+answer = "ab c"
+level = 2
+why = { en = "In front of the plus, and behind it.", de = "Vor dem Plus und dahinter." }
+[[q]]
+kind = "prints"
+code = "text = \"12+3\"\ni = 0\nwhile text[i].isdigit():\n    i += 1\nprint(text[:i])"
+answer = "12"
+level = 2
+why = { en = "The loop stops at the plus.", de = "Die Schleife hält am Plus an." }
+[[q]]
+kind = "prints"
+code = "line = 1\nfor c in \"a\\nb\\nc\":\n    if c == \"\\n\":\n        line += 1\nprint(line)"
+answer = "3"
+level = 2
+why = { en = "Two line breaks, so three lines.", de = "Zwei Zeilenumbrüche, also drei Zeilen." }
+[[q]]
+kind = "prints"
+code = "KEYWORDS = {\"if\", \"else\"}\nword = \"iffy\"\nprint(\"keyword\" if word in KEYWORDS else \"name\")"
+answer = "name"
+level = 2
+why = { en = "The whole word counts, not its beginning.", de = "Es zählt das ganze Wort, nicht sein Anfang." }
+[[q]]
+kind = "prints"
+code = "from typing import NamedTuple\n\nclass Token(NamedTuple):\n    kind: str\n    text: str\n\nt = Token(\"NUM\", \"5\")\nprint(t.text, t[0])"
+answer = "5 NUM"
+level = 3
+why = { en = "A NamedTuple has names and places.", de = "Ein NamedTuple hat Namen und Plätze." }
+[[q]]
+kind = "prints"
+code = "import re\nfor m in re.finditer(r\"\\d\", \"a1b2\"):\n    print(m.start(), end=\" \")"
+answer = "1 3"
+level = 3
+why = { en = "The digits stand at the places 1 and 3.", de = "Die Ziffern stehen auf den Plätzen 1 und 3." }
+[[q]]
+kind = "error"
+code = "import re\nre.match(r\"\\d\", \"a\").group()"
+answer = "AttributeError"
+level = 2
+why = { en = "Without a match, the result is None.", de = "Ohne Treffer ist das Ergebnis None." }
+[[q]]
+kind = "error"
+code = "\"12+\".index(\"*\")"
+answer = "ValueError"
+why = { en = "There is no star in the text.", de = "Im Text gibt es keinen Stern." }
+[[q]]
+kind = "text"
+ask = { en = "Into how many tokens does a lexer cut `total+=10`?", de = "In wie viele Tokens zerlegt ein Lexer `total+=10`?" }
+answer = "3"
+why = { en = "total, += and 10", de = "total, += und 10" }
+[[q]]
+kind = "text"
+ask = { en = "What do lexers usually do with spaces: keep or skip?", de = "Was machen Lexer meistens mit Leerzeichen: behalten oder überspringen?" }
+answer = "skip"
+accept = ["überspringen"]
+why = { en = "They only separate the tokens.", de = "Sie trennen nur die Tokens." }
+[[q]]
+kind = "text"
+ask = { en = "Which kind of token is `while`: keyword or name?", de = "Welche Art von Token ist `while`: keyword oder name?" }
+answer = "keyword"
+why = { en = "It has a fixed meaning in Python.", de = "Es hat in Python eine feste Bedeutung." }

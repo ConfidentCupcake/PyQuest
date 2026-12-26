@@ -1,0 +1,44 @@
+title = { en = "wordcount", de = "wordcount" }
+files = ["pyproject.toml", "wordcount.py"]
+[task]
+en = """Build a command for the terminal: `wordcount notes.txt --top 10`
+
+**wordcount.py**
+
+- `count_words(text)` returns a `Counter`. Capital and small letters count as the same, and punctuation is not part of a word.
+- `main(argv=None)` reads the arguments with `argparse`: the file, and `--top` (default 10).
+- Each line of the output is `count word`, the most frequent first, equal ones in alphabetical order.
+- If the file is missing: a message on `stderr`, and exit code 1.
+
+**pyproject.toml** (**F2** switches): name `wordcount`, a version, `requires-python`, and under `[project.scripts]` the command `wordcount`.
+
+Then in a terminal, in the project folder: `python -m pip install .`, and make a git repository with at least two commits.
+
+**Extra:** the option `--min-length N` ignores shorter words.
+
+**Bonus:** let your own MyCodeEditor open a file that is given on the command line."""
+de = """Bau einen Befehl fürs Terminal: `wordcount notes.txt --top 10`
+
+**wordcount.py**
+
+- `count_words(text)` gibt einen `Counter` zurück. Groß- und Kleinschreibung zählt gleich, Satzzeichen gehören nicht zum Wort.
+- `main(argv=None)` liest die Argumente mit `argparse`: die Datei und `--top` (Standard 10).
+- Jede Zeile der Ausgabe ist `anzahl wort`, das häufigste zuerst, bei Gleichstand alphabetisch.
+- Fehlt die Datei: eine Meldung auf `stderr` und Exit-Code 1.
+
+**pyproject.toml** (**F2** wechselt): Name `wordcount`, eine Version, `requires-python` und unter `[project.scripts]` der Befehl `wordcount`.
+
+Dann im Terminal, im Projektordner: `python -m pip install .`, und leg ein Git-Repository mit mindestens zwei Commits an.
+
+**Extra:** Die Option `--min-length N` übergeht kürzere Wörter.
+
+**Bonus:** Bring deinem eigenen MyCodeEditor bei, eine Datei zu öffnen, die auf der Kommandozeile steht."""
+[[hints]]
+en = "`re.findall(r\"\\w+\", text.lower())` finds all words, umlauts included."
+de = "`re.findall(r\"\\w+\", text.lower())` findet alle Wörter, auch mit Umlauten."
+[[hints]]
+en = "Two sort rules in one key: `sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))`."
+de = "Zwei Sortierregeln in einem key: `sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))`."
+[[hints]]
+en = "Let `main()` return the exit code, and end the file with `sys.exit(main())` under the `__main__` check."
+de = "Lass `main()` den Exit-Code zurückgeben und beende die Datei mit `sys.exit(main())` unter der `__main__`-Abfrage."

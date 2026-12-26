@@ -1,0 +1,157 @@
+[[trace]]
+code = "y, speed = 0, 0\ngravity = 10\nfor frame in range(2):\n    speed += gravity\n    y += speed\nlanded = y >= 30\nprint(y, landed)"
+rules = [
+  { en = "Gravity changes the speed, and the speed changes the place.", de = "Die Schwerkraft ändert die Geschwindigkeit, und die Geschwindigkeit ändert den Ort." },
+]
+[[lines]]
+code = "score = 0\nlives = 2\nfor caught in [True, False, True, False, True]:\n    if caught:\n        score += 1\n    else:\n        lives -= 1\n    if lives == 0:\n        break\nprint(\"Score:\", score)"
+output = "Score: 2"
+rules = [
+  { en = "The check for game over runs after every crate.", de = "Die Prüfung auf Game over läuft nach jeder Kiste." },
+]
+[[bug]]
+title = { en = "The boat that escapes", de = "Das Boot, das entkommt" }
+task = { en = "The boat should bounce back from the right edge at 100 and end at `80`. Instead it sails away: the program prints `120`.", de = "Das Boot soll am rechten Rand bei 100 umkehren und bei `80` enden. Stattdessen fährt es davon: Das Programm gibt `120` aus." }
+hint = { en = "Which direction must the speed have after the edge?", de = "Welche Richtung muss die Geschwindigkeit nach dem Rand haben?" }
+code = "x = 60\nspeed = 10\nfor frame in range(6):\n    x += speed\n    if x >= 100:\n        speed = abs(speed)\nprint(x)\n"
+fixed = "x = 60\nspeed = 10\nfor frame in range(6):\n    x += speed\n    if x >= 100:\n        speed = -abs(speed)\nprint(x)\n"
+expect = "80"
+
+# --- Error Trainer ---
+[[errors]]
+code = "speed = 100\nx = 0\nx += speed * dt\nprint(x)"
+at = 2
+fixes = [
+  "x, dt = 0, 0.5",
+  "x = dt = \"0\"",
+  "x = dt",
+]
+output = "50.0"
+why = { en = "`dt` must be known before the first movement. In a game, the clock gives it.", de = "`dt` muss vor der ersten Bewegung bekannt sein. Im Spiel liefert es die Uhr." }
+[[errors]]
+code = "player = {\"lives\": 3}\nplayer.lives -= 1\nprint(player[\"lives\"])"
+fixes = [
+  "player[\"lives\"] -= 1",
+  "player.lives = 2",
+  "player[lives] -= 1",
+]
+output = "2"
+why = { en = "The values of a dictionary are reached with brackets, not with a dot.", de = "Die Werte eines Dictionarys erreicht man mit Klammern, nicht mit einem Punkt." }
+[[errors]]
+code = "position = (10, 20)\nposition[0] += 5\nprint(position)"
+fixes = [
+  "position = (position[0] + 5, position[1])",
+  "position += 5",
+  "position[0] = 15",
+]
+output = "(15, 20)"
+why = { en = "A tuple cannot be changed. For moving things, a `Vector2` or a new tuple is better.", de = "Ein Tupel lässt sich nicht ändern. Für Bewegliches ist ein `Vector2` oder ein neues Tupel besser." }
+
+# --- lab ---
+[[lab]]
+kind = "lab"
+task = { en = "The boat should sail with the same speed on every computer. The lines know `x`, `speed` (pixels per second) and `dt` (seconds). Repair the step.", de = "Das Boot soll auf jedem Computer gleich schnell fahren. Bekannt sind `x`, `speed` (Pixel pro Sekunde) und `dt` (Sekunden). Repariere den Schritt." }
+starter = "# one picture\nx = x + speed\n"
+solution = "# one picture\nx = x + speed * dt\n"
+items = [
+  { x = 0, speed = 100, dt = 0.5 },
+  { x = 50, speed = 100, dt = 0.25 },
+  { x = 75, speed = 100, dt = 0.5 },
+]
+result = "x"
+wanted = [50.0, 75.0, 125.0]
+spots = [
+  { boat = [0, 40, 24, 14] },
+  { boat = [50, 40, 24, 14] },
+  { boat = [75, 40, 24, 14] },
+  { boat = [125, 40, 24, 14] },
+]
+rules = [
+  { en = "Your lines run once for every picture. The values above the pool are given.", de = "Deine Zeilen laufen einmal für jedes Bild. Die Werte über dem Becken sind gegeben." },
+  { en = "Change only what is needed.", de = "Ändere nur, was nötig ist." },
+]
+
+[[lab]]
+kind = "lab"
+task = { en = "The boat (24 wide) should bounce back at the edges: left at 0, right at 194. Set the new `speed`. A boat that already turns back must not turn again.", de = "Das Boot (24 breit) soll an den Rändern umkehren: links bei 0, rechts bei 194. Setz das neue `speed`. Ein Boot, das schon umkehrt, darf nicht noch einmal wenden." }
+starter = "if x < 0 or x + 24 > 194:\n    speed = -speed\n"
+solution = "if x < 0:\n    speed = abs(speed)\nif x + 24 > 194:\n    speed = -abs(speed)\n"
+items = [
+  { x = 80, speed = 60 },
+  { x = 175, speed = 60 },
+  { x = 172, speed = -60 },
+  { x = -3, speed = -60 },
+]
+result = "speed"
+wanted = [60, -60, -60, 60]
+spots = [
+  { boat = [80, 40, 24, 14] },
+  { boat = [170, 40, 24, 14] },
+  { boat = [168, 40, 24, 14] },
+  { boat = [0, 40, 24, 14] },
+  { boat = [20, 40, 24, 14] },
+]
+
+[[lab]]
+kind = "lab"
+task = { en = "Does the boat touch the crate? Both are given as left edge and width. Set `hit` to True only if they really overlap.", de = "Berührt das Boot die Kiste? Beide sind als linker Rand und Breite gegeben. Setz `hit` nur auf True, wenn sie sich wirklich überschneiden." }
+starter = "hit = boat == crate\n"
+solution = "hit = boat < crate + crate_w and crate < boat + boat_w\n"
+items = [
+  { boat = 10, boat_w = 24, crate = 100, crate_w = 16 },
+  { boat = 80, boat_w = 24, crate = 100, crate_w = 16 },
+  { boat = 102, boat_w = 24, crate = 100, crate_w = 16 },
+  { boat = 130, boat_w = 24, crate = 100, crate_w = 16 },
+]
+result = "hit"
+wanted = [false, true, true, false]
+spots = [
+  { boat = [10, 40, 24, 14], crates = [
+  [100, 38, 16, 16],
+] },
+  { boat = [80, 40, 24, 14], crates = [
+  [100, 38, 16, 16],
+] },
+  { boat = [102, 40, 24, 14], crates = [
+  [100, 38, 16, 16],
+] },
+  { boat = [130, 40, 24, 14], crates = [
+  [100, 38, 16, 16],
+] },
+  { boat = [130, 40, 24, 14], crates = [
+  [100, 38, 16, 16],
+] },
+]
+
+# --- trace ---
+[[trace]]
+code = "x, target = 0, 10\nframes = 0\nwhile x < target:\n    x += 4\n    frames += 1\nx = min(x, target)\nprint(frames, x)"
+
+[[trace]]
+code = "state = \"menu\"\nmoves = {\"menu\": \"play\", \"play\": \"over\", \"over\": \"menu\"}\nstate = moves[state]\nstate = moves[state]\nended = state == \"over\"\nprint(state, ended)"
+
+# --- lines ---
+[[lines]]
+code = "def overlap(a, b):\n    left, width = a\n    other, size = b\n    return left < other + size and other < left + width\nprint(overlap((0, 10), (5, 10)))\nprint(overlap((0, 10), (10, 5)))"
+output = "True\nFalse"
+
+[[lines]]
+code = "x, speed = 0, 60\nfor dt in [0.5, 0.25, 0.25]:\n    x += speed * dt\n    if x > 50:\n        speed = -speed\nprint(x, speed)"
+output = "60.0 -60"
+
+# --- bug ---
+[[bug]]
+title = { en = "The boat outside the picture", de = "Das Boot außerhalb des Bildes" }
+task = { en = "The boat may be at most at 100. The program should print `100`.", de = "Das Boot darf höchstens bei 100 sein. Das Programm soll `100` ausgeben." }
+hint = { en = "Which of `min` and `max` keeps a number small?", de = "Was hält eine Zahl klein, `min` oder `max`?" }
+code = "x = 90\nx += 25\nx = max(x, 100)\nprint(x)\n"
+fixed = "x = 90\nx += 25\nx = min(x, 100)\nprint(x)\n"
+expect = "100"
+
+[[bug]]
+title = { en = "The list that shrinks while you walk", de = "Die Liste, die beim Gehen schrumpft" }
+task = { en = "All crates with 0 should disappear. The program should print `[3, 5]`.", de = "Alle Kisten mit 0 sollen verschwinden. Das Programm soll `[3, 5]` ausgeben." }
+hint = { en = "What happens when a list loses items during its loop?", de = "Was passiert, wenn eine Liste in ihrer Schleife Elemente verliert?" }
+code = "crates = [3, 0, 0, 5]\nfor crate in crates:\n    if crate == 0:\n        crates.remove(crate)\nprint(crates)\n"
+fixed = "crates = [3, 0, 0, 5]\ncrates = [crate for crate in crates if crate != 0]\nprint(crates)\n"
+expect = "[3, 5]"

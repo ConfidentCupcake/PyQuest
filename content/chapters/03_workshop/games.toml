@@ -1,0 +1,169 @@
+[[machine]]
+kind = "belt"
+task = { en = "Every part has a `weight` in kg. Parts **over 10 kg** go into bin `\"A\"`, all others into `\"B\"`. Set the variable `bin`.", de = "Jedes Teil hat ein `weight` in kg. Teile **über 10 kg** kommen in Behälter `\"A\"`, alle anderen in `\"B\"`. Setze die Variable `bin`." }
+starter = "# weight is already set\nif weight > 0:\n    bin = \"A\"\n"
+solution = "if weight > 10:\n    bin = \"A\"\nelse:\n    bin = \"B\"\n"
+result = "bin"
+bins = ["A", "B"]
+items = [{ weight = 12 }, { weight = 3 }, { weight = 10 }, { weight = 11 }, { weight = 7 }, { weight = 25 }]
+wanted = ["A", "B", "B", "A", "B", "A"]
+rules = [
+  { en = "The variables of each part are already set. You decide its `bin`.", de = "Die Variablen jedes Teils sind schon gesetzt. Du bestimmst sein `bin`." },
+  { en = "Border cases count: is a part of exactly 10 kg \"over 10 kg\"?", de = "Grenzfälle zählen: Ist ein Teil mit genau 10 kg \"über 10 kg\"?" },
+  { en = "One wrong decision stops the machine. You can try as often as you like.", de = "Eine falsche Entscheidung stoppt die Maschine. Du darfst beliebig oft probieren." },
+]
+[[machine]]
+kind = "belt"
+task = { en = "Now parts have a `weight` and a `colour`. **Red** parts over 10 kg go into `\"A\"`, other **red** parts into `\"B\"`, everything else into `\"C\"`.", de = "Jetzt haben Teile ein `weight` und eine `colour`. **Rote** Teile (`\"red\"`) über 10 kg kommen in `\"A\"`, andere **rote** in `\"B\"`, alles andere in `\"C\"`." }
+starter = "# weight and colour are already set\nbin = \"C\"\n"
+solution = "if colour == \"red\" and weight > 10:\n    bin = \"A\"\nelif colour == \"red\":\n    bin = \"B\"\nelse:\n    bin = \"C\"\n"
+result = "bin"
+bins = ["A", "B", "C"]
+items = [{ weight = 12, colour = "red" }, { weight = 12, colour = "blue" }, { weight = 10, colour = "red" }, { weight = 2, colour = "grey" }, { weight = 11, colour = "red" }, { weight = 1, colour = "red" }, { weight = 30, colour = "grey" }]
+wanted = ["A", "C", "B", "C", "A", "B", "C"]
+[[machine]]
+kind = "belt"
+task = { en = "Quality control: a part is `\"ok\"` if its weight is from 5 to 20 kg (both included) **and** it is not `broken`. Broken parts go to `\"fix\"`, all others to `\"out\"`.", de = "Qualitätskontrolle: Ein Teil ist `\"ok\"`, wenn es 5 bis 20 kg wiegt (beide Werte zählen mit) **und** nicht kaputt ist (`broken`). Kaputte Teile kommen zu `\"fix\"`, alle anderen zu `\"out\"`." }
+starter = "# weight and broken (True or False) are already set\n"
+solution = "if broken:\n    bin = \"fix\"\nelif 5 <= weight <= 20:\n    bin = \"ok\"\nelse:\n    bin = \"out\"\n"
+result = "bin"
+bins = ["ok", "fix", "out"]
+items = [{ weight = 5, broken = false }, { weight = 20, broken = false }, { weight = 21, broken = false }, { weight = 12, broken = true }, { weight = 4, broken = false }, { weight = 40, broken = true }, { weight = 13, broken = false }]
+wanted = ["ok", "ok", "out", "fix", "out", "fix", "ok"]
+
+[[lines]]
+code = "age = 9\nif age < 6:\n    price = 0\nelif age < 18:\n    price = 4\nelse:\n    price = 8\nprint(\"Ticket:\", price)"
+output = "Ticket: 4"
+rules = [
+  { en = "`else` and `elif` need an `if` above them, at the same indentation.", de = "`else` und `elif` brauchen ein `if` darüber, gleich weit eingerückt." },
+  { en = "The line after a colon is indented one step more.", de = "Die Zeile nach einem Doppelpunkt ist einen Schritt weiter eingerückt." },
+  { en = "Different solutions count, as long as the output fits.", de = "Verschiedene Lösungen gelten, solange die Ausgabe passt." },
+]
+[[lines]]
+code = "number = 7\nif number % 2 == 0:\n    word = \"even\"\nelse:\n    word = \"odd\"\nprint(number, \"is\", word)"
+output = "7 is odd"
+
+[[trace]]
+code = "x = 12\ny = 0\nif x > 10:\n    y = x - 10\nelse:\n    y = x\nif y == 2:\n    x = 100\nprint(x + y)"
+rules = [
+  { en = "A branch that is not taken never runs.", de = "Ein Zweig, der nicht dran ist, läuft nie." },
+  { en = "Variables keep their value until a line changes them.", de = "Variablen behalten ihren Wert, bis eine Zeile ihn ändert." },
+]
+[[trace]]
+code = "hour = 14\nopen = 9 <= hour < 18\nprice = 5\nif open and hour >= 12:\n    price += 2\nif not open:\n    price = 0\nprint(price)"
+
+[[bug]]
+title = { en = "Everybody gets in", de = "Alle kommen hinein" }
+task = { en = "The cinema lets in people with the ticket `\"A\"` or `\"B\"`. For ticket `\"C\"` the program should print `Stop`, but it prints `Welcome`.", de = "Das Kino lässt Leute mit der Karte `\"A\"` oder `\"B\"` hinein. Bei Karte `\"C\"` soll das Programm `Stop` ausgeben, es sagt aber `Welcome`." }
+hint = { en = "What does the text `\"B\"` alone count as?", de = "Als was gilt der Text `\"B\"` für sich allein?" }
+code = "ticket = \"C\"\nif ticket == \"A\" or \"B\":\n    print(\"Welcome\")\nelse:\n    print(\"Stop\")\n"
+fixed = "ticket = \"C\"\nif ticket == \"A\" or ticket == \"B\":\n    print(\"Welcome\")\nelse:\n    print(\"Stop\")\n"
+expect = "Stop"
+
+# --- Error Trainer ---
+[[errors]]
+code = "age = 12\nif age > 10\n    print(\"big\")"
+fixes = [
+  "if age > 10:",
+  "if age > 10;",
+  "if (age > 10)",
+]
+output = "big"
+why = { en = "After the condition there must be a colon.", de = "Nach der Bedingung muss ein Doppelpunkt stehen." }
+[[errors]]
+code = "points = 5\nif points = 5:\n    print(\"won\")"
+fixes = [
+  "if points == 5:",
+  "if points = \"5\":",
+  "if (points = 5):",
+]
+output = "won"
+why = { en = "A single `=` stores a value. Comparing needs `==`.", de = "Ein einzelnes `=` speichert einen Wert. Zum Vergleichen braucht man `==`." }
+[[errors]]
+code = "size = 3\nif size > 2:\nprint(\"yes\")"
+fixes = [
+  "    print(\"yes\")",
+  ":print(\"yes\")",
+  "if print(\"yes\")",
+]
+output = "yes"
+why = { en = "The block after `if` must be indented by 4 spaces.", de = "Der Block nach `if` muss um 4 Leerzeichen eingerückt sein." }
+[[errors]]
+code = "age = \"12\"\nif age >= 10:\n    print(\"ok\")"
+fixes = [
+  "if int(age) >= 10:",
+  "if str(age) >= 10:",
+  "if age == 10:",
+]
+output = "ok"
+why = { en = "A text and a number cannot be compared with `>=`.", de = "Text und Zahl lassen sich nicht mit `>=` vergleichen." }
+
+# --- lamp ---
+[[lamp]]
+conditions = [
+  "rain and not umbrella",
+  "ticket and (adult or parent)",
+  "(red or blue) and key",
+  "not day and (moon or torch)",
+]
+rules = [
+  { en = "`and` needs both sides, `or` needs only one.", de = "`and` braucht beide Seiten, `or` nur eine." },
+  { en = "`not` turns True into False and False into True.", de = "`not` macht aus True False und umgekehrt." },
+  { en = "Put as few switches as possible on True.", de = "Stell so wenige Schalter wie möglich auf True." },
+]
+
+[[lamp]]
+conditions = [
+  "power and switch and not broken",
+  "(gate or bridge) and (key or code)",
+  "sun or not clouds",
+  "not (locked or broken)",
+]
+
+[[lamp]]
+conditions = [
+  "power and left != right",
+  "power and left == right",
+  "not (hungry and tired) and ready",
+  "coat and (snow or not warm)",
+]
+
+# --- memory ---
+[[memory]]
+pairs = [
+  ["4 < 7", "True"],
+  ["not True", "False"],
+  ["7 % 3", "1"],
+  ["\"no\" or \"yes\"", "'no'"],
+  ["\"\" or \"empty\"", "'empty'"],
+  ["3 and 9", "9"],
+  ["\"a\" if 2 > 5 else \"b\"", "'b'"],
+  ["bool(0) + 2", "2"],
+  ["max(4, 6)", "6"],
+]
+
+# --- trace ---
+[[trace]]
+code = "a = 5\nb = 8\nif a > b:\n    a = 0\nif b > a and not a == 0:\n    b = b - a\nprint(a * b)"
+
+# --- lines ---
+[[lines]]
+code = "points = 85\ngrade = \"C\"\nif points >= 90:\n    grade = \"A\"\nelif points >= 80:\n    grade = \"B\"\nprint(\"Grade\", grade)"
+output = "Grade B"
+
+# --- bug ---
+[[bug]]
+title = { en = "The wrong order", de = "Die falsche Reihenfolge" }
+task = { en = "120 points are a gold medal. The program should print `gold`.", de = "120 Punkte sind eine Goldmedaille. Das Programm soll `gold` ausgeben." }
+hint = { en = "Which branch is taken first?", de = "Welcher Zweig kommt zuerst dran?" }
+code = "points = 120\nif points >= 50:\n    print(\"silver\")\nelif points >= 100:\n    print(\"gold\")\n"
+fixed = "points = 120\nif points >= 100:\n    print(\"gold\")\nelif points >= 50:\n    print(\"silver\")\n"
+expect = "gold"
+
+[[bug]]
+title = { en = "Not in the list of signs", de = "Klein oder groß" }
+task = { en = "The answer counts as yes, however it is written. The program should print `Let's go!`.", de = "Die Antwort gilt als Ja, egal wie sie geschrieben ist. Das Programm soll `Let's go!` ausgeben." }
+hint = { en = "Is `YES` the same as `yes`?", de = "Ist `YES` dasselbe wie `yes`?" }
+code = "answer = \"YES\"\nif answer == \"yes\":\n    print(\"Let's go!\")\nelse:\n    print(\"Then not.\")\n"
+fixed = "answer = \"YES\"\nif answer.lower() == \"yes\":\n    print(\"Let's go!\")\nelse:\n    print(\"Then not.\")\n"
+expect = "Let's go!"

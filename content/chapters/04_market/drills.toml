@@ -1,0 +1,207 @@
+[[q]]
+kind = "value"
+code = "[4, 5, 6][0]"
+answer = "4"
+why = { en = "Counting starts at 0.", de = "Gezählt wird ab 0." }
+[[q]]
+kind = "value"
+code = "[4, 5, 6][-1]"
+answer = "6"
+level = 2
+why = { en = "-1 is the last element.", de = "-1 ist das letzte Element." }
+[[q]]
+kind = "value"
+code = "\"python\"[1:4]"
+answer = "'yth'"
+accept = ["yth"]
+why = { en = "Index 1, 2 and 3. The stop is not included.", de = "Index 1, 2 und 3. Der Stopp ist nicht dabei." }
+[[q]]
+kind = "value"
+code = "\"abcd\"[::-1]"
+answer = "'dcba'"
+accept = ["dcba"]
+why = { en = "The step -1 goes backwards.", de = "Die Schrittweite -1 geht rückwärts." }
+[[q]]
+kind = "value"
+code = "[1, 2, 3, 4][:2]"
+answer = "[1, 2]"
+level = 2
+why = { en = "Everything before index 2.", de = "Alles vor Index 2." }
+[[q]]
+kind = "value"
+code = "len([7, 7, 7])"
+answer = "3"
+why = { en = "len counts elements, not different values.", de = "len zählt Elemente, nicht verschiedene Werte." }
+[[q]]
+kind = "value"
+code = "\"a,b,c\".split(\",\")"
+answer = "['a', 'b', 'c']"
+why = { en = "split cuts at every comma.", de = "split schneidet an jedem Komma." }
+[[q]]
+kind = "value"
+code = "\"+\".join([\"1\", \"2\"])"
+answer = "'1+2'"
+accept = ["1+2"]
+why = { en = "join puts the text between the elements.", de = "join setzt den Text zwischen die Elemente." }
+[[q]]
+kind = "value"
+code = "\"at\" in \"cat\""
+answer = "True"
+why = { en = "in also finds parts of a text.", de = "in findet auch Teile eines Textes." }
+[[q]]
+kind = "prints"
+code = "a = [1, 2]\na.append(3)\na.insert(0, 9)\nprint(a)"
+answer = "[9, 1, 2, 3]"
+level = 3
+why = { en = "insert(0, ...) puts it at the front.", de = "insert(0, ...) setzt es nach vorn." }
+[[q]]
+kind = "prints"
+code = "a = [5, 6, 7]\nx = a.pop()\nprint(x, len(a))"
+answer = "7 2"
+level = 3
+why = { en = "pop removes the last element and returns it.", de = "pop entfernt das letzte Element und gibt es zurück." }
+[[q]]
+kind = "prints"
+code = "name = \"ann\"\nname.upper()\nprint(name)"
+answer = "ann"
+level = 2
+why = { en = "upper() returns a new text. The old one stays as it is.", de = "upper() liefert einen neuen Text. Der alte bleibt, wie er ist." }
+[[q]]
+kind = "error"
+code = "a = [1, 2, 3]\nprint(a[3])"
+answer = "IndexError"
+level = 2
+why = { en = "The last index of 3 elements is 2.", de = "Der letzte Index von 3 Elementen ist 2." }
+[[q]]
+kind = "error"
+code = "word = \"cat\"\nword[0] = \"b\""
+answer = "TypeError"
+level = 2
+why = { en = "Strings cannot be changed in place.", de = "Strings kann man nicht verändern." }
+[[q]]
+kind = "text"
+ask = { en = "What is the largest number that `randint(1, 6)` can give?", de = "Was ist die größte Zahl, die `randint(1, 6)` liefern kann?" }
+answer = "6"
+level = 2
+why = { en = "randint includes both ends, unlike slices.", de = "randint schließt beide Enden ein, anders als Slices." }
+[[q]]
+kind = "value"
+code = "\"hello\"[1]"
+answer = "'e'"
+why = { en = "h is number 0, e is number 1.", de = "h ist Nummer 0, e ist Nummer 1." }
+[[q]]
+kind = "value"
+code = "\"hello\"[-2]"
+answer = "'l'"
+level = 2
+why = { en = "-1 is o, -2 is the l in front of it.", de = "-1 ist o, -2 ist das l davor." }
+[[q]]
+kind = "value"
+code = "[1, 2, 3, 4, 5][1:-1]"
+answer = "[2, 3, 4]"
+level = 2
+why = { en = "Without the first and without the last.", de = "Ohne das erste und ohne das letzte." }
+[[q]]
+kind = "value"
+code = "\"abcdef\"[::2]"
+answer = "'ace'"
+level = 2
+why = { en = "Every second letter, from the first on.", de = "Jeder zweite Buchstabe, ab dem ersten." }
+[[q]]
+kind = "value"
+code = "[1, 2] + [3]"
+answer = "[1, 2, 3]"
+why = { en = "+ puts lists together.", de = "+ hängt Listen aneinander." }
+[[q]]
+kind = "value"
+code = "[0] * 3"
+answer = "[0, 0, 0]"
+why = { en = "* repeats the elements.", de = "* wiederholt die Elemente." }
+[[q]]
+kind = "value"
+code = "\"banana\".count(\"an\")"
+answer = "2"
+why = { en = "b-an-an-a: twice.", de = "b-an-an-a: zweimal." }
+[[q]]
+kind = "value"
+code = "\"banana\".replace(\"a\", \"o\")"
+answer = "'bonono'"
+why = { en = "replace changes every place.", de = "replace ersetzt jede Stelle." }
+[[q]]
+kind = "value"
+code = "[3, 1, 2].index(1)"
+answer = "1"
+why = { en = "The 1 stands at place 1.", de = "Die 1 steht auf Platz 1." }
+[[q]]
+kind = "value"
+code = "max([3, 9, 4]) - min([3, 9, 4])"
+answer = "6"
+why = { en = "9 - 3", de = "9 - 3" }
+[[q]]
+kind = "value"
+code = "\"Hi there\".split()"
+answer = "['Hi', 'there']"
+why = { en = "Without a separator, split cuts at spaces.", de = "Ohne Trennzeichen schneidet split bei Leerzeichen." }
+[[q]]
+kind = "value"
+code = "\"abc\"[5:9]"
+answer = "''"
+level = 3
+why = { en = "A slice outside is simply empty. There is no error.", de = "Ein Slice außerhalb ist einfach leer. Es gibt keinen Fehler." }
+[[q]]
+kind = "value"
+code = "sum([1, 2, 3]) / len([1, 2, 3])"
+answer = "2.0"
+level = 2
+why = { en = "6 / 3, and / gives a float.", de = "6 / 3, und / ergibt einen float." }
+[[q]]
+kind = "prints"
+code = "a = [3, 1, 2]\na.sort()\nprint(a[0])"
+answer = "1"
+why = { en = "After sorting, the 1 stands in front.", de = "Nach dem Sortieren steht die 1 vorne." }
+[[q]]
+kind = "prints"
+code = "a = [1, 2, 3, 4]\na[1:3] = [9]\nprint(a)"
+answer = "[1, 9, 4]"
+level = 3
+why = { en = "Two elements are replaced by one.", de = "Zwei Elemente werden durch eins ersetzt." }
+[[q]]
+kind = "prints"
+code = "a = [5, 6, 5]\na.remove(5)\nprint(a)"
+answer = "[6, 5]"
+level = 2
+why = { en = "remove takes out only the first one.", de = "remove nimmt nur das erste heraus." }
+[[q]]
+kind = "prints"
+code = "a = [\"x\", \"y\"]\na.append(\"z\")\nprint(a[-1], len(a))"
+answer = "z 3"
+why = { en = "z is now the last of 3.", de = "z ist jetzt das letzte von 3." }
+[[q]]
+kind = "prints"
+code = "a = [1, 2]\na.append([3, 4])\nprint(len(a))"
+answer = "3"
+level = 3
+why = { en = "append adds the whole list as one element.", de = "append hängt die ganze Liste als ein Element an." }
+[[q]]
+kind = "prints"
+code = "text = \" tea \"\nprint(len(text.strip()))"
+answer = "3"
+why = { en = "strip removes the spaces at both ends.", de = "strip entfernt die Leerzeichen an beiden Enden." }
+[[q]]
+kind = "prints"
+code = "a = [4, 5, 6]\ndel a[0]\nprint(a[0])"
+answer = "5"
+level = 2
+why = { en = "Without the 4, the 5 moves to place 0.", de = "Ohne die 4 rückt die 5 auf Platz 0." }
+[[q]]
+kind = "error"
+code = "a = [1, 2]\na.remove(3)"
+answer = "ValueError"
+level = 2
+why = { en = "3 is not in the list.", de = "3 steht nicht in der Liste." }
+[[q]]
+kind = "error"
+code = "print([1, 2] + 3)"
+answer = "TypeError"
+level = 2
+why = { en = "A list can only be joined with a list.", de = "Eine Liste lässt sich nur mit einer Liste verbinden." }

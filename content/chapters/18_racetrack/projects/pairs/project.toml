@@ -1,0 +1,18 @@
+title = { en = "The fast pair", de = "Das schnelle Paar" }
+optional = true
+
+[task]
+en = """`pair_sum(numbers, goal)` finds two numbers of the list whose sum is `goal`. It gives their positions as a tuple `(i, j)` with `i < j`, or `None`. Of several pairs, the one with the smallest `j` counts.
+
+Two loops inside each other are too slow: 100,000 numbers have to be done in less than a second."""
+de = """`pair_sum(numbers, goal)` findet zwei Zahlen der Liste, deren Summe `goal` ist. Zurück kommen ihre Positionen als Tupel `(i, j)` mit `i < j` oder `None`. Bei mehreren Paaren zählt das mit dem kleinsten `j`.
+
+Zwei verschachtelte Schleifen sind zu langsam: 100 000 Zahlen müssen in weniger als einer Sekunde fertig sein."""
+
+[[hints]]
+en = "For every number you know the partner you need: `goal - number`."
+de = "Zu jeder Zahl kennst du den Partner, den du brauchst: `goal - number`."
+
+[[hints]]
+en = "A dictionary remembers where a number was seen and answers at once."
+de = "Ein Dictionary merkt sich, wo eine Zahl stand, und antwortet sofort."

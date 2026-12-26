@@ -1,0 +1,15 @@
+id = "post"
+order = 8
+map = "town"
+title = { en = "Post office: dictionaries and sets", de = "Postamt: Dictionaries und Mengen" }
+icon = "Letter"
+backdrop = "town"
+boss = "GiantFrog2"
+npc = "Villager4"
+greeting = { en = "Every letter has an address, every value has a key. Find the right path and the parcel arrives.", de = "Jeder Brief hat eine Adresse, jeder Wert einen Schlüssel. Find den richtigen Pfad, dann kommt das Paket an." }
+projects = ["gradebook", "anagrams"]
+rules = [
+  { en = "A dictionary finds values by **key**: `ages[\"Ann\"]`.", de = "Ein Dictionary findet Werte über den **Schlüssel**: `ages[\"Ann\"]`." },
+  { en = "`b = a` is a second name for the same object, not a copy.", de = "`b = a` ist ein zweiter Name für dasselbe Objekt, keine Kopie." },
+  { en = "A set keeps every value only once.", de = "Eine Menge (`set`) behält jeden Wert nur einmal." },
+]
